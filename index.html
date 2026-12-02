@@ -455,6 +455,19 @@
     .qtext{font-size:0.97rem;}
   }
 
+  /* ===== Dastur (kurs yo'li) ===== */
+  .cu-unit{background:rgba(0,0,0,0.14);border:1px solid var(--edge);border-radius:14px;padding:14px 16px;margin-bottom:12px;}
+  .cu-unit.cu-cur{border-color:rgba(47,199,174,0.55);box-shadow:0 0 0 1px rgba(47,199,174,0.25) inset;}
+  .cu-unit.cu-done{border-color:rgba(244,247,246,0.2);}
+  .cu-head{display:flex;align-items:center;gap:12px;}
+  .cu-num{flex:0 0 34px;height:34px;border-radius:50%;background:rgba(47,199,174,0.16);color:var(--teal);display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'IBM Plex Mono',monospace;}
+  .cu-tt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;}
+  .cu-tt small{color:var(--ink-soft);font-size:.78rem;}
+  .cu-body{margin-top:12px;}
+  .cu-unit .row-item{background:rgba(255,255,255,0.04);}
+  :root[data-theme="light"] .cu-unit{background:#F4F8F6;}
+  :root[data-theme="light"] .cu-unit .row-item{background:#FFFFFF;}
+  @media (max-width:640px){ .cu-head{flex-wrap:wrap;} .cu-head .badge{margin-left:46px;} }
   /* ===== Mashq markazi / Provodka / Yutuqlar / Davomat / Uyga vazifa ===== */
   .pr-head{display:flex;gap:14px;flex-wrap:wrap;align-items:stretch;margin-bottom:16px;}
   .pr-lvl{flex:1 1 280px;background:rgba(0,0,0,0.16);border:1px solid var(--edge);border-radius:12px;padding:14px 16px;}
@@ -862,6 +875,7 @@
     <div id="adminTab-tests" class="admin-tab card hidden"></div>
     <div id="adminTab-exams" class="admin-tab card hidden"></div>
     <div id="adminTab-practice" class="admin-tab card hidden"></div>
+    <div id="adminTab-dastur" class="admin-tab card hidden"></div>
     <div id="adminTab-homework" class="admin-tab card hidden"></div>
     <div id="adminTab-materials" class="admin-tab card hidden"></div>
     <div id="adminTab-groups" class="admin-tab card hidden"></div>
@@ -1173,13 +1187,23 @@ async function storageGet(key){
   const r = await storageGetStrict(key);
   return r.value;
 }
-// RLS yoqilgandan keyin: admin yozishda rad etilsa, Supabase hisobi so'raladi va yozish bir marta qaytariladi.
-// RLS yoqilmagan bo'lsa bu hech qachon ishga tushmaydi — hech narsa so'ralmaydi.
+/* Talaba yozuvlari: emaili ro'yxatga kiritilgan talabaniki bo'lsa, server (yozuv-qulf.sql) faqat uning Google hisobiga yozishga ruxsat beradi. */
+const LOCKED_KEY_RE = /^(roster|chat|avatar|note|progress|pboard|hw-sub):/;
+function noteWriteDenied(key){
+  try{
+    if(state.role || !state.studentName || !LOCKED_KEY_RE.test(String(key))) return;
+    if(state._wdAt && Date.now() - state._wdAt < 30000) return;
+    state._wdAt = Date.now();
+    showToast("Bu ism Google hisobiga bog'langan, shuning uchun saqlab bo'lmadi. Profil menyusidan «Chiqish» ni bosing va «Google bilan kirish» orqali qayta kiring.", true);
+  }catch(e){}
+}
 function isAuthDenied(e){
   if(!e) return false;
   const m = String(e.message||'')+' '+String(e.details||'');
   return e.code==='42501' || e.status===401 || e.status===403 || /row-level security|RLS|permission denied|JWT/i.test(m);
 }
+// RLS yoqilgandan keyin: admin yozishda rad etilsa, Supabase hisobi so'raladi va yozish bir marta qaytariladi.
+// RLS yoqilmagan bo'lsa bu hech qachon ishga tushmaydi — hech narsa so'ralmaydi.
 async function retryAfterAdminAuth(e){
   if(!state.role || !isAuthDenied(e)) return false;
   if(state._authDeclinedAt && Date.now()-state._authDeclinedAt < 30000) return false;
@@ -1241,6 +1265,7 @@ async function storageSet(key, value){
     }catch(e){
       if(isAuthDenied(e)){
         if(await retryAfterAdminAuth(e)){ const r = await supabaseClient.from('kv_store').upsert({ key, value }); return !r.error; }
+        noteWriteDenied(key);
         return false;
       }
       if(attempt===2) return false;
@@ -1689,7 +1714,7 @@ async function storageInsertOnce(key, value){
         const cur = await storageGet(key); // oldingi urinish serverga yetgan bo'lishi mumkin: o'zimizniki bo'lsa — muvaffaqiyat
         return cur===value ? 'ok' : 'exists';
       }
-      if(isAuthDenied(error)) return 'fail';
+      if(isAuthDenied(error)){ noteWriteDenied(key); return 'fail'; }
       throw error;
     }catch(e){
       uncertain = true;
@@ -3363,7 +3388,7 @@ async function savePracticeConfig(cfg){
   if(!ok) showToast("Xatolik: mashq ma'lumotini saqlashda muammo yuz berdi.", true);
   return ok;
 }
-function prTopicsForMe(cfg){ return (cfg.topics||[]).filter(t=> t.active && (t.questions||[]).length>0 && isAssignedToMe(t.assignTo)); }
+function prTopicsForMe(cfg){ return (cfg.topics||[]).filter(t=> t.active && (t.questions||[]).length>0 && isAssignedToMe(t.assignTo) && !cuLocked('topic', t.id)); }
 
 /* ---- talaba progressi ---- */
 function prEmpty(){
@@ -5268,7 +5293,7 @@ async function hwLoadMine(force){
 async function hwLoadMineRaw(){
   const cfg = await loadHwConfig();
   if(cfg._loadFailed) return { failed:true, items:[], subs:{} };
-  const items = cfg.items.filter(h=> h.active !== false && isAssignedToMe(h.assignTo)).slice(-20);
+  const items = cfg.items.filter(h=> h.active !== false && isAssignedToMe(h.assignTo) && !cuLocked('hw', h.id)).slice(-20);
   const me = myIdentity(), subs = {};
   let failed = false;
   await Promise.all(items.map(async h=>{
@@ -7130,7 +7155,7 @@ function navLiveCheckSoon(){
   })();
 }
 /* ---- Talaba rejimi: Bosh sahifa / Testlar / Imtihonlar ---- */
-const STUDENT_VIEW_TITLES = { home:'Bosh sahifa', tests:'Testlar', exams:'Imtihonlar', hw:'Uyga vazifa' };
+const STUDENT_VIEW_TITLES = { home:'Bosh sahifa', dastur:'Dastur', tests:'Testlar', exams:'Imtihonlar', hw:'Uyga vazifa' };
 /* ---- Uyga vazifa: yangi vazifa va yangi baho belgisi (talaba) ----
    "Yangi vazifa" = topshirilmagan, muddati o'tmagan va talaba hali ko'rmagan vazifa.
    "Yangi baho" = o'qituvchi baholagan/izoh yozgan, talaba hali ko'rmagan. Ko'rilganlar localStorage'da saqlanadi. */
@@ -7194,8 +7219,9 @@ async function refreshStudentHwBadge(announce){
 function studentNavHtml(){
   const v = state.studentView || 'home';
   const t = (id,label,badge)=> `<button class="tab ${v===id?'active':''}" onclick="switchStudentView('${id}')">${label}${badge?`<span class="count-badge hidden" id="${badge}" style="background:var(--gold,#C9A227);color:#1b1500;"></span>`:''}</button>`;
+  state._navCu = cuHas();
   return `<div class="tabs" style="margin-bottom:16px;">
-    ${t('home','Bosh sahifa')}${t('tests','Testlar','studentTestsBadge')}${t('exams','Imtihonlar','studentExamsBadge')}${t('hw','Vazifalar','studentHwBadge')}
+    ${t('home','Bosh sahifa')}${state._navCu ? t('dastur','Dastur') : ''}${t('tests','Testlar','studentTestsBadge')}${t('exams','Imtihonlar','studentExamsBadge')}${t('hw','Vazifalar','studentHwBadge')}
     <button class="tab" onclick="showPractice('topics')">Mashq</button>
     <button class="tab" onclick="renderStudentProfile()">Natijalarim</button>
     <button class="tab" onclick="showLeaderboard('group')">Reyting</button>
@@ -7210,11 +7236,11 @@ async function switchStudentView(v){
 }
 // Bitta so'rovda talabaning barcha natijalari (test va imtihon) + umumiy reyting uchun hamma natijalar
 async function loadStudentData(){
-  const [allResults, allExam] = await Promise.all([ fetchAllResults(), fetchAllExamResultsEvery() ]);
+  const [allResults, allExam, curr] = await Promise.all([ fetchAllResults(), fetchAllExamResultsEvery(), cuLoadCfg().catch(()=> null) ]);
   const myTests = {}, myExams = {};
   allResults.filter(sameStudent).forEach(r=>{ myTests[r.testId] = r; });
   allExam.filter(sameStudent).forEach(r=>{ myExams[r.examId] = r; });
-  return { allResults, myTests, myExams };
+  return { allResults, myTests, myExams, curr };
 }
 function sdSig(d){
   try{ return JSON.stringify([ (d.allResults||[]).length,
@@ -7228,6 +7254,7 @@ function cfgSig(){
 }
 async function drawStudentView(v, data){
   if(v==='tests') renderStudentTestsView(data);
+  else if(v==='dastur') renderStudentDastur(data);
   else if(v==='exams') renderStudentExamsView(data);
   else if(v==='hw') await renderStudentHwView();
   else await renderStudentHome(data);
@@ -7258,6 +7285,10 @@ async function renderStudentView(opts){
     state._sdCache = { k: state.studentSlug, t: Date.now(), data };
   }
   state._studentData = data;
+  if(data.curr && !data.curr._loadFailed) state.curr = data.curr;
+  await cuEnsure(data, !warm);
+  if(token !== state._svToken) return;
+  if(state._navCu !== cuHas()) document.getElementById('studentNav').innerHTML = studentNavHtml();
   await drawStudentView(v, data);
   renderStudentNotifications(data).catch(()=>{});
   if(warm){ refreshStudentChatBadge(false, true); updateMaterialsBadge(); }
@@ -7266,20 +7297,22 @@ async function renderStudentView(opts){
   if(warm) sdRefreshInBackground(token, v, data);
 }
 function sdRefreshInBackground(token, v, shownData){
-  const before = sdSig(shownData) + cfgSig();
+  const before = sdSig(shownData) + cfgSig() + cuSig();
   Promise.all([ loadStudentData(), loadConfig(), loadExamConfig() ]).then(async ([fresh, cfg, ec])=>{
     if(token !== state._svToken) return;
     if(!cfg._loadFailed) state.config = cfg;
     if(!ec._loadFailed) state.examConfig = ec;
     state._sdCache = { k: state.studentSlug, t: Date.now(), data: fresh };
     state._studentData = fresh;
-    const changed = (sdSig(fresh) + cfgSig()) !== before;
+    if(fresh.curr && !fresh.curr._loadFailed) state.curr = fresh.curr;
+    await cuEnsure(fresh, true);
+    const changed = (sdSig(fresh) + cfgSig() + cuSig()) !== before;
     const here = navShown('screen-test-list') && (state.studentView || 'home') === v && v !== 'hw';
     if(changed && here){ await drawStudentView(v, fresh); updateStudentNewBadges(); }
   }).catch(()=>{});
 }
-function myTestsList(){ return state.config.tests.filter(t=>t.active && isAssignedToMe(t.assignTo)); }
-function myExamsList(){ return state.examConfig.exams.filter(e=>e.active && isAssignedToMe(e.assignTo)); }
+function myTestsList(){ return state.config.tests.filter(t=>t.active && isAssignedToMe(t.assignTo) && !cuLocked('test', t.id)); }
+function myExamsList(){ return state.examConfig.exams.filter(e=>e.active && isAssignedToMe(e.assignTo) && !cuLocked('exam', e.id)); }
 function myRanks(all){
   const me = studentIdentity(state.studentName);
   const by = {};
@@ -7457,7 +7490,7 @@ async function renderStudentHome(data){
       <p class="desc" style="margin:0;">${level}.${pendingGrade?` Baholanishi kutilayotgan imtihon: ${pendingGrade} ta.`:''}</p>
       ${quoteBoxHtml()}
     </div>
-    ${dueSoonHtml(dueItems)}
+    ${dueSoonHtml(dueItems)}${cuHomeHtml()}
     <div class="stat-grid" style="margin-bottom:18px;">
       ${box(avg===null?'—':avg+'%', "O'rtacha natija", avg===null?'':'barcha natijalar')}
       ${box(allRows.length, 'Topshirilgan', `${testRows.length} test · ${examRows.length} imtihon`)}
@@ -7468,7 +7501,7 @@ async function renderStudentHome(data){
   // navbatdagi vazifalar
   const todo = [];
   todoTests.slice(0,5).forEach(t=>{ const dl = deadlineInfo(t); todo.push(`<div class="row-item"><span class="row-title">${escapeHtml(t.topic)}<br><span class="row-meta">Test · ${t.questions.length} ta savol${dl.text?` · <span style="color:${dl.urgent?'var(--red)':'var(--ink-soft)'};font-weight:${dl.urgent?600:400};">${dl.text}</span>`:''}</span></span><button class="btn-primary btn-small" onclick="startTest('${t.id}')">Boshlash</button></div>`); });
-  todoExams.slice(0,3).forEach(e=>{ todo.push(`<div class="row-item"><span class="row-title">${escapeHtml(e.title)}<br><span class="row-meta">Imtihon · ${e.sections.length} bo'lim</span></span><button class="btn-primary btn-small" onclick="startExam('${e.id}')">Boshlash</button></div>`); });
+  todoExams.slice(0,3).forEach(e=>{ const dl = deadlineInfo(e); todo.push(`<div class="row-item"><span class="row-title">${escapeHtml(e.title)}<br><span class="row-meta">Imtihon · ${e.sections.length} bo'lim${dl.text?` · <span style="color:${dl.urgent?'var(--red)':'var(--ink-soft)'};font-weight:${dl.urgent?600:400};">${dl.text}</span>`:''}</span></span><button class="btn-primary btn-small" onclick="startExam('${e.id}')">Boshlash</button></div>`); });
   if(extra.hw && !extra.hw.failed){
     extra.hw.items.filter(h=>{ const sb = extra.hw.subs[h.id]; return !sb || sb.status==='qayta'; })
       .sort((a,b)=>(a.deadline||'9999').localeCompare(b.deadline||'9999')).slice(0,3)
@@ -7933,6 +7966,7 @@ async function startExam(examId){
   const ex = state.examConfig.exams.find(e=>e.id===examId);
   if(!ex){ await customAlert("Imtihon topilmadi."); return; }
   if(!isAssignedToMe(ex.assignTo)){ await customAlert("Bu imtihon sizga mo'ljallanmagan."); return; }
+  if(await cuIsLocked('exam', examId)){ await customAlert("Bu imtihon tegishli bob hali ochilmagan. «Dastur» sahifasida bob holatini ko'ring."); return; }
   if(state.accountId){
     const freshCfg = await loadConfig();
     if(isAccountBlockedNow(freshCfg)){ await customAlert("Kirish bloklangan."); return; }
@@ -8333,6 +8367,7 @@ async function startTest(testId){
   const test = state.config.tests.find(t=>t.id===testId);
   if(!test){ await customAlert("Test topilmadi."); return; }
   if(!isAssignedToMe(test.assignTo)){ await customAlert("Bu test sizga mo'ljallanmagan."); return; }
+  if(await cuIsLocked('test', testId)){ await customAlert("Bu test tegishli bob hali ochilmagan. «Dastur» sahifasida bob holatini ko'ring."); return; }
   const existing = await findMyAttempt('test', testId);
   if(existing){ draftClear('test', testId); await customAlert("Siz bu testni allaqachon topshirgansiz."); await renderTestList(); return; }
   if(isStudentBlocked(state.config, state.studentSlug, state.deviceId) || isAccountBlockedNow(state.config)){
@@ -9080,18 +9115,485 @@ async function finalizeLiveResultForStudent(live){
   await showResult(saved.status==='exists' && saved.record ? saved.record : record);
 }
 
+/* ============ DASTUR (kurs yo'li): boblar, guruh sanalari, qulf qoidasi ============
+   Dastur — ketma-ket boblar. Har bobga: guruh bo'yicha ochilish sanasi va majburiy vazifalar biriktiriladi
+   (nazorat testi, imtihon, mashq mavzusi, provodka mashqi, uyga vazifa).
+   Bob ochiladi, agar: (1) oldingi bobning hamma majburiy vazifasi bajarilgan (har birida kerakli foiz) VA (2) shu guruh uchun belgilangan sana kelgan.
+   Admin bobni guruh uchun «qo'lda ochishi» mumkin (sana va oldingi bob hisobga olinmaydi).
+   Bob yopiq bo'lsa, unga biriktirilgan test, imtihon, vazifa va mashq mavzusi talabaga ko'rinmaydi va boshlab bo'lmaydi.
+   Ma'lumot: kv_store "curriculum-config" = { v:1, units:[{id,n,title,sub,active,tasks:[{id,type,ref,cat,min,req}]}],
+   dates:{ guruhNomi:{ bobId:'YYYY-MM-DD' } }, open:{ guruhNomi:[bobId] } }. Faqat xodimlar yozadi, hamma o'qiydi.
+   Qulf brauzer tomonida tekshiriladi (muddatlar kabi). Eslatma: test/imtihon natijasi foizi serverdan keladi, lekin qulfning o'zi serverda majburlanmaydi. */
+const CU_KEY = 'curriculum-config';
+const CU_TYPES = [ ['test','Nazorat testi'], ['exam','Imtihon'], ['topic','Mashq mavzusi'], ['prov','Provodka mashqi'], ['hw','Uyga vazifa'] ];
+const CU_TYPE_NAME = {}; CU_TYPES.forEach(([k,v])=>{ CU_TYPE_NAME[k] = v; });
+const CU_DEFAULTS = [[1, "Buxgalteriya hisobi nima va u kimga kerak", "Hisob, uch tur, foydalanuvchilar, bosh buxgalter"], [2, "Korxona va unda hisobni tashkil etish", "Biznes shakllari, hisob siyosati, hisobot yili, hujjatlarni saqlash"], [3, "Hujjatlar va inventarizatsiya", "Rekvizitlar, xatoni tuzatish, registrlar, kamomad va ortiqcha"], [4, "Balans: aktivlar, majburiyatlar, xususiy kapital", "Aktiv, majburiyat, kapital, asosiy tenglama, balans shakli"], [5, "Operatsiyalar balansni qanday o‘zgartiradi", "To‘rt tur, balans jami, daromad va xarajatning kapitalga ta’siri"], [6, "Hisobvaraqlar va ikki yoqlama yozuv", "Debet va kredit, yakuniy qoldiq, hisobvaraqlar rejasi, provodka, aylanma qaydnomasi"], [7, "Daromad, xarajat va foyda", "Tan olish, daromad va xarajat hisobvaraqlari, tannarx, 9910 orqali yopish"], [8, "Pul mablag‘lari: kassa, bank va korporativ karta", "Kassa, bank, to‘lov hujjatlari, karta tushumi, akkreditiv, korporativ karta"], [9, "Hisob-kitoblar: xaridorlar, ta’minotchilar va hisobdor shaxslar", "Debitor va kreditor, bo‘naklar, solishtirma dalolatnoma, bo‘nak hisoboti, xizmat safari"], [10, "Tovar-moddiy zaxiralar", "TMZ turlari, tannarx, EHF va QQS, FIFO va o‘rtacha qiymat, yil oxirida baholash"], [11, "Asosiy vositalar va nomoddiy aktivlar", "Tan olish, boshlang‘ich qiymat, amortizatsiya, ta’mirlash, chiqib ketish, nomoddiy aktivlar"], [12, "Ish haqi hisobi", "Ish haqini hisoblash, JShDS, INPS, ijtimoiy soliq, ta’til puli va kasallik nafaqasi"], [13, "Ishlab chiqarish tannarxi va kalkulyatsiya", "Tannarx elementlari, 2010 va 2510, taqsimlash, TICh, kalkulyatsiya varaqasi"], [14, "Chet el valyutasidagi operatsiyalar", "Valyuta kursi, monetar moddalar, kurs farqi, valyutadagi bo‘naklar, valyuta oldi-sotdisi"], [15, "Import va eksport operatsiyalari", "Tashqi savdo shartnomasi, BYuD, bojxona to‘lovlari, import tannarxi, eksport 0% QQS, 180 kun qoidasi"], [16, "Kreditlar va qarzlar", "Kredit va qarz, oylik foiz, joriy qism, kapitalizatsiya, ta’sischi qarzi"], [17, "Ijara va lizing", "Operativ va moliyaviy ijara, ijara haqi xarajati, fuqarodan ijara, lizing, mulkka o‘tish"], [18, "Moliyaviy investitsiyalar", "Investitsiya turlari, sotib olish qiymati, foiz va dividend, baholash, sotishdan natija"], [19, "Moliyaviy hisobotni tuzish", "Hisobot shakllari va muddati, yakuniy ishlar, OSV, qoldiqdan balansga, 2-shakl, ustav kapitali va dividend"], [20, "Soliqlar bilan tanishuv", "Soliq rejimi, aylanma soliq, QQS, foyda solig‘i, muddatlar, penya va jarimalar"]];
+function cuNewId(p){ return (p||'k_') + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+function cuNorm(c){
+  c = (c && typeof c === 'object') ? c : {};
+  const out = { v:1, units:[], dates:{}, open:{} };
+  (Array.isArray(c.units) ? c.units : []).forEach((u, i)=>{
+    if(!u || !u.id) return;
+    out.units.push({
+      id:String(u.id), n:(+u.n || i + 1), title:String(u.title || ''), sub:String(u.sub || ''), active:u.active !== false,
+      tasks:(Array.isArray(u.tasks) ? u.tasks : []).filter(t=> t && CU_TYPE_NAME[t.type]).map(t=>({
+        id:String(t.id || cuNewId('k_')), type:t.type, ref:String(t.ref || ''), cat:String(t.cat || ''),
+        min:(t.min == null ? 80 : Math.min(100, Math.max(0, +t.min || 0))), req:t.req !== false }))
+    });
+  });
+  out.units.sort((a,b)=> a.n - b.n);
+  if(c.dates && typeof c.dates === 'object') Object.keys(c.dates).forEach(g=>{
+    const m = c.dates[g]; if(!m || typeof m !== 'object') return;
+    out.dates[g] = {}; Object.keys(m).forEach(k=>{ if(/^\d{4}-\d{2}-\d{2}$/.test(String(m[k] || ''))) out.dates[g][k] = m[k]; });
+  });
+  if(c.open && typeof c.open === 'object') Object.keys(c.open).forEach(g=>{ if(Array.isArray(c.open[g])) out.open[g] = c.open[g].map(String); });
+  return out;
+}
+async function cuLoadCfg(){
+  const r = await storageGetStrict(CU_KEY);
+  if(!r.ok) return Object.assign(cuNorm(null), { _loadFailed:true });
+  let o = null; if(r.value){ try{ o = JSON.parse(r.value); }catch(e){} }
+  return cuNorm(o);
+}
+async function cuSaveCfg(cfg){
+  if(cfg._loadFailed){ showToast("Dastur yuklanmagani uchun saqlash to'xtatildi. Sahifani yangilang.", true); return false; }
+  const ok = await storageSet(CU_KEY, JSON.stringify({ v:1, units:cfg.units, dates:cfg.dates, open:cfg.open }));
+  if(!ok) showToast("Xatolik: dasturni saqlashda muammo yuz berdi.", true);
+  return ok;
+}
+function cuActive(cfg){ return ((cfg && cfg.units) || []).filter(u=> u.active); }
+function cuHas(){ return !!(state.curr && !state.curr._loadFailed && cuActive(state.curr).length); }
+function cuFmtDate(d){ const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ''); return m ? `${m[3]}.${m[2]}.${m[1]}` : ''; }
+function cuDayStart(d){ const t = new Date(d + 'T00:00:00').getTime(); return isNaN(t) ? 0 : t; }
+
+/* ---------- talaba: vazifalar holatini hisoblash ---------- */
+/* Natija: { st: done | todo | low | wait | off | bad, label, pct, text } */
+async function cuEvalTask(t, X){
+  const base = { id:t.id, type:t.type, ref:t.ref, req:t.req, min:t.min };
+  const min = t.min;
+  if(t.type === 'test'){
+    const T = ((state.config && state.config.tests) || []).find(x=> x.id === t.ref);
+    if(!T) return Object.assign(base, { st:'bad', label:'Test topilmadi' });
+    const label = T.topic || T.title || 'Test';
+    if(!isAssignedToMe(T.assignTo)) return Object.assign(base, { label, st:'na' });
+    if(!T.active) return Object.assign(base, { label, st:'off' });
+    const r = X.data.myTests[t.ref];
+    if(!r) return Object.assign(base, { label, st:'todo' });
+    const pct = typeof r.percentage === 'number' ? r.percentage : 0;
+    return Object.assign(base, { label, pct, st: pct >= min ? 'done' : 'low' });
+  }
+  if(t.type === 'exam'){
+    const E = ((state.examConfig && state.examConfig.exams) || []).find(x=> x.id === t.ref);
+    if(!E) return Object.assign(base, { st:'bad', label:'Imtihon topilmadi' });
+    const label = E.title || 'Imtihon';
+    if(!isAssignedToMe(E.assignTo)) return Object.assign(base, { label, st:'na' });
+    if(!E.active) return Object.assign(base, { label, st:'off' });
+    const r = X.data.myExams[t.ref];
+    if(!r) return Object.assign(base, { label, st:'todo' });
+    if(!r.openGraded) return Object.assign(base, { label, st:'wait' });
+    const v = typeof r.overallPercentage === 'number' ? r.overallPercentage : r.percentage;
+    const pct = typeof v === 'number' ? v : 0;
+    return Object.assign(base, { label, pct, st: pct >= min ? 'done' : 'low' });
+  }
+  if(t.type === 'hw'){
+    const items = await X.hwItems();
+    const h = items.find(x=> x.id === t.ref);
+    if(!h) return Object.assign(base, { st:'bad', label:'Vazifa topilmadi' });
+    const label = h.title || 'Uyga vazifa';
+    if(!isAssignedToMe(h.assignTo)) return Object.assign(base, { label, st:'na' });
+    if(h.active === false) return Object.assign(base, { label, st:'off' });
+    const sub = await X.sub(t.ref);
+    if(sub && sub.failed) return Object.assign(base, { label, st:'wait' });
+    if(sub && (sub.auto || sub.status === 'qabul')) return Object.assign(base, { label, st:'done' });
+    if(sub && sub.status === 'qayta') return Object.assign(base, { label, st:'low', text:"Qayta ishlang" });
+    if(sub) return Object.assign(base, { label, st:'wait' });
+    if(h.kind === 'practice' && h.auto){          // mashqli vazifa: topshirish yozuvi hali yo'q bo'lsa ham, maqsadga yetilganmi tekshiramiz
+      const P = await X.pr();
+      if(P.p && !P.p._loadFailed && P.pcfg && !P.pcfg._loadFailed){
+        const r = hwAutoEval(h, P.p, P.pcfg.topics || [], P.ops);
+        if(!r.bad && r.done) return Object.assign(base, { label, st:'done' });
+      }
+    }
+    return Object.assign(base, { label, st:'todo' });
+  }
+  if(t.type === 'topic'){
+    const P = await X.pr();
+    if(!P.pcfg || P.pcfg._loadFailed || !P.p || P.p._loadFailed) return Object.assign(base, { st:'wait', label:'Mashq mavzusi' });
+    const T = (P.pcfg.topics || []).find(x=> x.id === t.ref);
+    if(!T) return Object.assign(base, { st:'bad', label:'Mashq mavzusi topilmadi' });
+    if(!isAssignedToMe(T.assignTo)) return Object.assign(base, { label:T.name, st:'na' });
+    if(!(T.active && (T.questions || []).length)) return Object.assign(base, { label:T.name, st:'off' });
+    const s = prTopicStats(T, P.p);
+    return Object.assign(base, { label:T.name, pct:s.pct, st: s.pct >= min ? 'done' : (s.seen ? 'low' : 'todo') });
+  }
+  if(t.type === 'prov'){
+    const P = await X.pr();
+    if(!P.p || P.p._loadFailed || !P.prov || P.prov._loadFailed) return Object.assign(base, { st:'wait', label:'Provodka' });
+    const pool = P.ops.filter(o=> !t.cat || o.cat === t.cat);
+    const label = 'Provodka' + (t.cat ? `: ${t.cat}` : '');
+    if(!pool.length) return Object.assign(base, { st:'bad', label });
+    const have = pool.filter(o=> prIsMastered(P.p.drill.items[o.id])).length;
+    const pct = Math.round(100 * have / pool.length);
+    const need = Math.ceil(pool.length * min / 100);
+    return Object.assign(base, { label, pct, st: have >= need ? 'done' : (have ? 'low' : 'todo') });
+  }
+  return Object.assign(base, { st:'bad', label:'' });
+}
+/* Dastur holatini hisoblaydi va state.cu ga yozadi. Yopiq bobning vazifalari state.cu.locks ichiga tushadi. */
+async function cuCompute(data){
+  if(!cuHas()){ state.cu = null; return null; }
+  data = data || state._studentData || { myTests:{}, myExams:{}, allResults:[] };
+  const group = state.studentGroup || '';
+  const units = cuActive(state.curr);
+  let hwP = null, prP = null; const subP = {};
+  const X = {
+    data,
+    hwItems:()=> hwP || (hwP = loadHwConfig().then(c=> c._loadFailed ? [] : (c.items || []))),
+    sub:(id)=> subP[id] || (subP[id] = (async()=>{
+      const me = myIdentity();
+      const [r, g] = await Promise.all([ storageGetStrict(`hw-sub:${id}:${me}`), storageGetStrict(`hw-grade:${id}:${me}`) ]);
+      if(!r.ok || !g.ok) return { failed:true };
+      let sub = null, grade = null;
+      if(r.value){ try{ sub = JSON.parse(r.value); }catch(e){} }
+      if(g.value){ try{ grade = JSON.parse(g.value); }catch(e){} }
+      return sub ? hwEffective(sub, grade) : null;
+    })()),
+    pr:()=> prP || (prP = (async()=>{
+      const [p, ctx] = await Promise.all([ prLoad(false), hwaLoadCtx(false) ]);
+      return { p, pcfg:ctx.pcfg, prov:ctx.prov, ops:ctx.ops || [] };
+    })())
+  };
+  const forced = new Set((state.curr.open && state.curr.open[group]) || []);
+  const dates = (state.curr.dates && state.curr.dates[group]) || {};
+  const out = []; let prevPass = true;
+  for(const u of units){
+    const date = dates[u.id] || '';
+    const dateOK = !date || Date.now() >= cuDayStart(date);
+    const isForced = forced.has(u.id);
+    const open = isForced || (dateOK && prevPass);
+    const row = { id:u.id, n:u.n, title:u.title, sub:u.sub, date, forced:isForced, open, done:false, pass:false, reason:'', tasks:[], total:u.tasks.length };
+    if(!open){
+      row.reason = (!dateOK && !prevPass) ? 'both' : (!dateOK ? 'date' : 'prev');
+    } else {
+      row.tasks = await Promise.all(u.tasks.map(t=> cuEvalTask(t, X)));
+      row.tasks = row.tasks.filter(t=> t.st !== 'na');   // boshqa guruhga biriktirilgan vazifa bu talabaga taalluqli emas
+      const need = row.tasks.filter(t=> t.req && t.st !== 'bad');
+      row.done = need.length > 0 && need.every(t=> t.st === 'done');
+      row.pass = need.length === 0 || row.done;
+    }
+    out.push(row);
+    prevPass = open && row.pass;
+  }
+  const openKeys = new Set(), lockedKeys = new Set();
+  units.forEach((u, i)=>{ u.tasks.forEach(t=>{ const k = (t.type === 'prov' ? '' : `${t.type}:${t.ref}`); if(!k) return; (out[i].open ? openKeys : lockedKeys).add(k); }); });
+  const locks = new Set([...lockedKeys].filter(k=> !openKeys.has(k)));
+  const cur = out.findIndex(r=> r.open && !r.done);
+  state.cu = { t:Date.now(), group, units:out, locks, doneCount:out.filter(r=> r.done).length, cur };
+  return state.cu;
+}
+function cuSig(){
+  const C = state.cu; if(!C) return '';
+  try{ return JSON.stringify(C.units.map(r=>[r.id, r.open, r.done, r.reason, r.tasks.map(t=>[t.id, t.st, t.pct])])); }catch(e){ return ''; }
+}
+function cuLocked(kind, ref){ return !!(state.cu && state.cu.locks && state.cu.locks.has(kind + ':' + ref)); }
+/* Boshlashdan oldin: dastur holati yangimi (30 soniya ichida hisoblangan bo'lsa qayta hisoblamaymiz) */
+async function cuIsLocked(kind, ref){
+  try{
+    if(!cuHas() || state.role) return false;
+    if(!state.cu || Date.now() - state.cu.t > 30000){ await cuCompute(state._studentData); }
+    return cuLocked(kind, ref);
+  }catch(e){ return false; }
+}
+async function cuEnsure(data, force){
+  if(!cuHas()){ state.cu = null; return; }
+  if(!force && state.cu && Date.now() - state.cu.t < 20000) return;
+  try{ await cuCompute(data); }catch(e){}
+}
+
+/* ---------- talaba: Dastur sahifasi ---------- */
+function cuTaskChip(t){
+  if(t.st === 'done') return `<span class="badge badge-done">${typeof t.pct === 'number' ? `Bajarildi · ${t.pct}%` : 'Bajarildi ✓'}</span>`;
+  if(t.st === 'low') return `<span class="badge badge-closed" style="color:var(--red);">${t.text ? escapeHtml(t.text) : (typeof t.pct === 'number' ? `${t.pct}% (kerak: ${t.min}%)` : 'Past natija')}</span>`;
+  if(t.st === 'wait') return `<span class="badge badge-closed">Tekshirilmoqda</span>`;
+  if(t.st === 'off') return `<span class="badge badge-closed">Hali ochilmagan</span>`;
+  return `<span class="badge badge-open">${typeof t.pct === 'number' && t.pct > 0 ? `${t.pct}% / ${t.min}%` : 'Bajarilmagan'}</span>`;
+}
+function cuTaskAction(t){
+  const go = (fn, text)=> `<button class="btn-primary btn-small" onclick="${fn}">${text}</button>`;
+  if(t.st === 'done' || t.st === 'wait' || t.st === 'off') return '';
+  if(t.type === 'test'){ return t.st === 'low' ? '' : go(`startTest(${jsArg(t.ref)})`, 'Boshlash'); }
+  if(t.type === 'exam'){ return t.st === 'low' ? '' : go(`startExam(${jsArg(t.ref)})`, 'Boshlash'); }
+  if(t.type === 'hw') return go(`homeOpenHw(${jsArg(t.ref)})`, t.st === 'low' ? 'Qayta ishlash' : 'Ochish');
+  if(t.type === 'topic') return go(`cuGoTopic(${jsArg(t.ref)})`, t.st === 'low' ? 'Davom etish' : 'Mashq');
+  if(t.type === 'prov') return go(`showPractice('prov')`, t.st === 'low' ? 'Davom etish' : 'Mashq');
+  return '';
+}
+async function cuGoTopic(id){ await showPractice('topics'); try{ prOpenTopic(id); }catch(e){} }
+function cuTaskRowHtml(t){
+  const hint = (t.st === 'low' && (t.type === 'test' || t.type === 'exam')) ? `<br><span class="row-meta">Qayta topshirish uchun o'qituvchiga murojaat qiling.</span>` : '';
+  return `<div class="row-item">
+    <span class="row-title">${escapeHtml(t.label || '')}<br><span class="row-meta">${escapeHtml(CU_TYPE_NAME[t.type] || '')}${t.req ? '' : ' · ixtiyoriy'}${(t.type === 'test' || t.type === 'exam' || t.type === 'topic' || t.type === 'prov') ? ` · kerak: ${t.min}%` : ''}</span>${hint}</span>
+    ${cuTaskChip(t)}${cuTaskAction(t)}
+  </div>`;
+}
+function cuReasonText(r){
+  const d = r.date ? cuFmtDate(r.date) : '';
+  if(r.reason === 'date') return `${d} da ochiladi`;
+  if(r.reason === 'both') return `Oldingi bobni tugating${d ? ` · ${d} dan ochiladi` : ''}`;
+  return "Oldingi bobni tugating";
+}
+function cuUnitHtml(r, isCur){
+  const status = r.done ? `<span class="badge badge-done">Bajarildi ✓</span>`
+    : r.open ? `<span class="badge badge-open">${isCur ? 'Hozirgi bob' : 'Ochiq'}</span>`
+    : `<span class="badge badge-closed">${icon('lock')} ${escapeHtml(cuReasonText(r))}</span>`;
+  const shown = r.tasks.filter(t=> t.st !== 'bad');
+  const body = r.open
+    ? (shown.length ? shown.map(cuTaskRowHtml).join('') : `<div class="row-meta" style="padding:6px 2px;">Bu bobda hali vazifa biriktirilmagan.</div>`)
+    : `<div class="row-meta" style="padding:6px 2px;">${r.total ? `${r.total} ta vazifa bob ochilgach ko'rinadi.` : ''}</div>`;
+  const dim = r.open ? '' : 'opacity:.72;';
+  return `<div class="cu-unit${r.done ? ' cu-done' : ''}${isCur ? ' cu-cur' : ''}" style="${dim}">
+    <div class="cu-head"><span class="cu-num">${r.n}</span><div class="cu-tt"><b>${escapeHtml(r.title)}</b>${r.sub ? `<small>${escapeHtml(r.sub)}</small>` : ''}</div>${status}</div>
+    ${r.open || r.total ? `<div class="cu-body">${body}</div>` : ''}
+  </div>`;
+}
+function renderStudentDastur(data){
+  const holder = document.getElementById('studentView'), C = state.cu;
+  if(!C){ holder.innerHTML = `<div class="empty">Dastur hozircha yo'q. O'qituvchingiz dasturni qo'shganda shu yerda paydo bo'ladi.</div>`; return; }
+  const total = C.units.length, cur = C.cur >= 0 ? C.units[C.cur] : null;
+  const pct = total ? Math.round(100 * C.doneCount / total) : 0;
+  const allDone = total > 0 && C.doneCount === total;
+  const nextDate = (!cur) ? (C.units.find(r=> !r.open && r.reason !== 'prev' && r.date) || null) : null;
+  holder.innerHTML = `<p class="desc">Bobni tugatish uchun uning hamma majburiy vazifasini kerakli foizda bajaring. Keyingi bob oldingisi tugagach va sanasi kelganda ochiladi.</p>
+    <div class="stat-grid" style="margin-bottom:16px;">
+      <div class="stat-box"><div class="num">${C.doneCount}/${total}</div><div class="lbl">Bajarilgan boblar</div></div>
+      <div class="stat-box"><div class="num">${cur ? cur.n : (allDone ? '✓' : '—')}</div><div class="lbl">${cur ? 'Hozirgi bob' : (allDone ? 'Dastur tugadi' : 'Hozircha ochiq bob yo\'q')}</div></div>
+    </div>
+    <div class="pr-bar" style="margin:-4px 0 18px;"><i style="width:${pct}%"></i></div>
+    ${nextDate ? `<div class="notify-banner"><div class="notify-banner-title">Keyingi bob: ${nextDate.n}-bob</div><p class="desc" style="margin:0;">${escapeHtml(cuReasonText(nextDate))}.</p></div>` : ''}
+    ${C.units.map((r, i)=> cuUnitHtml(r, i === C.cur)).join('')}`;
+}
+/* Bosh sahifadagi qisqa karta */
+function cuHomeHtml(){
+  const C = state.cu; if(!C || !cuHas()) return '';
+  const total = C.units.length, cur = C.cur >= 0 ? C.units[C.cur] : null;
+  const allDone = total > 0 && C.doneCount === total;
+  const txt = allDone ? "Barcha boblar bajarildi. Tabriklaymiz!" : cur ? `Hozirgi bob: ${cur.n}-bob. ${escapeHtml(cur.title)}` : "Hozircha ochiq bob yo'q. Keyingi bob ochilishini kuting.";
+  return `<div class="notify-banner" style="margin-bottom:18px;"><div class="notify-banner-title">Dastur: ${C.doneCount}/${total} bob bajarildi</div>
+    <p class="desc" style="margin:0 0 10px;">${txt}</p>
+    <button class="btn-primary btn-small" onclick="switchStudentView('dastur')">Dasturni ochish</button></div>`;
+}
+
+/* ---------- admin: Dastur tahrirlash ---------- */
+function cuStrip(cfg){ return JSON.stringify({ units:cfg.units, dates:cfg.dates, open:cfg.open }); }
+function cuADirty(){ const A = state.cuAdmin; return !!(A && A.draft && A.saved !== cuStrip(A.draft)); }
+function cuProvCats(prov){ return [...new Set(provAllOps(prov || { ops:[], disabled:[] }).map(o=> o.cat).filter(Boolean))]; }
+async function renderAdminDastur(){
+  const el = document.getElementById('adminTab-dastur');
+  const A = state.cuAdmin || (state.cuAdmin = { group:'', expand:null, draft:null, saved:'', L:null });
+  if(!A.draft){
+    el.innerHTML = `<div class="loading">Yuklanmoqda...</div>`;
+    const [cfg, ac, ec, hw, pc, pv] = await Promise.all([ cuLoadCfg(), loadConfig(), loadExamConfig(), loadHwConfig(), loadPracticeConfig(), loadProvConfig() ]);
+    if(cfg._loadFailed){ el.innerHTML = `<div class="empty">Dasturni yuklab bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.</div>`; return; }
+    if(!ac._loadFailed) state.config = ac;
+    if(!ec._loadFailed) state.examConfig = ec;
+    A.draft = JSON.parse(JSON.stringify(cfg)); A.saved = cuStrip(cfg);
+    A.L = { tests:(state.config.tests || []), exams:((state.examConfig && state.examConfig.exams) || []), hw:(hw.items || []), topics:(pc.topics || []), cats:cuProvCats(pv) };
+  }
+  const groups = ((state.config && state.config.groups) || []).filter(g=> !g.archived).map(g=> g.name);
+  if(!A.group || !groups.includes(A.group)) A.group = groups[0] || '';
+  cuADraw();
+}
+function cuAItemOptions(type){
+  const L = state.cuAdmin.L; let list = [];
+  if(type === 'test') list = L.tests.map(t=> [t.id, (t.topic || t.title || t.id) + (t.active ? '' : ' (faol emas)')]);
+  else if(type === 'exam') list = L.exams.map(e=> [e.id, (e.title || e.id) + (e.active ? '' : ' (faol emas)')]);
+  else if(type === 'topic') list = L.topics.map(t=> [t.id, (t.name || t.id) + (t.active ? '' : ' (faol emas)')]);
+  else if(type === 'hw') list = L.hw.map(h=> [h.id, (h.title || h.id) + (h.active !== false ? '' : ' (yopiq)')]);
+  else if(type === 'prov') list = [['', 'Barcha provodkalar'], ...L.cats.map(c=> [c, c])];
+  return list;
+}
+function cuATaskName(t){
+  const o = cuAItemOptions(t.type);
+  if(t.type === 'prov') return t.cat ? t.cat : 'Barcha provodkalar';
+  const f = o.find(x=> x[0] === t.ref);
+  return f ? f[1] : null;
+}
+function cuADraw(){
+  const A = state.cuAdmin, el = document.getElementById('adminTab-dastur'); if(!el || !A || !A.draft) return;
+  const y = window.scrollY, D = A.draft, dirty = cuADirty();
+  const groups = ((state.config && state.config.groups) || []).filter(g=> !g.archived).map(g=> g.name);
+  const g = A.group;
+  const head = `<div class="toolbar"><div class="lead" style="margin:0;">Dastur</div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">${dirty ? `<span class="row-meta" style="color:var(--gm-y);">Saqlanmagan o'zgarishlar bor</span>` : ''}
+      <button class="btn-primary btn-small" ${dirty ? '' : 'disabled'} onclick="cuASave()">Saqlash</button></div></div>
+    <p class="desc">Dastur — ketma-ket boblar. Bob ochilishi uchun <b>oldingi bobning hamma majburiy vazifasi bajarilgan</b> va <b>shu guruh uchun belgilangan sana kelgan</b> bo'lishi kerak. Yopiq bobdagi test, imtihon, vazifa va mashq mavzusi talabaga ko'rinmaydi.</p>`;
+  if(!D.units.length){
+    el.innerHTML = head + `<div class="qeditor"><div style="font-weight:700;margin-bottom:6px;">Dastur hali yaratilmagan</div>
+      <p class="desc">Tayyor 20 boblik dasturni yuklashingiz mumkin (nomlari Qo'llanmadagidek), keyin har bobga sana va vazifa biriktirasiz. Yoki bo'sh dastur yaratib, boblarni o'zingiz qo'shasiz.</p>
+      <div class="flexrow"><button class="btn-primary" onclick="cuALoadDefault()">20 boblik dasturni yuklash</button><button class="btn-ghost" onclick="cuAAddUnit()">${icon('plus')}Bo'sh dastur</button></div></div>`;
+    window.scrollTo(0, y); return;
+  }
+  const gOpts = groups.map(n=> `<option value="${escapeAttr(n)}" ${n === g ? 'selected' : ''}>${escapeHtml(n)}</option>`).join('');
+  const copyOpts = groups.filter(n=> n !== g).map(n=> `<option value="${escapeAttr(n)}">${escapeHtml(n)}</option>`).join('');
+  const dates = (D.dates[g] || {}), forced = new Set(D.open[g] || []);
+  const groupBox = groups.length ? `<div class="qeditor" style="margin-bottom:16px;">
+      <div style="font-weight:700;margin-bottom:6px;">Guruh sanalari</div>
+      <p class="desc" style="margin-bottom:10px;">Sanani har guruh uchun alohida qo'yasiz. Sana bo'sh bo'lsa, shu bob faqat oldingi bobga bog'liq bo'ladi.</p>
+      <div class="flexrow" style="margin-bottom:10px;"><div><label>Guruh</label><select id="cuGroup" onchange="cuAGroup(this.value)">${gOpts}</select></div></div>
+      <div class="flexrow" style="align-items:flex-end;">
+        <div><label>1-bob sanasi</label><input type="date" id="cuFillStart"></div>
+        <div><label>Har necha kunda yangi bob</label><input type="number" id="cuFillStep" min="1" max="60" value="3" style="max-width:110px;"></div>
+        <button class="btn-ghost btn-small" onclick="cuAFill()">Sanalarni to'ldirish</button>
+        <button class="btn-ghost btn-small" onclick="cuAClearDates()">Sanalarni tozalash</button>
+      </div>
+      ${copyOpts ? `<div class="flexrow" style="align-items:flex-end;margin-top:10px;"><div><label>Boshqa guruhdan nusxalash</label><select id="cuCopyFrom">${copyOpts}</select></div><button class="btn-ghost btn-small" onclick="cuACopyDates()">Nusxalash</button></div>` : ''}
+    </div>` : `<div class="notify-banner"><div class="notify-banner-title">Guruh yo'q</div><p class="desc" style="margin:0;">Sana qo'yish uchun avval «Talabalar → Guruhlar» bo'limida guruh yarating.</p></div>`;
+  const rows = D.units.map(u=>{
+    const open = A.expand === u.id;
+    const nTasks = u.tasks.length, nReq = u.tasks.filter(t=> t.req).length;
+    const bad = u.tasks.filter(t=> t.type !== 'prov' && cuATaskName(t) === null).length;
+    return `<div class="cu-unit" style="${u.active ? '' : 'opacity:.6;'}">
+      <div class="cu-head" style="flex-wrap:wrap;">
+        <span class="cu-num">${u.n}</span>
+        <div class="cu-tt" style="min-width:200px;"><input type="text" value="${escapeAttr(u.title)}" onchange="cuATitle(${jsArg(u.id)}, this.value)" style="width:100%;"></div>
+        ${groups.length ? `<div><input type="date" value="${escapeAttr(dates[u.id] || '')}" onchange="cuADate(${jsArg(u.id)}, this.value)" title="${escapeAttr(g)} guruhi uchun ochilish sanasi"></div>
+        <label style="display:flex;gap:6px;align-items:center;font-size:.82rem;" title="Sana va oldingi bobdan qat'i nazar, shu guruh uchun bobni ochadi"><input type="checkbox" ${forced.has(u.id) ? 'checked' : ''} onchange="cuAForce(${jsArg(u.id)}, this.checked)">Qo'lda ochiq</label>` : ''}
+        <button class="btn-ghost btn-small" onclick="cuAExpand(${jsArg(u.id)})">Vazifalar: ${nReq}${nTasks !== nReq ? `+${nTasks - nReq}` : ''}${bad ? ` ⚠` : ''}</button>
+        <button class="btn-ghost btn-small" onclick="cuAToggleActive(${jsArg(u.id)})">${u.active ? 'Dasturda' : 'Dasturdan olingan'}</button>
+        <button class="btn-danger btn-small" onclick="cuADelUnit(${jsArg(u.id)})">${icon('trash')}</button>
+      </div>
+      ${open ? cuATaskEditor(u) : ''}
+    </div>`;
+  }).join('');
+  el.innerHTML = head + groupBox + rows + `<div style="margin-top:12px;"><button class="btn-ghost btn-small" onclick="cuAAddUnit()">${icon('plus')}Bob qo'shish</button></div>`;
+  window.scrollTo(0, y);
+}
+function cuATaskEditor(u){
+  const A = state.cuAdmin;
+  const rows = u.tasks.map(t=>{
+    const name = cuATaskName(t);
+    const missing = t.type !== 'prov' && name === null;
+    const needsMin = t.type !== 'hw';
+    return `<div class="row-item" style="padding:8px 10px;">
+      <span class="row-title"><span class="badge badge-open">${escapeHtml(CU_TYPE_NAME[t.type])}</span> ${missing ? `<span style="color:var(--red);">⚠ topilmadi (o'chirilgan)</span>` : escapeHtml(name || '')}</span>
+      ${needsMin ? `<span class="row-meta">kerak:</span><input type="number" min="0" max="100" value="${t.min}" style="width:70px;" onchange="cuATaskSet(${jsArg(u.id)}, ${jsArg(t.id)}, 'min', this.value)"><span class="row-meta">%</span>` : ''}
+      <label style="display:flex;gap:6px;align-items:center;font-size:.82rem;"><input type="checkbox" ${t.req ? 'checked' : ''} onchange="cuATaskSet(${jsArg(u.id)}, ${jsArg(t.id)}, 'req', this.checked)">Majburiy</label>
+      <button class="btn-danger btn-small" onclick="cuADelTask(${jsArg(u.id)}, ${jsArg(t.id)})">${icon('trash')}</button>
+    </div>`;
+  }).join('');
+  const nt = A.newTask || { type:'test' };
+  const typeSel = `<select id="cuNtType" onchange="cuANtType(this.value)">${CU_TYPES.map(([k,v])=> `<option value="${k}" ${nt.type === k ? 'selected' : ''}>${escapeHtml(v)}</option>`).join('')}</select>`;
+  const opts = cuAItemOptions(nt.type);
+  const itemSel = `<select id="cuNtItem" style="min-width:200px;max-width:100%;">${opts.length ? opts.map(o=> `<option value="${escapeAttr(o[0])}">${escapeHtml(o[1])}</option>`).join('') : `<option value="">— hali yo'q —</option>`}</select>`;
+  return `<div class="cu-body">
+    ${rows || `<div class="row-meta" style="padding:6px 2px;">Bu bobga hali vazifa biriktirilmagan. Bob ochilsa, boshqa shart qo'yilmaydi.</div>`}
+    <div class="flexrow" style="align-items:flex-end;margin-top:10px;">
+      <div><label>Vazifa turi</label>${typeSel}</div>
+      <div><label>Qaysi biri</label>${itemSel}</div>
+      ${nt.type !== 'hw' ? `<div><label>Kerakli foiz</label><input type="number" id="cuNtMin" min="0" max="100" value="80" style="width:90px;"></div>` : ''}
+      <button class="btn-primary btn-small" onclick="cuAAddTask(${jsArg(u.id)})">${icon('plus')}Biriktirish</button>
+    </div>
+    <p class="row-meta" style="margin-top:8px;">Test va imtihonni talaba bir marta topshiradi: past natijada qayta topshirishga o'qituvchi ruxsat berishi kerak. Mashq mavzusi va provodka istagancha takrorlanadi.</p>
+  </div>`;
+}
+function cuAUnit(id){ return state.cuAdmin.draft.units.find(u=> u.id === id); }
+function cuAGroup(v){ state.cuAdmin.group = v; cuADraw(); }
+function cuATitle(id, v){ const u = cuAUnit(id); if(u){ u.title = String(v).trim().slice(0, 200); cuADraw(); } }
+function cuADate(id, v){
+  const A = state.cuAdmin, g = A.group, D = A.draft; if(!g) return;
+  D.dates[g] = D.dates[g] || {};
+  if(/^\d{4}-\d{2}-\d{2}$/.test(v)) D.dates[g][id] = v; else delete D.dates[g][id];
+  cuADraw();
+}
+function cuAForce(id, on){
+  const A = state.cuAdmin, g = A.group, D = A.draft; if(!g) return;
+  const s = new Set(D.open[g] || []); if(on) s.add(id); else s.delete(id);
+  if(s.size) D.open[g] = [...s]; else delete D.open[g];
+  cuADraw();
+}
+function cuAExpand(id){ const A = state.cuAdmin; A.expand = A.expand === id ? null : id; A.newTask = { type:'test' }; cuADraw(); }
+function cuAToggleActive(id){ const u = cuAUnit(id); if(u){ u.active = !u.active; cuADraw(); } }
+async function cuADelUnit(id){
+  const u = cuAUnit(id); if(!u) return;
+  if(!(await customConfirm(`«${u.n}-bob. ${u.title}» o'chirilsinmi? Biriktirilgan vazifalar ro'yxati va sanalari ham o'chadi (testlarning o'zi o'chmaydi).`))) return;
+  const D = state.cuAdmin.draft;
+  D.units = D.units.filter(x=> x.id !== id);
+  Object.keys(D.dates).forEach(g=>{ delete D.dates[g][id]; });
+  Object.keys(D.open).forEach(g=>{ D.open[g] = D.open[g].filter(x=> x !== id); if(!D.open[g].length) delete D.open[g]; });
+  if(state.cuAdmin.expand === id) state.cuAdmin.expand = null;
+  cuADraw();
+}
+function cuAAddUnit(){
+  const D = state.cuAdmin.draft; const n = D.units.reduce((m,u)=> Math.max(m, u.n), 0) + 1;
+  D.units.push({ id:'u' + String(n).padStart(2, '0') + '_' + Math.random().toString(36).slice(2,5), n, title:`${n}-bob`, sub:'', active:true, tasks:[] });
+  cuADraw();
+}
+function cuALoadDefault(){
+  const D = state.cuAdmin.draft;
+  D.units = CU_DEFAULTS.map(([n, title, sub])=> ({ id:'u' + String(n).padStart(2, '0'), n, title, sub, active:true, tasks:[] }));
+  cuADraw();
+}
+function cuAFill(){
+  const A = state.cuAdmin, g = A.group, D = A.draft; if(!g) return;
+  const start = (document.getElementById('cuFillStart') || {}).value, step = Math.max(1, Math.min(60, parseInt((document.getElementById('cuFillStep') || {}).value, 10) || 3));
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(start || '')){ showToast("1-bob sanasini tanlang.", true); return; }
+  const base = new Date(start + 'T12:00:00');
+  D.dates[g] = D.dates[g] || {};
+  D.units.filter(u=> u.active).forEach((u, i)=>{ const d = new Date(base.getTime() + i * step * 86400000); D.dates[g][u.id] = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; });
+  cuADraw();
+}
+async function cuAClearDates(){
+  const A = state.cuAdmin, g = A.group; if(!g || !A.draft.dates[g]) return;
+  if(!(await customConfirm(`«${g}» guruhining hamma sanalari o'chirilsinmi?`))) return;
+  delete A.draft.dates[g]; cuADraw();
+}
+async function cuACopyDates(){
+  const A = state.cuAdmin, g = A.group, from = (document.getElementById('cuCopyFrom') || {}).value;
+  if(!g || !from) return;
+  if(!(await customConfirm(`«${from}» guruhining sanalari «${g}» ga ko'chiriladi. Bu guruhdagi hozirgi sanalar almashadi. Davom etasizmi?`))) return;
+  A.draft.dates[g] = Object.assign({}, A.draft.dates[from] || {}); cuADraw();
+}
+function cuANtType(v){ state.cuAdmin.newTask = { type:v }; cuADraw(); }
+function cuAAddTask(uid){
+  const u = cuAUnit(uid); if(!u) return;
+  const type = (document.getElementById('cuNtType') || {}).value || 'test', item = (document.getElementById('cuNtItem') || {}).value;
+  if(type !== 'prov' && !item){ showToast("Biriktiriladigan elementni tanlang.", true); return; }
+  const minEl = document.getElementById('cuNtMin');
+  const min = minEl ? Math.min(100, Math.max(0, parseInt(minEl.value, 10) || 0)) : 80;
+  if(type !== 'prov' && u.tasks.some(t=> t.type === type && t.ref === item)){ showToast("Bu vazifa shu bobga allaqachon biriktirilgan.", true); return; }
+  if(type === 'prov' && u.tasks.some(t=> t.type === 'prov' && t.cat === (item || ''))){ showToast("Bu provodka shu bobga allaqachon biriktirilgan.", true); return; }
+  u.tasks.push({ id:cuNewId('k_'), type, ref:(type === 'prov' ? '' : item), cat:(type === 'prov' ? (item || '') : ''), min:(type === 'hw' ? 0 : min), req:true });
+  cuADraw();
+}
+function cuATaskSet(uid, tid, k, v){
+  const u = cuAUnit(uid); if(!u) return; const t = u.tasks.find(x=> x.id === tid); if(!t) return;
+  if(k === 'min') t.min = Math.min(100, Math.max(0, parseInt(v, 10) || 0));
+  if(k === 'req') t.req = !!v;
+  cuADraw();
+}
+function cuADelTask(uid, tid){ const u = cuAUnit(uid); if(!u) return; u.tasks = u.tasks.filter(t=> t.id !== tid); cuADraw(); }
+async function cuASave(){
+  const A = state.cuAdmin; if(!A || !A.draft || !cuADirty()) return;
+  const D = A.draft;
+  const ok = await cuSaveCfg(D);
+  if(!ok) return;
+  A.saved = cuStrip(D); state.curr = null; state.cu = null;
+  showToast("Dastur saqlandi ✓");
+  cuADraw();
+}
+
 /* ============ ADMIN / OWNER FLOW ============ */
 /* Yuqori panel ixchamlashtirildi: 5 ta asosiy bo'lim + (kerak bo'lsa) ikkinchi qatorda ichki bo'limlar.
    Ichki bo'limlarning eski nomlari (switchAdminTab('homework') va h.k.) o'zgarmagan. «attendance» — «Guruh nazorati»ga yo'naltiriladi. */
 const ADMIN_SECTIONS = [
   { id:'home',    label:'Bosh sahifa',    short:'Bosh',      ic:'home',     tabs:['home'] },
   { id:'monitor', label:'Guruh nazorati', short:'Nazorat',   ic:'activity', tabs:['monitor'] },
-  { id:'lesson',  label:'Dars',           short:'Dars',      ic:'book',     tabs:['tests','exams','practice','homework','materials'] },
+  { id:'lesson',  label:'Dars',           short:'Dars',      ic:'book',     tabs:['dastur','tests','exams','practice','homework','materials'] },
   { id:'people',  label:'Talabalar',      short:'Talabalar', ic:'users',    tabs:['groups','results','chats','accounts','block'] },
   { id:'system',  label:'Tizim',          short:'Tizim',     ic:'chart',    tabs:['analytics','log','help'] }
 ];
 const ADMIN_OWNER_SECTION = { id:'owner', label:'Rahbar nazorati', short:'Rahbar', ic:'shield', tabs:['owner'], owner:true };
-const ADMIN_SUBTAB = { tests:'Testlar', exams:'Imtihon', practice:'Mashq', homework:'Uyga vazifa', materials:'Materiallar', groups:'Guruhlar', results:'Natijalar', chats:'Savol-javob', accounts:'Loginlar', block:'Bloklash', analytics:'Tahlil', log:'Jurnal', help:'Yordam' };
+const ADMIN_SUBTAB = { dastur:'Dastur', tests:'Testlar', exams:'Imtihon', practice:'Mashq', homework:'Uyga vazifa', materials:'Materiallar', groups:'Guruhlar', results:'Natijalar', chats:'Savol-javob', accounts:'Loginlar', block:'Bloklash', analytics:'Tahlil', log:'Jurnal', help:'Yordam' };
 const ADMIN_SUBSHORT = { homework:'Vazifa', chats:'Savollar' };   // telefonda qisqa nom
 function adminSecOf(tab){ return ADMIN_SECTIONS.concat([ADMIN_OWNER_SECTION]).find(x=> x.tabs.includes(tab)) || null; }
 function adminShowTab(tab){
@@ -9404,7 +9906,12 @@ async function switchAdminTab(tab){
     if(!(await customConfirm("Saqlanmagan davomat belgilari bor. Baribir o'tasizmi? (Belgilar saqlanmaydi)"))) return;
     state.att.dirty = false; state.att.draft = null;
   }
+  if(state.cuAdmin && cuADirty() && tab !== 'dastur' && navActiveAdminTab() === 'dastur'){
+    if(!(await customConfirm("Dasturda saqlanmagan o'zgarishlar bor. Baribir o'tasizmi? (O'zgarishlar saqlanmaydi)"))) return;
+    state.cuAdmin = null;
+  }
   adminShowTab(tab);
+  if(tab==='dastur') renderAdminDastur();
   if(tab==='home') renderAdminHome();
   if(tab==='monitor') renderAdminMonitor();
   if(tab==='tests') renderAdminTests();
@@ -12202,7 +12709,9 @@ async function renderAdminAccounts(){
   googleBoxRender().catch(e=> console.error('googleBox', e));
 }
 /* ============ GOOGLE ORQALI KIRISH (admin: talabalar emaillari) ============
-   Ro'yxat bazada "secret:emails" yozuvida: { v:1, map:{ "email": { ident, name, group } } }. Uni faqat xodimlar o'qiy va yoza oladi.
+   Ro'yxat bazada "secret:emails" yozuvida: { v:1, map:{ "email": { ident, slug, name, group } } }. Uni faqat xodimlar o'qiy va yoza oladi.
+   slug — chat/avatar/roster/note kalitlaridagi ism belgisi (slugify(name)); ident — progress/pboard/hw-sub/natija kalitlaridagi belgi.
+   yozuv-qulf.sql shu ikkalasi bo'yicha talabaning yozuvlarini faqat uning Google hisobiga ruxsat etadi.
    Talaba nomi/guruhi test va imtihon natijasiga shu ro'yxatdan olinadi (server tomonida). */
 const GE_KEY = 'secret:emails';
 function geNorm(v){ return String(v || '').trim().toLowerCase(); }
@@ -12222,7 +12731,8 @@ function geEntry(name, group){
   const ident = studentIdentity(nm);
   if(!nm || !/[a-z0-9]/.test(ident) || ident === 'student' && !/student/i.test(nm)) return null;
   const acct = ((state.config && state.config.studentAccounts) || []).find(a=> studentIdentity(a.fullName) === ident);
-  return { ident, name: acct ? acct.fullName : nm, group: String(group || (acct && acct.group) || '').trim().slice(0, 120) };
+  const finalName = acct ? acct.fullName : nm;
+  return { ident, slug: slugify(finalName), name: finalName, group: String(group || (acct && acct.group) || '').trim().slice(0, 120) };
 }
 async function googleToggle(){
   const cfg = state.config; if(!cfg) return;
