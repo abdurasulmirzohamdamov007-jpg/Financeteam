@@ -659,7 +659,7 @@ body{font-family:var(--body);}
 .ft-brand img{width:40px;height:40px;border-radius:11px;flex:none;box-shadow:none;}
 .ft-brand b{display:block;font:700 17px var(--disp);letter-spacing:.01em;line-height:1.15;}
 .ft-brand small{display:block;font:400 11px var(--mono);color:var(--ink-soft);margin-top:2px;}
-.ft-g{font:500 11px var(--mono);letter-spacing:.08em;color:var(--ink-soft);padding:18px 12px 6px;}
+.ft-nav{display:flex;flex-direction:column;gap:3px;margin-top:22px;}
 .ft-it{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border-radius:12px;border:0;background:transparent;color:var(--ink);font:500 15px var(--body);text-align:left;cursor:pointer;transition:background .12s;}
 .ft-it .t{flex:1;}
 .ft-it:hover{background:var(--tint2);}
@@ -799,6 +799,48 @@ body.ft-shell #screen-test-list[data-view="hw"]>.toolbar{display:none;}
 
 .fh-status{margin-bottom:18px;}
 .fh-status .pr-head{margin-bottom:0;}
+
+.fh-quote-top{margin:0 0 14px;}
+.fh-quote-top .quote-box{margin:0;padding:10px 14px;}
+.fh-quote-top .quote-text{font-size:.98rem;}
+.fh-quote-top .quote-by{font-size:.8rem;margin-top:2px;}
+.ft-chip .count-badge{margin-left:7px;vertical-align:1px;}
+.lb-ctl{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;}
+.lb-sort{background:none;border:0;padding:0;color:inherit;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline dotted;}
+.lb-sort.on{color:var(--teal);text-decoration:none;}
+.lb-ctl .ft-seg{margin-bottom:0;}
+body.ft-shell #screen-practice>.toolbar{display:none;}
+</style>
+<style id="faShellCss">
+/* ===== p70: admin / rahbar — talaba qobig'i bilan bir xil yon panel, pastki panel va yorliqlar ===== */
+body.ft-staff #adminTabsBar{display:none;}
+body.ft-staff #ftTopAv{display:none !important;}
+body.ft-staff #adminSubBar{display:flex;gap:8px;overflow-x:auto;margin:0 0 16px;padding:2px 0 4px;scrollbar-width:none;}
+body.ft-staff #adminSubBar::-webkit-scrollbar{display:none;}
+body.ft-staff #adminSubBar .tab{flex:0 0 auto;border:1px solid var(--edge);background:var(--card);color:var(--ink);padding:9px 16px;border-radius:999px;font:600 14px var(--body);}
+body.ft-staff #adminSubBar .tab.active{background:var(--teal);border-color:var(--teal);color:#fff;}
+:root:not([data-theme="light"]) body.ft-staff #adminSubBar .tab.active{color:#06231E;}
+body.ft-staff #adminSubBar .tab.hidden{display:none;}
+body.ft-staff .admin-tab.card{background:var(--card);border:1px solid var(--edge);border-radius:18px;box-shadow:none;padding:26px 28px;}
+body.ft-staff #screen-admin-dashboard>.toolbar{margin-bottom:12px;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:12px;}
+body.ft-staff #dashboardTitle{flex:1 1 auto;min-width:0;}
+body.ft-staff #dashboardTitle{font-family:var(--disp);letter-spacing:-.01em;}
+@media (min-width:900px){
+  body.ft-staff #screen-admin-dashboard>.toolbar{display:none;}
+  body.ft-staff #adminSubBar{margin-top:2px;}
+}
+@media (max-width:899px){
+  body.ft-staff #dashboardTitle{font-size:1.3rem;}
+  body.ft-staff .ft-bi{font-size:10px;}
+}
+@media (max-width:640px){ body.ft-staff .admin-tab.card{padding:16px 14px;} }
+body.ft-staff .gm-card{background:var(--tint2);}
+body.ft-staff .att-foot{background:transparent;}
+body.ft-staff .home-stat-box{background:var(--card);box-shadow:none;border-radius:16px;}
+body.ft-staff .home-stat-box .num{font-family:var(--disp);font-size:2rem;font-weight:700;color:var(--ink);line-height:1.05;}
+body.ft-staff .home-stat-box .lbl{text-transform:none;letter-spacing:0;font-size:.85rem;font-weight:500;}
+body.ft-staff .home-stat-box.clickable:hover{transform:none;box-shadow:none;border-color:var(--teal);}
+body.ft-staff .lead{font-family:var(--disp);letter-spacing:-.01em;}
 </style>
 </head>
 <body>
@@ -925,7 +967,7 @@ body.ft-shell #screen-test-list[data-view="hw"]>.toolbar{display:none;}
   <!-- STUDENT: LEADERBOARD -->
   <div id="screen-leaderboard" class="card hidden">
     <div class="toolbar">
-      <div class="lead" style="margin:0;">Guruh reytingi</div>
+      <div class="lead" style="margin:0;">Reyting</div>
       <button class="btn-ghost btn-small" onclick="renderTestList()">Orqaga</button>
     </div>
     <div id="leaderboardBody"></div>
@@ -3736,12 +3778,13 @@ function prRenderCenter(){
   const p = state.progress; if(!p) return;
   state.prAtCenter = true;
   const _sh = document.body.classList.contains('ft-shell');
-  const tabs = PR_TABS.filter(([id])=> !_sh || id==='badges' || id==='board').map(([id,label])=> `<button class="tab ${state.prTab===id?'active':''}" onclick="showPractice('${id}')">${(_sh && id==='board') ? 'Ball reytingi' : label}</button>`).join('');
+  const tabs = PR_TABS.filter(()=> !_sh).map(([id,label])=> `<button class="tab ${state.prTab===id?'active':''}" onclick="showPractice('${id}')">${(_sh && id==='board') ? 'Ball reytingi' : label}</button>`).join('');
   document.getElementById('practiceTabs').innerHTML = tabs;
   document.getElementById('practiceHead').innerHTML = prRenderHead(p);
   const body = document.getElementById('practiceBody');
   if(state.prTab==='topics') prRenderTopics(body);
   else if(state.prTab==='prov') provRender(body);
+  else if(state.prTab==='errs') ftErrsRender(body);
   else if(state.prTab==='badges') badgesRender(body);
   else prRenderBoard(body);
 }
@@ -3766,6 +3809,47 @@ function prRenderTopics(body){
     html += `<div class="row-item" style="margin-top:12px;"><span class="row-title">Nazorat testlaridagi xatolarim<br><span class="row-meta">Oldin noto'g'ri javob bergan ${window._practicePool.length} ta savol (ball bermaydi)</span></span><button class="btn-ghost btn-small" onclick="startPractice()">Boshlash</button></div>`;
   }
   body.innerHTML = html;
+}
+async function prStartWrong(){
+  let p = state.progress;
+  if(!p || p._loadFailed){ p = await prLoad(true); if(p._loadFailed){ showToast("Natijalarni yuklab bo'lmadi. Internetni tekshiring.", true); return; } }
+  if(!state.practiceCfg) state.practiceCfg = await loadPracticeConfig();
+  const qs = [];
+  prTopicsForMe(state.practiceCfg).forEach(t=> (t.questions || []).forEach(q=>{ const e = p.pq[q.id]; if(e && e.w) qs.push({ ...q }); }));
+  if(!qs.length){ showToast("Xato qilingan mashq savoli yo'q.", true); return; }
+  state.prAtCenter = false;
+  state.pr = { topicId:'__wrong', topicName:'Xatolarim', queue:prShuffle(qs).slice(0, 20), i:0, right:0, wrong:[], pts:0, mastered:0, locked:false, order:[], answered:0 };
+  document.getElementById('practiceTabs').innerHTML = '';
+  document.getElementById('practiceHead').innerHTML = '';
+  prRenderQ();
+}
+/* Yagona «Xatolar daftari»: provodka, mashq savollari, Qo'llanma va nazorat testlari xatolari bir joyda */
+async function ftErrsRender(body){
+  body.innerHTML = `<div class="loading">Yuklanmoqda...</div>`;
+  try{
+    if(!state.provCfg || state.provCfgAt < Date.now() - 20000){ state.provCfg = await loadProvConfig(); state.provCfgAt = Date.now(); }
+    if(!state.practiceCfg) state.practiceCfg = await loadPracticeConfig();
+  }catch(e){}
+  const p = state.progress; if(!p){ body.innerHTML = `<div class="empty">Natijalar yuklanmadi.</div>`; return; }
+  kqProvMigrate(p);
+  const items = (p.drill && p.drill.items) || {}, ops = provAllOps(state.provCfg || { ops:[], disabled:[] });
+  const provW = ops.filter(o=> items[o.id] && items[o.id].w).length;
+  let pqW = 0; try{ prTopicsForMe(state.practiceCfg || { topics:[] }).forEach(t=> (t.questions || []).forEach(q=>{ const e = p.pq[q.id]; if(e && e.w) pqW++; })); }catch(e){}
+  const kqW = kqHas() ? kqErrCount(p) : 0;
+  const oldW = (window._practicePool && window._practicePool.length) || 0;
+  const row = (title, meta, n, btn, act)=> `<div class="row-item"><span class="row-title">${title}<br><span class="row-meta">${meta}</span></span>${n ? `<button class="btn-primary btn-small" onclick="${act}">${btn}</button>` : `<span class="row-meta">Xato yo'q</span>`}</div>`;
+  const total = provW + pqW + kqW + oldW;
+  body.innerHTML = `<div class="lead" style="font-size:1.2rem;margin:4px 0 4px;">Xatolar daftari</div><p class="desc">${total ? `Jami <b>${total}</b> ta xato. To'g'ri javob bersangiz, xato daftardan o'chadi.` : "Hozircha xato yo'q — ajoyib!"}</p>` +
+    row('Provodka', n0(provW) + ' ta provodkada adashgansiz', provW, 'Mashq qilish', "provStart({wrong:true})") +
+    row('Mashq savollari', n0(pqW) + ' ta savolda adashgansiz', pqW, 'Mashq qilish', 'prStartWrong()') +
+    (kqHas() ? row("Qo'llanma", n0(kqW) + " ta savolda adashgansiz (bob testi, trenajyor, takrorlash)", kqW, 'Mashq qilish', 'ftErrCourse()') : '') +
+    (oldW ? row('Nazorat testlari', oldW + " ta savol (ball bermaydi)", oldW, 'Mashq qilish', 'startPractice()') : '');
+}
+function n0(n){ return n ? String(n) : '0'; }
+async function ftErrCourse(){
+  await ftOpenView('dastur');
+  const k = state._kq;
+  if(k && k.host.isConnected){ try{ k.api.errors(); }catch(e){} state._ftAct = 'errs'; try{ ftSync(); }catch(e){} }
 }
 function prOpenTopic(id){
   const t = (state.practiceCfg.topics||[]).find(x=>x.id===id); if(!t) return;
@@ -3857,8 +3941,9 @@ async function prFinish(early){
     ${S.mastered?`<p class="desc" style="text-align:center;">Bu mashqda <b>${S.mastered}</b> ta savol o'zlashtirildi.</p>`:''}
     ${S.wrong.length?`<p class="desc" style="text-align:center;">${S.wrong.length} ta savolda adashdingiz. Ular keyingi mashqda birinchi bo'lib chiqadi.</p>`:`<p class="desc" style="text-align:center;">Barakalla — xatosiz!</p>`}
     <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-      <button class="btn-primary" onclick="prStart('${S.topicId}','smart')">Yana mashq qilish</button>
-      <button class="btn-ghost" onclick="showPractice('topics')">Mavzularga qaytish</button>
+      ${S.topicId === '__wrong'
+        ? `<button class="btn-primary" onclick="prStartWrong()">Yana mashq qilish</button><button class="btn-ghost" onclick="showPractice('errs')">Xatolar daftariga qaytish</button>`
+        : `<button class="btn-primary" onclick="prStart('${S.topicId}','smart')">Yana mashq qilish</button><button class="btn-ghost" onclick="showPractice('topics')">Mavzularga qaytish</button>`}
     </div>`;
   document.getElementById('practiceHead').innerHTML = prRenderHead(p);
   state.pr = null;
@@ -3894,7 +3979,7 @@ const PROV_BUILTIN = PROV_OPS_RAW.map(r=>({ id:r[0], lv:r[1], cat:r[2], text:r[3
 const PROV_CATS = [...new Set(PROV_BUILTIN.map(o=>o.cat))];
 const PROV_DRILL_PTS = 3;
 async function loadProvConfig(){
-  const r = await storageGetStrict('prov-config');
+  const [r] = await Promise.all([ storageGetStrict('prov-config'), kqProvEnsure() ]);
   if(!r.ok) return { ops:[], disabled:[], _loadFailed:true };
   if(r.value){ try{ const c = JSON.parse(r.value); c.ops = c.ops||[]; c.disabled = c.disabled||[]; return c; }catch(e){} }
   return { ops:[], disabled:[] };
@@ -3907,7 +3992,7 @@ async function saveProvConfig(cfg){
 }
 function provAllOps(cfg){
   const dis = new Set((cfg && cfg.disabled) || []);
-  return [ ...PROV_BUILTIN.filter(o=>!dis.has(o.id)), ...(((cfg && cfg.ops) || []).filter(o=>o.active!==false)) ];
+  return [ ...PROV_BUILTIN.filter(o=>!dis.has(o.id)), ...kqProvVisible().filter(o=>!dis.has(o.id)), ...(((cfg && cfg.ops) || []).filter(o=>o.active!==false)) ];
 }
 /* Vaqt chegarasi (asos): 1 ta provodka — 25 s, 2 ta — 40 s, 3 ta — 55 s, 4 va undan ko'p — 70 s.
    Talaba tezlik rejimini tanlaydi: Sekin ×1,5 · Oddiy ×1 · Tez ×0,75 (5 soniyagacha yaxlitlanadi).
@@ -3951,20 +4036,21 @@ function provTimerStart(secs){
   tick();
   state.provTimer = setInterval(tick, 200);
 }
-function provAccName(code){ const a = PROV_BY_CODE[code]; return a ? a.name : null; }
+function provAccName(code){ const a = PROV_BY_CODE[code]; if(a) return a.name; const d = state._kqData; return (d && d.ACC && d.ACC[code]) || null; }
 function provFmt(n){ return String(n||0).replace(/\B(?=(\d{3})+(?!\d))/g,' '); }
 
 /* --- Talaba: Provodka tabi --- */
 async function provRender(body){
   body.innerHTML = `<div class="loading">Yuklanmoqda...</div>`;
   if(!state.provCfg || state.provCfgAt < Date.now()-20000){ state.provCfg = await loadProvConfig(); state.provCfgAt = Date.now(); }
-  const p = state.progress, ops = provAllOps(state.provCfg);
+  const p = state.progress; kqProvMigrate(p);
+  const ops = provAllOps(state.provCfg);
   const mine = id=> p.drill.items[id];
   const wrongCount = ops.filter(o=> mine(o.id) && mine(o.id).w).length;
   const masteredCount = ops.filter(o=> prIsMastered(mine(o.id))).length;
   const acc = p.drill.answered ? Math.round(100*p.drill.correct/p.drill.answered) : null;
   const btn = (label, onclick, cls)=> `<button class="${cls||'btn-ghost'}" onclick="${onclick}">${label}</button>`;
-  body.innerHTML = `<p class="desc">Xo'jalik amaliyot beriladi — siz <b>Debet</b> va <b>Kredit</b> hisobvaraq raqamlarini (4 xonali) yozasiz. Javob zumda tekshiriladi. <b>Vaqt cheklangan:</b> provodkalar soniga qarab vaqt beriladi (tezligini pastdan o'zingiz tanlaysiz); vaqt tugasa yozganingiz avtomatik tekshiriladi. Raqamini bilmasangiz, hisobvaraq nomining bir qismini yozib qidirishingiz yoki pastdagi «Hisoblar rejasi»dan foydalanishingiz mumkin. Bu ham <b>nazoratga ta'sir qilmaydi</b>.</p>
+  body.innerHTML = `<p class="desc">Debet va Kredit hisobvaraq raqamlarini (4 xonali) yozing. Javob zumda tekshiriladi; vaqt cheklangan (tezlikni pastdan tanlang). Raqamini bilmasangiz, «Hisoblar rejasi»dan foydalaning. <b>Nazoratga ta'sir qilmaydi.</b></p>
     <div id="provSpeedBox" class="prov-speed" style="margin-bottom:14px;"></div>
     <div class="stat-grid" style="margin-bottom:16px;">
       <div class="stat-box"><div class="num">${masteredCount}/${ops.length}</div><div class="lbl">O'zlashtirilgan</div></div>
@@ -4015,6 +4101,7 @@ async function provStart(f){
   let p = state.progress;
   if(p._loadFailed){ p = await prLoad(true); if(p._loadFailed){ showToast("Natijalarni yuklab bo'lmadi. Internetni tekshiring.", true); return; } }
   if(!state.provCfg) state.provCfg = await loadProvConfig();
+  kqProvMigrate(p);
   const queue = provPickQueue(provAllOps(state.provCfg), p, f||{});
   if(!queue.length){ showToast("Bu tanlov uchun amaliyot yo'q.", true); return; }
   state.prAtCenter = false;
@@ -4177,12 +4264,13 @@ async function provAdminRender(holder){
     ${cfg.ops.length?`<div class="tbl-wrap"><table><thead><tr><th>ID</th><th>Amaliyot</th><th>Daraja</th><th>Bo'lim</th><th>Provodka</th><th></th></tr></thead><tbody>${rowOps(cfg.ops,true)}</tbody></table></div>`:`<div class="empty">Hali o'zingizning amaliyotingiz yo'q.</div>`}
     <details id="provBuiltinDet" style="margin-top:20px;" ontoggle="provAdminBuiltinOpen(this)"><summary style="cursor:pointer;font-weight:700;">Tayyor to'plam (${PROV_BUILTIN.length} ta) — ko'rish va tekshirish</summary>
       <div id="provBuiltinBody" style="margin-top:10px;"></div></details>`;
+  if(kqProvOps().length) holder.insertAdjacentHTML('beforeend', `<p class="row-meta" style="margin-top:16px;">Qo'llanma bob provodkalari: <b>${kqProvOps().length} ta</b> — ular «N-bob» bo'limi sifatida avtomatik qo'shiladi, talaba faqat ochilgan boblarniki bilan ishlaydi. Ularni Qo'llanma kontentida tahrirlang.</p>`);
   provAdminCount();
 }
 function provAdminCount(){
   const el = document.getElementById('provActiveCount'); if(!el || !state.provCfg) return;
   const dis = new Set(state.provCfg.disabled);
-  el.textContent = PROV_BUILTIN.filter(o=>!dis.has(o.id)).length + state.provCfg.ops.filter(o=>o.active!==false).length;
+  el.textContent = PROV_BUILTIN.filter(o=>!dis.has(o.id)).length + kqProvOps().filter(o=>!dis.has(o.id)).length + state.provCfg.ops.filter(o=>o.active!==false).length;
 }
 window._provB = { q:'', cat:'', lv:'', only:'', limit:80 };
 function provAdminBuiltinOpen(det){
@@ -4593,7 +4681,7 @@ async function gmLoadGlobal(force){
       fetchAllResults().catch(()=>[]), fetchAllExamResultsEvery().catch(()=>[])
     ]);
     if(hwCfg._loadFailed) fail.add('hw');
-    const ops = new Map(); PROV_BUILTIN.forEach(o=> ops.set(o.id, o)); ((prov && prov.ops) || []).forEach(o=> ops.set(o.id, o));
+    const ops = new Map(); PROV_BUILTIN.forEach(o=> ops.set(o.id, o)); kqProvOps().forEach(o=> ops.set(o.id, o)); ((prov && prov.ops) || []).forEach(o=> ops.set(o.id, o));
     G.glob = { t:Date.now(), fail, hwItems:hwCfg.items || [], pcfg, ops, subs, grades, prog, ros, res, ex };
     return G.glob;
   })().finally(()=>{ G.globP = null; });
@@ -6181,7 +6269,7 @@ async function prAdminErrors(){
   const holder = document.getElementById('prErrHolder'); if(!holder) return;
   if(!state.prErr) state.prErr = { group:'', min:3 };
   const [rows, pcfg] = await Promise.all([ storageGetObjects('progress:', {fresh:true}), loadProvConfig() ]);
-  const ops = new Map(); PROV_BUILTIN.forEach(o=> ops.set(o.id, o)); (pcfg.ops || []).forEach(o=> ops.set(o.id, o));
+  const ops = new Map(); PROV_BUILTIN.forEach(o=> ops.set(o.id, o)); kqProvOps().forEach(o=> ops.set(o.id, o)); (pcfg.ops || []).forEach(o=> ops.set(o.id, o));
   state._prErr = { rows, ops };
   prErrDraw();
 }
@@ -7439,16 +7527,18 @@ const FT_IC = {
 };
 function ftIcon(k){ return `<svg class="ft-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="${FT_IC[k] || ''}"/></svg>`; }
 const FT_SHELL_SCREENS = ['screen-test-list','screen-student-profile','screen-student-me','screen-practice','screen-leaderboard','screen-materials','screen-chat','screen-test-result','screen-exam-result'];
-const FT_GROUPS = [
-  { g:'ASOSIY', it:[['home','Bugun','home'],['dastur','Kurs','course'],['me','Men','user','studentChatBadge','ft-cb-teal'],['mats','Materiallar','book','materialsCountBadge','ft-cb-teal']] },
-  { g:'VAZIFALAR', it:[['tests','Testlar','tests','studentTestsBadge','ft-cb-gold'],['exams','Imtihonlar','exams','studentExamsBadge','ft-cb-gold'],['hw','Uyga vazifa','hw','studentHwBadge','ft-cb-gold']] },
-  { g:'MASHQ', it:[['prov','Provodka','prov'],['topics','Savollar','ask'],['cards','Kartalar','cards'],['errs','Xatolar daftari','err']] }
+/* p68: ixcham tuzilma — 6 band; Vazifalar va Mashq ichida tepada yorliqlar. Badge manbalari (studentTestsBadge...) yashirin omborda turadi. */
+const FT_NAV = [
+  ['home','Bugun','home'], ['dastur','Kurs','course'], ['_task','Vazifalar','tests','ftSideTask','ft-cb-gold'],
+  ['_drill','Mashq','bolt'], ['mats','Materiallar','book','ftSideMats','ft-cb-teal'], ['me','Men','user','ftSideMe','ft-cb-teal']
 ];
-const FT_NEEDS_KURS = { dastur:1, cards:1, errs:1 };
-const FT_ME = [['results','Natijalar'],['rank','Reyting'],['chat','Savol-javob'],['profile','Profil'],['mats','Materiallar']];
-const FT_TASK = [['tests','Testlar'],['exams','Imtihonlar'],['hw','Uyga vazifa']];
+const FT_SEC = { tests:'_task', exams:'_task', hw:'_task', prov:'_drill', topics:'_drill', cards:'_drill', errs:'_drill', me:'me', results:'me', rank:'me', badges:'me', chat:'me', profile:'me', mats:'mats', home:'home', dastur:'dastur' };
+const FT_STORE = ['studentTestsBadge','studentExamsBadge','studentHwBadge','studentChatBadge'];
+const FT_NEEDS_KURS = { dastur:1, cards:1 };
+const FT_ME = [['results','Natijalar'],['rank','Reyting'],['badges','Yutuqlar'],['chat','Savol-javob','studentChatBadge'],['profile','Profil'],['mats','Materiallar']];
+const FT_TASK = [['tests','Testlar','studentTestsBadge'],['exams','Imtihonlar','studentExamsBadge'],['hw','Uyga vazifa','studentHwBadge']];
 const FT_DRILL = [['topics','Savollar'],['prov','Provodka'],['cards','Kartalar'],['errs','Xatolar daftari']];
-function ftOn(){ return !!(state.studentSlug && !state.role && !state.liveGuest && FT_SHELL_SCREENS.some(navShown)); }
+function ftOn(){ return !!((state.studentSlug && !state.role && !state.liveGuest && FT_SHELL_SCREENS.some(navShown)) || (state.role && navShown('screen-admin-dashboard'))); }
 function ftActive(){
   if(state._ftAct) return state._ftAct;
   const sh = navShown;
@@ -7456,12 +7546,12 @@ function ftActive(){
   if(sh('screen-student-profile') || sh('screen-leaderboard') || sh('screen-student-me')) return 'me';
   if(sh('screen-materials')) return 'mats';
   if(sh('screen-chat')) return 'chat';
-  if(sh('screen-practice')) return state.prTab === 'prov' ? 'prov' : 'topics';
+  if(sh('screen-practice')) return state.prTab === 'prov' ? 'prov' : (state.prTab === 'badges' ? 'badges' : (state.prTab === 'errs' ? 'errs' : 'topics'));
   if(sh('screen-test-result')) return 'tests';
   if(sh('screen-exam-result')) return 'exams';
   return '';
 }
-function ftMeSub(){ return navShown('screen-chat') ? 'chat' : navShown('screen-leaderboard') ? 'rank' : (navShown('screen-student-me') ? 'profile' : 'results'); }
+function ftMeSub(){ return (navShown('screen-practice') && state.prTab === 'badges') ? 'badges' : navShown('screen-chat') ? 'chat' : navShown('screen-leaderboard') ? 'rank' : (navShown('screen-student-me') ? 'profile' : 'results'); }
 function ftBuild(){
   const side = document.getElementById('ftSide'), bar = document.getElementById('ftBar');
   if(!side || !bar) return;
@@ -7472,15 +7562,11 @@ function ftBuild(){
   const keep = {};
   side.querySelectorAll('.count-badge').forEach(b=>{ keep[b.id] = { t:b.textContent, c:b.className, s:b.getAttribute('style') }; });
   const logoEl = document.querySelector('.masthead .brand img'), logo = logoEl ? logoEl.getAttribute('src') : '';
-  const item = (id, label, ic, badge, bcls)=> {
-    const b = !badge ? '' : (badge === 'materialsCountBadge'
-      ? `<span class="count-badge ${bcls || ''}" id="${badge}" style="display:none;"></span>`
-      : `<span class="count-badge hidden ${bcls || ''}" id="${badge}"></span>`);
-    return `<button type="button" class="ft-it" data-id="${id}" onclick="ftGo('${id}')">${ftIcon(ic)}<span class="t">${label}</span>${b}</button>`;
-  };
+  const item = (id, label, ic, badge, bcls)=> `<button type="button" class="ft-it" data-id="${id}" onclick="ftGo('${id}')">${ftIcon(ic)}<span class="t">${label}</span>${badge ? `<span class="count-badge hidden ${bcls || ''}" id="${badge}"></span>` : ''}</button>`;
+  const store = `<div id="ftBadgeStore" hidden>${FT_STORE.map(id=> `<span class="count-badge hidden" id="${id}"></span>`).join('')}<span class="count-badge" id="materialsCountBadge" style="display:none;"></span></div>`;
   side.innerHTML = `<button type="button" class="ft-brand" onclick="ftGo('home')" aria-label="Bugun"><img src="${logo}" alt=""><span><b>FINANCE TEAM</b><small>Ta'lim markazi</small></span></button>
-    ${FT_GROUPS.map(g=>{ const its = g.it.filter(x=> kurs || !FT_NEEDS_KURS[x[0]]); return its.length ? `<div class="ft-g">${g.g}</div>` + its.map(x=> item(...x)).join('') : ''; }).join('')}
-    <div class="ft-foot"><button type="button" class="ft-user" onclick="openStudentMenu()" aria-label="Profil menyusi">${avHtml(myIdentity(), state.studentName, 38)}<span class="nm"><b>${escapeHtml(state.studentName || '')}</b><small>${escapeHtml(state.studentGroup || 'guruhsiz')}</small></span></button><button type="button" class="theme-toggle" onclick="toggleTheme()" title="Yorug' / qorong'i rejim" aria-label="Rejimni almashtirish"></button></div>`;
+    <div class="ft-nav">${FT_NAV.filter(x=> kurs || !FT_NEEDS_KURS[x[0]]).map(x=> item(...x)).join('')}</div>
+    <div class="ft-foot"><button type="button" class="ft-user" onclick="openStudentMenu()" aria-label="Profil menyusi">${avHtml(myIdentity(), state.studentName, 38)}<span class="nm"><b>${escapeHtml(state.studentName || '')}</b><small>${escapeHtml(state.studentGroup || 'guruhsiz')}</small></span></button><button type="button" class="theme-toggle" onclick="toggleTheme()" title="Yorug' / qorong'i rejim" aria-label="Rejimni almashtirish"></button></div>${store}`;
   Object.keys(keep).forEach(id=>{ const b = document.getElementById(id); if(!b) return; b.textContent = keep[id].t; b.className = keep[id].c; if(keep[id].s != null) b.setAttribute('style', keep[id].s); });
   try{ avHydrate(side); }catch(e){}
   const bi = (id, label, ic, badge)=> `<button type="button" class="ft-bi" data-id="${id}" onclick="ftGo('${id}')">${ftIcon(ic)}<span>${label}</span>${badge ? `<span class="count-badge hidden ft-cb-gold" id="${badge}"></span>` : ''}</button>`;
@@ -7490,34 +7576,42 @@ function ftBuild(){
 function ftSubRender(act){
   const el = document.getElementById('ftSub'); if(!el) return;
   const kurs = !!dasturTabOn();
+  const sec = FT_SEC[act] || '';
   let chips = null, mOnly = false, cur = act;
-  if(act === 'me' || act === 'chat'){ chips = FT_ME; cur = ftMeSub(); }
+  if(sec === '_task'){ chips = FT_TASK; }
+  else if(sec === '_drill'){ chips = FT_DRILL.filter(c=> kurs || !FT_NEEDS_KURS[c[0]]); }
+  else if(sec === 'me'){ chips = FT_ME; cur = ftMeSub(); }
   else if(act === 'mats'){ chips = FT_ME; mOnly = true; }
-  else if(act === 'tests' || act === 'exams' || act === 'hw'){ chips = FT_TASK; mOnly = true; }
-  else if(act === 'prov' || act === 'topics' || act === 'cards' || act === 'errs'){ chips = FT_DRILL.filter(c=> kurs || !FT_NEEDS_KURS[c[0]]); mOnly = true; }
   if(!chips){ el.className = ''; el.innerHTML = ''; return; }
   el.className = 'on' + (mOnly ? ' m-only' : '');
-  el.innerHTML = chips.map(([id, l])=> `<button type="button" class="ft-chip${id === 'mats' ? ' m-only' : ''}${id === cur ? ' on' : ''}" onclick="ftGo('${id}')">${l}</button>`).join('');
+  el.innerHTML = chips.map(([id, l, bd])=> `<button type="button" class="ft-chip${id === 'mats' ? ' m-only' : ''}${id === cur ? ' on' : ''}" onclick="ftGo('${id}')"${bd ? ` data-b="${bd}"` : ''}>${l}${bd ? '<span class="count-badge hidden"></span>' : ''}</button>`).join('');
+  ftBadgeMirror();
 }
 function ftBadgeMirror(){
   try{
     const n = id=>{ const e = document.getElementById(id); return (e && !e.classList.contains('hidden')) ? (parseInt(e.textContent, 10) || 0) : 0; };
     const set = (id, v)=>{ const e = document.getElementById(id); if(!e) return; e.textContent = v > 99 ? '99+' : String(v); e.classList.toggle('hidden', !(v > 0)); };
-    set('ftBarTask', n('studentTestsBadge') + n('studentExamsBadge') + n('studentHwBadge'));
-    set('ftBarMe', n('studentChatBadge'));
+    const tsk = n('studentTestsBadge') + n('studentExamsBadge') + n('studentHwBadge');
+    set('ftBarTask', tsk); set('ftSideTask', tsk);
+    set('ftBarMe', n('studentChatBadge')); set('ftSideMe', n('studentChatBadge'));
+    const mb = document.getElementById('materialsCountBadge');
+    set('ftSideMats', (mb && mb.style.display !== 'none') ? (parseInt(mb.textContent, 10) || 0) : 0);
+    document.querySelectorAll('#ftSub .ft-chip[data-b]').forEach(c=>{ const v = n(c.dataset.b), b = c.querySelector('.count-badge'); if(!b) return; b.textContent = v > 99 ? '99+' : String(v); b.classList.toggle('hidden', !(v > 0)); });
   }catch(e){}
 }
 function ftSync(){
   const on = ftOn();
   document.body.classList.toggle('ft-shell', on);
+  document.body.classList.toggle('ft-staff', on && !!state.role);
   if(!on) return;
+  if(state.role){ try{ faSync(); }catch(e){ console.error(e); } return; }
   ftBuild();
   const act = ftActive();
   if(act === 'tests' || act === 'exams' || act === 'hw') state._ftTask = act;
   if(act === 'prov' || act === 'topics' || act === 'cards' || act === 'errs') state._ftDrill = act;
-  const sideId = act === 'chat' ? 'me' : act;
+  const sideId = FT_SEC[act] || act;
   document.querySelectorAll('#ftSide [data-id]').forEach(b=>{ const o = b.dataset.id === sideId; b.classList.toggle('on', o); if(o) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
-  const barId = ({ tests:'_task', exams:'_task', hw:'_task', prov:'_drill', topics:'_drill', cards:'_drill', errs:'_drill', mats:'me', chat:'me' })[act] || act;
+  const barId = act === 'mats' ? 'me' : (FT_SEC[act] || act);
   document.querySelectorAll('#ftBar [data-id]').forEach(b=> b.classList.toggle('on', b.dataset.id === barId));
   ftSubRender(act);
   ftBadgeMirror();
@@ -7534,7 +7628,7 @@ async function ftGo(id){
   state._ftAct = null;
   if(id === '_task') id = state._ftTask || 'tests';
   if(id === '_drill') id = state._ftDrill || 'topics';
-  if((id === 'cards' || id === 'errs') && !dasturTabOn()) id = 'topics';
+  if(id === 'cards' && !dasturTabOn()) id = 'topics';
   if(id === 'home' || id === 'tests' || id === 'exams' || id === 'hw'){ await ftOpenView(id); return; }
   if(id === 'dastur'){
     await ftOpenView('dastur');
@@ -7542,13 +7636,15 @@ async function ftGo(id){
     return;
   }
   if(id === 'me' || id === 'results'){ await renderStudentProfile(); return; }
-  if(id === 'rank'){ await showLeaderboard('group'); return; }
+  if(id === 'rank'){ await showLeaderboard(); return; }
+  if(id === 'badges'){ await showPractice('badges'); return; }
   if(id === 'profile'){ await openStudentMe(); return; }
   if(id === 'mats'){ await showStudentMaterials(); return; }
   if(id === 'chat'){ await showStudentChat(); return; }
   if(id === 'prov'){ await showPractice('prov'); return; }
+  if(id === 'errs'){ await showPractice('errs'); return; }
   if(id === 'topics'){ await showPractice('topics'); return; }
-  if(id === 'cards' || id === 'errs'){
+  if(id === 'cards'){
     await ftOpenView('dastur');
     const k = state._kq;
     if(k && k.host.isConnected){ try{ if(id === 'cards') k.api.cards(); else k.api.errors(); }catch(e){} state._ftAct = id; ftSync(); if(id === 'cards'){ const tt = document.getElementById('studentViewTitle'); if(tt) tt.textContent = 'Kartalar'; } }
@@ -7590,13 +7686,19 @@ function ftNextStep(c){
     const cur = C.cur >= 0 ? C.units[C.cur] : null;
     if(!cur) return { eye:'KEYINGI QADAM', title:"Hozircha ochiq bob yo'q", text:esc(kqNextInfo() || "Keyingi bob ochilishini kuting."), btn:['Mashq qilish', "ftGo('topics')"], alt:null, ring:null };
     const req = cur.tasks.filter(t=> t.req && t.st !== 'bad'), dn = req.filter(t=> t.st === 'done').length;
-    const nxt = req.find(t=> t.st === 'todo' || (t.st === 'low' && t.type !== 'test' && t.type !== 'exam'));
+    const nxt = req.find(t=> t.st === 'todo' || t.st === 'low');
     const waiting = req.find(t=> t.st === 'wait');
     const ring = { done:dn, total:req.length };
     const head = `${cur.n}-bob: ${cur.title}`;
+    const pass = cuPass();
     if(nxt){
-      const need = (nxt.type !== 'hw' && nxt.min) ? ` Keyingi bobga o'tish uchun kamida ${nxt.min}% kerak.` : '';
+      const need = (cur.avg !== null || req.some(t=> typeof t.pct === 'number' || t.type === 'booktest')) ? ` Keyingi bobga o'tish uchun bob o'rtachasi kamida ${pass}% bo'lsin.` : '';
       return { eye:'KEYINGI QADAM', title:esc(head), text:`${esc(nxt.label)}.${need}`, btn:[FT_TASK_BTN[nxt.type] || 'Boshlash', `ftTaskGo(${cur.n},'${nxt.type}',${jsArg(nxt.ref)})`], alt:['Bobni ochish', `ftTaskGo(${cur.n},'open')`], ring };
+    }
+    if(cur.avgLow){
+      const imp = req.filter(t=> t.part || t.type === 'booktest').sort((a, b)=> (a.pct || 0) - (b.pct || 0))[0];
+      if(imp) return { eye:'KEYINGI QADAM', title:esc(head), text:`Bob o'rtachasi ${cur.avg}%, keyingi bob uchun kamida ${pass}% kerak. «${esc(imp.label)}» natijasini oshiring (hozir ${imp.pct || 0}%).`, btn:[FT_TASK_BTN[imp.type] || 'Davom etish', `ftTaskGo(${cur.n},'${imp.type}',${jsArg(imp.ref)})`], alt:['Bobni ochish', `ftTaskGo(${cur.n},'open')`], ring };
+      return { eye:'KEYINGI QADAM', title:esc(head), text:`Bob o'rtachasi ${cur.avg}%, kerak: ${pass}%. Qayta topshirish masalasida o'qituvchingizga murojaat qiling.`, btn:['Bobni ochish', `ftTaskGo(${cur.n},'open')`], alt:null, ring };
     }
     return { eye:'KEYINGI QADAM', title:esc(head), text: waiting ? "Natijangiz tekshirilmoqda. Tekshiruv tugagach keyingi bob ochiladi." : "Bob vazifalarini ko'rib chiqing.", btn:['Bobni ochish', `ftTaskGo(${cur.n},'open')`], alt:null, ring };
   }
@@ -7613,6 +7715,7 @@ function ftHomeTop(c){
   const att = c.extra && c.extra.att && c.extra.att.total ? c.extra.att : null;
   const stat = (ic, cls, num, lbl, go)=> `<div class="fh-stat"${go ? ` style="cursor:pointer;" onclick="${go}"` : ''}><span class="ic ${cls}">${ftIcon(ic)}</span><span class="n">${num}</span><span class="l">${lbl}</span></div>`;
   return `${ftPageHead(`${FT_DAY[d.getDay()]} · ${d.getDate()} ${FT_MON[d.getMonth()]}`.toUpperCase(), `${c.hello}, ${c.first}`, `${esc(c.level)}.${c.pendingGrade ? ` Baholanishi kutilayotgan imtihon: ${c.pendingGrade} ta.` : ''}`)}
+    <div class="fh-quote fh-quote-top">${quoteBoxHtml()}</div>
     <section class="fh-hero"><div class="fh-hero-main"><span class="eye">${ns.eye}</span><h2>${ns.title}</h2><p>${ns.text}</p>${ns.ring ? `<div class="fh-prog"><i style="width:${pct}%;"></i></div><span class="fh-progl">${ns.ring.done}/${ns.ring.total} majburiy vazifa</span>` : ''}
       <div class="acts"><button type="button" class="w" onclick="${ns.btn[1]}">${esc(ns.btn[0])} ${ftIcon('arrow')}</button>${ns.alt ? `<button type="button" class="o" onclick="${ns.alt[1]}">${esc(ns.alt[0])}</button>` : ''}</div></div>
       ${ns.ring ? `<div class="fh-ring"><i style="background:conic-gradient(var(--hero-acc) 0 ${pct}%, rgba(255,255,255,.2) ${pct}% 100%);"><b>${ns.ring.done}/${ns.ring.total}</b></i><small>majburiy vazifa</small></div>` : ''}</section>
@@ -7923,7 +8026,6 @@ async function renderStudentHome(data){
   const pool = buildMistakePool(testRows);
   window._practicePool = pool;
   if(pool.length) html += `<div class="row-item" style="margin-top:12px;"><span class="row-title">Xatolar ustida ishlash<br><span class="row-meta">Oldin noto'g'ri javob bergan ${pool.length} ta savolni mashq qiling (natijaga ta'sir qilmaydi)</span></span><button class="btn-primary btn-small" onclick="startPractice()">Boshlash</button></div>`;
-  html += `<div class="fh-quote">${quoteBoxHtml()}</div>`;
   html += installRowHtml();
   // bildirishnoma ruxsati
   if('Notification' in window && Notification.permission==='default'){
@@ -8151,51 +8253,40 @@ async function sendChatMessage(){
   const ok = await storageSet(`chat:${state.studentSlug}`, JSON.stringify(thread));
   if(!ok) showToast("Xabar yuborilmadi, qayta urinib ko'ring.", true);
 }
+function lbSet(k, v){ if(k === 'scope') state.lbScope = v; else { state.lbOpt = state.lbOpt || { mode:'week', sort:'pts' }; state.lbOpt[k] = v; } showLeaderboard(); }
 async function showLeaderboard(scope){
-  if(scope) state.lbScope = scope;
+  if(scope === 'group' || scope === 'center') state.lbScope = scope;
   const sc = state.lbScope || 'group';
+  const LB = state.lbOpt = state.lbOpt || { mode:'week', sort:'pts' };
   hideAll();
   showScreen('screen-leaderboard');
   const body = document.getElementById('leaderboardBody');
   body.innerHTML = `<div class="loading">Yuklanmoqda...</div>`;
-  if(!state._lbResults || scope==='refresh' || !state._lbAt || Date.now()-state._lbAt>60000){ state._lbResults = await fetchAllResults(); state._lbAt = Date.now(); }
-  const results = state._lbResults;
-  const pool = sc==='group' ? results.filter(r=>r.studentGroup===state.studentGroup) : results;
-  const tabs = `<div class="tabs" style="margin-bottom:14px;">
-    <button class="tab ${sc==='group'?'active':''}" onclick="showLeaderboard('group')">Mening guruhim</button>
-    <button class="tab ${sc==='center'?'active':''}" onclick="showLeaderboard('center')">Butun markaz</button></div>`;
-  if(pool.length===0){
-    body.innerHTML = tabs + `<div class="empty">${sc==='group'?"Guruhingizda hali hech kim test topshirmagan.":"Markazda hali natija yo'q."}</div>`;
-    return;
-  }
-  const myId = studentIdentity(state.studentName);
-  const byStudent = {};
-  pool.forEach(r=>{ const k=studentIdentity(r.studentName); (byStudent[k]=byStudent[k]||{name:r.studentName,pcts:[],group:r.studentGroup}).pcts.push(r.percentage); });
-  const all = Object.entries(byStudent).map(([id,v])=>({ id, name:v.name, group:v.group, avg: Math.round(v.pcts.reduce((a,b)=>a+b,0)/v.pcts.length), count: v.pcts.length })).sort((a,b)=> b.avg-a.avg || b.count-a.count);
-  const meIdx = all.findIndex(r=>r.id===myId);
-  // Markaz bo'yicha reytingda boshqa guruh talabalarining ismi qisqartiriladi (Ism F.) — maxfiylik uchun
-  const shown = (r)=> (sc==='center' && r.id!==myId && r.group!==state.studentGroup) ? (()=>{ const p=r.name.split(' '); return p.length>1 ? p[0]+' '+p[p.length-1][0]+'.' : r.name; })() : r.name;
-  let list = all.map((r,i)=>({...r,rank:i+1}));
-  if(sc==='center' && list.length>20){
-    const top = list.slice(0,20);
-    if(meIdx>=20) top.push({...list[meIdx]});
-    list = top;
-  }
-  body.innerHTML = tabs + `
-    <p class="desc" style="margin-bottom:14px;">${sc==='group' ? `"${escapeHtml(state.studentGroup)}" guruhi` : `Butun markaz (${all.length} ta talaba)`} — o'rtacha natija bo'yicha reyting.${meIdx>=0 ? ` Sizning o'rningiz: <strong style="color:var(--teal);">${meIdx+1}</strong> / ${all.length}.`:''}</p>
-    <div class="tbl-wrap"><table class="lb-table">
-      <thead><tr><th>O'rin</th><th>O'quvchi</th>${sc==='center'?'<th>Guruh</th>':''}<th>Topshirgan testlar</th><th>O'rtacha</th></tr></thead>
-      <tbody>
-        ${list.map(r=>`
-          <tr style="${r.id===myId?'font-weight:700;color:var(--teal);':''}">
-            <td><span class="rank-pill rank-${r.rank<=3?r.rank:'n'}">${r.rank}</span></td>
-            <td>${avWho(r.name, 28, shown(r), r.id)}${r.id===myId?' (siz)':''}</td>
-            ${sc==='center'?`<td>${escapeHtml(r.group||'—')}</td>`:''}
-            <td>${r.count}</td>
-            <td class="pct-cell ${r.avg<60?'pct-low':'pct-ok'}">${r.avg}%</td>
-          </tr>`).join('')}
-      </tbody>
-    </table></div>`;
+  if(!state._lbResults || scope === 'refresh' || !state._lbAt || Date.now() - state._lbAt > 60000){ state._lbResults = await fetchAllResults(); state._lbAt = Date.now(); }
+  const brows = hideDemo(await storageGetObjects('pboard:'), r=> String((r && r.identity) || ''));
+  const wk = weekKey(), myId = myIdentity();
+  const M = new Map();
+  const ent = (id, name, group)=>{ let e = M.get(id); if(!e){ e = { id, name:name || '', group:group || '', pts:0, pcts:[] }; M.set(id, e); } if(!e.name) e.name = name || ''; if(!e.group) e.group = group || ''; return e; };
+  (state._lbResults || []).forEach(r=>{ if(typeof r.percentage === 'number') ent(studentIdentity(r.studentName), r.studentName, r.studentGroup).pcts.push(r.percentage); });
+  brows.forEach(r=>{ const id = r.identity || ''; if(!id) return; ent(id, r.name, r.group).pts = LB.mode === 'week' ? ((r.week && r.week.k === wk) ? (r.week.pts || 0) : 0) : (r.pts || 0); });
+  if(!M.has(myId)) ent(myId, state.studentName, state.studentGroup);
+  let all = [...M.values()].map(e=> Object.assign(e, { count:e.pcts.length, avg: e.pcts.length ? Math.round(e.pcts.reduce((a, b)=> a + b, 0) / e.pcts.length) : null }));
+  if(sc === 'group') all = all.filter(r=> r.group === state.studentGroup);
+  all = all.filter(r=> r.pts > 0 || r.count > 0 || r.id === myId);
+  const byAvg = LB.sort === 'avg';
+  all.sort((a, b)=> byAvg ? ((b.avg === null ? -1 : b.avg) - (a.avg === null ? -1 : a.avg) || b.pts - a.pts || a.name.localeCompare(b.name)) : (b.pts - a.pts || (b.avg || 0) - (a.avg || 0) || a.name.localeCompare(b.name)));
+  const meIdx = all.findIndex(r=> r.id === myId);
+  let list = all.map((r, i)=> Object.assign({}, r, { rank:i + 1 }));
+  if(sc === 'center' && list.length > 20){ const top = list.slice(0, 20); if(meIdx >= 20) top.push(Object.assign({}, list[meIdx])); list = top; }
+  const shown = r=> (sc === 'center' && r.id !== myId && r.group !== state.studentGroup) ? (()=>{ const q = r.name.split(' '); return q.length > 1 ? q[0] + ' ' + q[q.length - 1][0] + '.' : r.name; })() : r.name;
+  const seg = (on, fn, label)=> `<button type="button" class="${on ? 'on' : ''}" onclick="${fn}">${label}</button>`;
+  const ctl = `<div class="lb-ctl"><div class="ft-seg">${seg(sc === 'group', "lbSet('scope','group')", 'Mening guruhim')}${seg(sc === 'center', "lbSet('scope','center')", 'Butun markaz')}</div>
+    <div class="ft-seg">${seg(LB.mode === 'week', "lbSet('mode','week')", 'Shu hafta')}${seg(LB.mode === 'all', "lbSet('mode','all')", 'Umumiy')}</div></div>`;
+  const th = (k, label)=> `<th><button type="button" class="lb-sort ${LB.sort === k ? 'on' : ''}" onclick="lbSet('sort','${k}')" title="Shu bo'yicha tartiblash">${label}${LB.sort === k ? ' ↓' : ''}</button></th>`;
+  body.innerHTML = ctl + `<p class="desc" style="margin:0 0 12px;">${sc === 'group' ? `«${escapeHtml(state.studentGroup || '')}» guruhi` : `Butun markaz (${all.length} ta talaba)`}: mashq balli (${LB.mode === 'week' ? 'shu hafta' : 'umumiy'}) va nazorat testlari o'rtacha natijasi. Ustun nomini bossangiz, shu bo'yicha tartiblanadi.${meIdx >= 0 ? ` Sizning o'rningiz: <strong style="color:var(--teal);">${meIdx + 1}</strong> / ${all.length}.` : ''}</p>` +
+    (list.length === 0 ? `<div class="empty">Hali hech kimda ball yoki natija yo'q. Birinchi bo'ling!</div>` : `<div class="tbl-wrap"><table class="lb-table"><thead><tr><th>O'rin</th><th>O'quvchi</th>${sc === 'center' ? '<th>Guruh</th>' : ''}${th('pts', 'Ball')}${th('avg', "O'rtacha natija")}</tr></thead><tbody>
+      ${list.map(r=> `<tr style="${r.id === myId ? 'font-weight:700;color:var(--teal);' : ''}"><td><span class="rank-pill rank-${r.rank <= 3 ? r.rank : 'n'}">${r.rank}</span></td><td>${avWho(r.name, 28, shown(r), r.id)}${r.id === myId ? ' (siz)' : ''}</td>${sc === 'center' ? `<td>${escapeHtml(r.group || '—')}</td>` : ''}<td>${r.pts}</td><td class="pct-cell ${r.avg === null ? '' : (r.avg < 60 ? 'pct-low' : 'pct-ok')}">${r.avg === null ? '—' : r.avg + '%'}${r.count ? ` <span class="row-meta">(${r.count})</span>` : ''}</td></tr>`).join('')}
+      </tbody></table></div>`);
 }
 async function renderStudentProfile(){
   hideAll();
@@ -9573,8 +9664,8 @@ function cuDayStart(d){ const t = new Date(d + 'T00:00:00').getTime(); return is
 /* ---------- talaba: vazifalar holatini hisoblash ---------- */
 /* Natija: { st: done | todo | low | wait | off | bad, label, pct, text } */
 async function cuEvalTask(t, X){
-  const min = cuMinOf(t);
-  const base = { id:t.id, type:t.type, ref:t.ref, req:t.req, min };
+  const min = null;   // p68: vazifada alohida chegara yo'q — keyingi bob ochilishini bobning o'rtacha natijasi hal qiladi
+  const base = { id:t.id, type:t.type, ref:t.ref, req:t.req, min:null };
   if(t.type === 'test'){
     const T = ((state.config && state.config.tests) || []).find(x=> x.id === t.ref);
     if(!T) return Object.assign(base, { st:'bad', label:'Test topilmadi' });
@@ -9584,7 +9675,7 @@ async function cuEvalTask(t, X){
     const r = X.data.myTests[t.ref];
     if(!r) return Object.assign(base, { label, st:'todo' });
     const pct = typeof r.percentage === 'number' ? r.percentage : 0;
-    return Object.assign(base, { label, pct, st: pct >= min ? 'done' : 'low' });
+    return Object.assign(base, { label, pct, st:'done' });
   }
   if(t.type === 'exam'){
     const E = ((state.examConfig && state.examConfig.exams) || []).find(x=> x.id === t.ref);
@@ -9597,7 +9688,7 @@ async function cuEvalTask(t, X){
     if(!r.openGraded) return Object.assign(base, { label, st:'wait' });
     const v = typeof r.overallPercentage === 'number' ? r.overallPercentage : r.percentage;
     const pct = typeof v === 'number' ? v : 0;
-    return Object.assign(base, { label, pct, st: pct >= min ? 'done' : 'low' });
+    return Object.assign(base, { label, pct, st:'done' });
   }
   if(t.type === 'hw'){
     const items = await X.hwItems();
@@ -9628,7 +9719,7 @@ async function cuEvalTask(t, X){
     if(!isAssignedToMe(T.assignTo)) return Object.assign(base, { label:T.name, st:'na' });
     if(!(T.active && (T.questions || []).length)) return Object.assign(base, { label:T.name, st:'off' });
     const s = prTopicStats(T, P.p);
-    return Object.assign(base, { label:T.name, pct:s.pct, st: s.pct >= min ? 'done' : (s.seen ? 'low' : 'todo') });
+    return Object.assign(base, { label:T.name, pct:s.pct, part:true, st: s.seen ? 'done' : 'todo' });
   }
   if(t.type === 'booktest' || t.type === 'trainer'){
     const n = +t.ref, meta = await kqMeta();
@@ -9639,12 +9730,13 @@ async function cuEvalTask(t, X){
     const cs = kp.course && kp.course.ch && kp.course.ch[n];
     if(t.type === 'booktest'){
       const best = cs && cs.test ? (cs.test.best || 0) : 0, att = cs && cs.test ? (cs.test.att || 0) : 0;
-      return Object.assign(base, { label:`${n}-bob testi (Qo'llanma)`, pct:best, st: best >= min ? 'done' : (att ? 'low' : 'todo') });
+      return Object.assign(base, { label:`${n}-bob testi (Qo'llanma)`, pct:best, st: att ? 'done' : 'todo' });
     }
     const total = ((meta.counts || {})[n] || {}).O || 0;
     if(!total) return Object.assign(base, { label:`${n}-bob trenajyori`, st:'bad' });
-    const m = cs && cs.trn ? Math.min((cs.trn.m || []).length, total) : 0, pct = Math.round(100 * m / total);
-    return Object.assign(base, { label:`${n}-bob trenajyori (Qo'llanma)`, pct, st: pct >= min ? 'done' : (m ? 'low' : 'todo') });
+    try{ await kqLoadContent(); }catch(e){}
+    const TS = kqTrnStat(n, kp, total), pct = TS.total ? Math.round(100 * TS.done / TS.total) : 0;
+    return Object.assign(base, { label:`${n}-bob trenajyori (Qo'llanma)`, pct, part:true, st: (TS.done || TS.tried) ? 'done' : 'todo' });
   }
   if(t.type === 'prov'){
     const P = await X.pr();
@@ -9654,8 +9746,7 @@ async function cuEvalTask(t, X){
     if(!pool.length) return Object.assign(base, { st:'bad', label });
     const have = pool.filter(o=> prIsMastered(P.p.drill.items[o.id])).length;
     const pct = Math.round(100 * have / pool.length);
-    const need = Math.ceil(pool.length * min / 100);
-    return Object.assign(base, { label, pct, st: have >= need ? 'done' : (have ? 'low' : 'todo') });
+    return Object.assign(base, { label, pct, part:true, st: have ? 'done' : 'todo' });
   }
   return Object.assign(base, { st:'bad', label:'' });
 }
@@ -9700,7 +9791,11 @@ async function cuCompute(data, opts){
       row.tasks = await Promise.all(u.tasks.map(t=> (prevT.has(t.id) && t.type !== 'booktest' && t.type !== 'trainer') ? prevT.get(t.id) : cuEvalTask(t, X)));
       row.tasks = row.tasks.filter(t=> t.st !== 'na');   // boshqa guruhga biriktirilgan vazifa bu talabaga taalluqli emas
       const need = row.tasks.filter(t=> t.req && t.st !== 'bad');
-      row.done = need.length > 0 && need.every(t=> t.st === 'done');
+      const pc = need.filter(t=> typeof t.pct === 'number' && (t.st === 'done' || t.st === 'low'));
+      row.avg = pc.length ? Math.round(pc.reduce((a, t)=> a + t.pct, 0) / pc.length) : null;   // foizli vazifalar o'rtachasi (uyga vazifa — faqat qabul qilinishi shart)
+      row.allIn = need.length > 0 && need.every(t=> t.st === 'done');
+      row.avgLow = row.allIn && row.avg !== null && row.avg < cuPass();
+      row.done = row.allIn && !row.avgLow;
       row.pass = need.length === 0 || row.done;
     }
     out.push(row);
@@ -9715,7 +9810,7 @@ async function cuCompute(data, opts){
 }
 function cuSig(){
   const C = state.cu; if(!C) return '';
-  try{ return JSON.stringify(C.units.map(r=>[r.id, r.open, r.done, r.reason, r.tasks.map(t=>[t.id, t.st, t.pct])])); }catch(e){ return ''; }
+  try{ return JSON.stringify(C.units.map(r=>[r.id, r.open, r.done, r.reason, r.avg, r.tasks.map(t=>[t.id, t.st, t.pct])])); }catch(e){ return ''; }
 }
 function cuLocked(kind, ref){ return !!(state.cu && state.cu.locks && state.cu.locks.has(kind + ':' + ref)); }
 /* Boshlashdan oldin: dastur holati yangimi (30 soniya ichida hisoblangan bo'lsa qayta hisoblamaymiz) */
@@ -9734,11 +9829,11 @@ async function cuEnsure(data, force){
 
 /* ---------- talaba: Dastur sahifasi ---------- */
 function cuTaskChip(t){
-  if(t.st === 'done') return `<span class="badge badge-done">${typeof t.pct === 'number' ? `Bajarildi · ${t.pct}%` : 'Bajarildi ✓'}</span>`;
+  if(t.st === 'done') return `<span class="badge badge-done">${typeof t.pct === 'number' ? `${t.part && t.pct < 100 ? 'Jarayonda' : 'Bajarildi'} · ${t.pct}%` : 'Bajarildi ✓'}</span>`;
   if(t.st === 'low') return `<span class="badge badge-closed" style="color:var(--red);">${t.text ? escapeHtml(t.text) : (typeof t.pct === 'number' ? `${t.pct}% (kerak: ${t.min}%)` : 'Past natija')}</span>`;
   if(t.st === 'wait') return `<span class="badge badge-closed">Tekshirilmoqda</span>`;
   if(t.st === 'off') return `<span class="badge badge-closed">Hali ochilmagan</span>`;
-  return `<span class="badge badge-open">${typeof t.pct === 'number' && t.pct > 0 ? `${t.pct}% / ${t.min}%` : 'Bajarilmagan'}</span>`;
+  return `<span class="badge badge-open">Bajarilmagan</span>`;
 }
 function cuTaskAction(t){
   const go = (fn, text)=> `<button class="btn-primary btn-small" onclick="${fn}">${text}</button>`;
@@ -9754,7 +9849,7 @@ async function cuGoTopic(id){ await showPractice('topics'); try{ prOpenTopic(id)
 function cuTaskRowHtml(t){
   const hint = (t.st === 'low' && (t.type === 'test' || t.type === 'exam')) ? `<br><span class="row-meta">Qayta topshirish uchun o'qituvchiga murojaat qiling.</span>` : '';
   return `<div class="row-item">
-    <span class="row-title">${escapeHtml(t.label || '')}<br><span class="row-meta">${escapeHtml(CU_TYPE_NAME[t.type] || '')}${t.req ? '' : ' · ixtiyoriy'}${(t.type === 'test' || t.type === 'exam' || t.type === 'topic' || t.type === 'prov') ? ` · kerak: ${t.min}%` : ''}</span>${hint}</span>
+    <span class="row-title">${escapeHtml(t.label || '')}<br><span class="row-meta">${escapeHtml(CU_TYPE_NAME[t.type] || '')}${t.req ? ' · majburiy' : ' · ixtiyoriy'}</span>${hint}</span>
     ${cuTaskChip(t)}${cuTaskAction(t)}
   </div>`;
 }
@@ -9765,12 +9860,13 @@ function cuReasonText(r){
   return "Oldingi bobni tugating";
 }
 function cuUnitHtml(r, isCur){
-  const status = r.done ? `<span class="badge badge-done">Bajarildi ✓</span>`
+  const status = r.done ? `<span class="badge badge-done">Bajarildi ✓${r.avg !== null ? ` · ${r.avg}%` : ''}</span>`
+    : (r.open && r.avgLow) ? `<span class="badge badge-closed" style="color:var(--red);">O'rtacha ${r.avg}% · kerak ${cuPass()}%</span>`
     : r.open ? `<span class="badge badge-open">${isCur ? 'Hozirgi bob' : 'Ochiq'}</span>`
     : `<span class="badge badge-closed">${icon('lock')} ${escapeHtml(cuReasonText(r))}</span>`;
   const shown = r.tasks.filter(t=> t.st !== 'bad');
   const body = r.open
-    ? (shown.length ? shown.map(cuTaskRowHtml).join('') : `<div class="row-meta" style="padding:6px 2px;">Bu bobda hali vazifa biriktirilmagan.</div>`)
+    ? (shown.length ? (r.avg !== null ? `<div class="row-meta" style="padding:2px 2px 8px;">Bob o'rtachasi: <b${r.avgLow ? ' style="color:var(--red);"' : ''}>${r.avg}%</b> · keyingi bob uchun kamida ${cuPass()}% kerak</div>` : '') + shown.map(cuTaskRowHtml).join('') : `<div class="row-meta" style="padding:6px 2px;">Bu bobda hali vazifa biriktirilmagan.</div>`)
     : `<div class="row-meta" style="padding:6px 2px;">${r.total ? `${r.total} ta vazifa bob ochilgach ko'rinadi.` : ''}</div>`;
   const dim = r.open ? '' : 'opacity:.72;';
   return `<div class="cu-unit${r.done ? ' cu-done' : ''}${isCur ? ' cu-cur' : ''}" style="${dim}">
@@ -9785,7 +9881,7 @@ function cuRenderList(data){
   const pct = total ? Math.round(100 * C.doneCount / total) : 0;
   const allDone = total > 0 && C.doneCount === total;
   const nextDate = (!cur) ? (C.units.find(r=> !r.open && r.reason !== 'prev' && r.date) || null) : null;
-  holder.innerHTML = `<p class="desc">Bobni tugatish uchun uning hamma majburiy vazifasini kerakli foizda bajaring. Keyingi bob oldingisi tugagach va sanasi kelganda ochiladi.</p>
+  holder.innerHTML = `<p class="desc">Keyingi bob ochilishi uchun bobdagi hamma majburiy vazifani bajaring va ularning o'rtacha natijasi kamida ${cuPass()}% bo'lsin. Bob sanasi kelganda ochiladi.</p>
     <div class="stat-grid" style="margin-bottom:16px;">
       <div class="stat-box"><div class="num">${C.doneCount}/${total}</div><div class="lbl">Bajarilgan boblar</div></div>
       <div class="stat-box"><div class="num">${cur ? cur.n : (allDone ? '✓' : '—')}</div><div class="lbl">${cur ? 'Hozirgi bob' : (allDone ? 'Dastur tugadi' : 'Hozircha ochiq bob yo\'q')}</div></div>
@@ -9850,7 +9946,7 @@ function cuADraw(){
   let head = `<div class="toolbar"><div class="lead" style="margin:0;">Dastur</div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">${dirty ? `<span class="row-meta" style="color:var(--gm-y);">Saqlanmagan o'zgarishlar bor</span>` : ''}
       <button class="btn-primary btn-small" ${dirty ? '' : 'disabled'} onclick="cuASave()">Saqlash</button></div></div>
-    <p class="desc">Dastur — ketma-ket boblar. Bob ochilishi uchun <b>oldingi bobning hamma majburiy vazifasi bajarilgan</b> va <b>shu guruh uchun belgilangan sana kelgan</b> bo'lishi kerak. Yopiq bobdagi test, imtihon, vazifa va mashq mavzusi talabaga ko'rinmaydi.</p>`;
+    <p class="desc">Dastur — ketma-ket boblar. Bob ochilishi uchun <b>oldingi bobning hamma majburiy vazifasi bajarilgan va ularning o'rtacha natijasi chegaradan kam bo'lmagan</b> hamda <b>shu guruh uchun belgilangan sana kelgan</b> bo'lishi kerak. Yopiq bobdagi test, imtihon, vazifa va mashq mavzusi talabaga ko'rinmaydi.</p>`;
   head += cuAPassBox(D);
   if(!D.units.length){
     el.innerHTML = head + cuAKurs() + `<div class="qeditor"><div style="font-weight:700;margin-bottom:6px;">Dastur hali yaratilmagan</div>
@@ -9898,7 +9994,7 @@ function cuATaskEditor(u){
   const rows = u.tasks.map(t=>{
     const name = cuATaskName(t);
     const missing = t.type !== 'prov' && name === null;
-    const needsMin = t.type !== 'hw';
+    const needsMin = false;   // p68: vazifada alohida foiz yo'q
     return `<div class="row-item" style="padding:8px 10px;">
       <span class="row-title"><span class="badge badge-open">${escapeHtml(CU_TYPE_NAME[t.type])}</span> ${missing ? `<span style="color:var(--red);">⚠ topilmadi (o'chirilgan)</span>` : escapeHtml(name || '')}</span>
       ${needsMin ? `<span class="row-meta">kerak:</span><input type="number" min="0" max="100" value="${t.min == null ? '' : t.min}" placeholder="${cuAPassNow()}" title="Bo'sh qoldirsangiz, standart foiz ishlatiladi" style="width:70px;" onchange="cuATaskSet(${jsArg(u.id)}, ${jsArg(t.id)}, 'min', this.value)"><span class="row-meta">%</span>` : ''}
@@ -9915,7 +10011,6 @@ function cuATaskEditor(u){
     <div class="flexrow" style="align-items:flex-end;margin-top:10px;">
       <div><label>Vazifa turi</label>${typeSel}</div>
       <div><label>Qaysi biri</label>${itemSel}</div>
-      ${nt.type !== 'hw' ? `<div><label>Kerakli foiz (bo'sh = standart)</label><input type="number" id="cuNtMin" min="0" max="100" value="" placeholder="${cuAPassNow()}" style="width:90px;"></div>` : ''}
       <button class="btn-primary btn-small" onclick="cuAAddTask(${jsArg(u.id)})">${icon('plus')}Biriktirish</button>
     </div>
     <p class="row-meta" style="margin-top:8px;">Test va imtihonni talaba bir marta topshiradi: past natijada qayta topshirishga o'qituvchi ruxsat berishi kerak. Mashq mavzusi va provodka istagancha takrorlanadi.</p>
@@ -9979,8 +10074,8 @@ async function cuACopyDates(){
   A.draft.dates[g] = Object.assign({}, A.draft.dates[from] || {}); cuADraw();
 }
 function cuAPassBox(D){
-  return `<div class="flexrow" style="align-items:flex-end;margin-bottom:14px;"><div><label>Standart o'tish foizi (hamma bob va vazifa uchun)</label><input type="number" min="1" max="100" value="${D.pass}" style="width:100px;" onchange="cuASetPass(this.value)"></div>
-    <span class="row-meta" style="max-width:460px;">Alohida foiz qo'yilmagan vazifalar shu standartga ergashadi. Hozir: ${D.pass}%.</span></div>`;
+  return `<div class="flexrow" style="align-items:flex-end;margin-bottom:14px;"><div><label>Bob o'tish chegarasi, % (vazifalar o'rtachasi)</label><input type="number" min="1" max="100" value="${D.pass}" style="width:100px;" onchange="cuASetPass(this.value)"></div>
+    <span class="row-meta" style="max-width:460px;">Keyingi bob ochilishi uchun bobdagi majburiy vazifalarning hammasi bajarilib, o'rtacha natija shu foizdan kam bo'lmasligi kerak. Uyga vazifa o'rtachaga kirmaydi (o'qituvchi qabul qilishi shart). Hozir: ${D.pass}%.</span></div>`;
 }
 function cuASetPass(v){ const A = state.cuAdmin; if(!A || !A.draft) return; A.draft.pass = cuClampPass(v); cuADraw(); }
 function cuANtType(v){ state.cuAdmin.newTask = { type:v }; cuADraw(); }
@@ -10049,6 +10144,7 @@ async function kqLoadContent(){
     try{ localStorage.setItem(KQ_CACHE_KEY, JSON.stringify({ ver:m.ver, CH:chs })); }catch(e){}
   }
   state._kqData = { ver:m.ver, CH:chs, ACC:m.ACC || {}, PARTS:m.PARTS || [] };
+  kqProvSync();
   return state._kqData;
 }
 /* ---- bob holati (Dastur bilan) ---- */
@@ -10061,6 +10157,97 @@ function kqNextInfo(){
   const C = state.cu; if(!C) return 'Oldingi bobni tugating';
   const r = C.units.find(x=> !x.open); return r ? `${r.n}-bob: ${cuReasonText(r)}` : '';
 }
+/* ---- Qo'llanma provodkalari saytning yagona provodka tizimiga qo'shiladi (id — matn xeshi: tartib o'zgarsa ham progress saqlanadi) ---- */
+function kqProvSync(){
+  const d = state._kqData; if(!d || !d.CH) return;
+  if(state._kqProv && state._kqProvVer === d.ver) return;
+  const out = [], idmap = {}, seen = {};
+  d.CH.forEach(c=>{
+    const lv = c.n <= 7 ? 1 : (c.n <= 13 ? 2 : 3);
+    (c.O || []).forEach((o, i)=>{
+      if(!o || o[0] === 'mc') return;
+      let id = 'k' + c.n + '-' + kqHash(String(o[0]));
+      if(seen[id]){ let k = 2; while(seen[id + '_' + k]) k++; id = id + '_' + k; }
+      seen[id] = 1; idmap[c.n + ':' + i] = id;
+      out.push({ id, lv, cat:c.n + '-bob', text:String(o[0]), e:[{ dt:String(o[2]), kt:String(o[3]), sum:+o[1] || 0 }], x:String(o[5] || ''), kq:c.n, qi:i });
+    });
+  });
+  state._kqProv = out; state._kqProvIds = idmap; state._kqProvVer = d.ver;
+}
+async function kqProvEnsure(){
+  if(state._kqProvBusy) return state._kqProvBusy;
+  state._kqProvBusy = (async()=>{ try{ await kqLoadContent(); }catch(e){} state._kqProvBusy = null; })();
+  return state._kqProvBusy;
+}
+function kqProvOps(){ return state._kqProv || []; }
+/* talaba faqat ochilgan boblarning provodkalarini ko'radi; admin/rahbar — hammasini */
+function kqProvVisible(){
+  const all = kqProvOps(); if(!all.length) return all;
+  if(!state.studentSlug || state.role) return all;
+  return all.filter(o=> kqIsOpen(o.kq));
+}
+function kqProvList(n){ return kqProvOps().filter(o=> o.kq === n); }
+/* eski (trenajyordagi) provodka progressi — sayt tizimiga bir marta ko'chiriladi */
+function kqProvMigrate(p){
+  try{
+    if(!p || p._loadFailed || !p.course || !p.course.ch || !state._kqProvIds || !p.drill) return;
+    p.drill.items = p.drill.items || {};
+    let chg = false;
+    Object.keys(p.course.ch).forEach(n=>{
+      const cs = p.course.ch[n], m = cs && cs.trn && cs.trn.m; if(!m || !m.length) return;
+      m.forEach(i=>{
+        const id = state._kqProvIds[n + ':' + i]; if(!id) return;
+        const e = p.drill.items[id];
+        if(!e){ p.drill.items[id] = { c:PR.MASTER_AT, w:0, d:'', m:1, t:Date.now(), n:PR.MASTER_AT, mig:1 }; chg = true; }
+        else if(e.c < PR.MASTER_AT){ e.c = PR.MASTER_AT; e.w = 0; e.m = 1; chg = true; }
+      });
+    });
+    if(chg) prMarkDirty(p);
+  }catch(e){}
+}
+/* bob trenajyori: tasniflash (mc) savollari bobda, provodkalar — sayt tizimida. Hammasi bitta foizga qo'shiladi */
+function kqTrnStat(n, p, totalFallback){
+  const cs = p && p.course && p.course.ch && p.course.ch[n];
+  const leg = new Set((cs && cs.trn && cs.trn.m) || []);
+  const items = (p && p.drill && p.drill.items) || {};
+  const d = state._kqData, ch = d && d.CH ? d.CH.find(c=> c.n === n) : null;
+  if(!ch){ const tot = totalFallback || 0, m = Math.min(leg.size, tot); return { total:tot, done:m, tried:m > 0 }; }
+  let total = 0, done = 0, tried = !!(cs && cs.trn && cs.trn.all > 0);
+  (ch.O || []).forEach((o, i)=>{
+    total++;
+    if(o[0] === 'mc'){ if(leg.has(i)) done++; return; }
+    const e = items[(state._kqProvIds || {})[n + ':' + i]];
+    if(prIsMastered(e) || leg.has(i)) done++;
+    if(e && (e.n || e.c || e.w)) tried = true;
+  });
+  return { total, done, tried };
+}
+function kqProvInfo(n){
+  const p = state.progress, L = kqProvList(n), items = (p && p.drill && p.drill.items) || {};
+  const cs = p && p.course && p.course.ch && p.course.ch[n], leg = new Set((cs && cs.trn && cs.trn.m) || []);
+  return { total:L.length, done:L.filter(o=> prIsMastered(items[o.id]) || leg.has(o.qi)).length };
+}
+async function kqProvGo(n){
+  if(!n){ await ftGo('prov'); return; }
+  try{
+    await kqProvEnsure();
+    let p = state.progress; if(!p || p._loadFailed) p = await prLoad(true);
+    state.prTab = 'prov'; state.pr = null; state.prov = null; state.prAtCenter = false; state._ftAct = null;
+    hideAll(); showScreen('screen-practice');
+    document.getElementById('practiceTabs').innerHTML = ''; document.getElementById('practiceHead').innerHTML = '';
+    document.getElementById('practiceBody').innerHTML = `<div class="loading">Yuklanmoqda...</div>`;
+    await provStart({ cat:n + '-bob' });
+    try{ ftSync(); }catch(e){}
+  }catch(e){ console.error(e); showToast("Provodka bo'limini ochib bo'lmadi.", true); }
+}
+function kqErrCount(p){
+  const d = state._kqData; if(!d || !p || !p.course || !p.course.err) return 0;
+  return Object.keys(p.course.err).filter(k=>{
+    const a = k.split('|'), c = d.CH.find(x=> x.n === +a[1]);
+    return c && kqIsOpen(c.n) && ((a[0] === 'b' && c.B && c.B[+a[2]]) || ((a[0] === 'm' || a[0] === 'o') && c.O && c.O[+a[2]]));
+  }).length;
+}
+function kqUnitInfo(n){ const u = kqUnit(n); return u ? { avg:(u.avg == null ? null : u.avg), low:!!u.avgLow, all:!!u.allIn } : null; }
 function kqTasks(n){ const u = kqUnit(n); return (u && u.open) ? u.tasks.map(t=> Object.assign({}, t)) : []; }
 function kqPoint(ok){ try{ const p = state.progress; if(!p || p._loadFailed) return; prNoteAnswer(p, !!ok, 'drill'); if(ok) prAward(p, 1); }catch(e){} }
 async function kqRecompute(){
@@ -10106,7 +10293,7 @@ async function renderStudentDastur(data){
   const env = {
     CH:kc.CH, ACC:kc.ACC, PARTS:(kc.PARTS && kc.PARTS.length) ? kc.PARTS : [[1, kc.CH.length, 'Boblar', '']],
     prog:()=> state.progress, touch:kqTouch, isOpen:kqIsOpen, done:kqIsDone, lockText:kqLockText, nextInfo:kqNextInfo,
-    tasks:kqTasks, point:kqPoint, afterTest:()=>{ kqRecompute(); }, act:kqAct, pass:cuPass
+    tasks:kqTasks, point:kqPoint, afterTest:()=>{ kqRecompute(); }, act:kqAct, pass:cuPass, unit:kqUnitInfo, provInfo:kqProvInfo, provGo:kqProvGo
   };
   try{ state._kq = { host, sr, api:kqCreate(sr, env) }; }
   catch(e){ console.error(e); holder.innerHTML = `<div class="empty">Kursni ochishda xatolik. Sahifani yangilab ko'ring.</div>`; }
@@ -10192,6 +10379,7 @@ async function cuAToggleRes(){
   if(A.showRes && !A.res){
     cuADraw();
     const rows = await storageGetObjects('progress:', { fresh:true });
+    await kqProvEnsure();
     A.res = rows.filter(r=> r && r.identity);
   }
   cuADraw();
@@ -10211,7 +10399,7 @@ function cuAResHtml(){
     const cs = (r.course && r.course.ch) || {};
     const cells = m.ns.map(n=>{
       const s = cs[n], best = s && s.test ? (s.test.best || 0) : 0, O = ((m.counts || {})[n] || {}).O || 0, C = ((m.counts || {})[n] || {}).C || 0;
-      const tr = s && s.trn && O ? Math.round(100 * Math.min((s.trn.m || []).length, O) / O) : 0;
+      const TS = kqTrnStat(n, r, O), tr = TS.total ? Math.round(100 * TS.done / TS.total) : 0;
       const kn = s ? Object.values(s.cards || {}).filter(v=> v === 2).length : 0;
       const tip = `${n}-bob · Test: ${best}% (urinish ${s && s.test ? s.test.att || 0 : 0}) · Trenajyor: ${tr}% · Kartalar: ${kn}/${C}`;
       return `<td title="${escapeAttr(tip)}" style="text-align:center;padding:4px 2px;"><b style="color:${col(best)};">${best || '·'}</b><br><small style="color:${col(tr)};opacity:.85;">${tr || ''}</small></td>`;
@@ -10329,7 +10517,7 @@ const hasDK=c=>(c.O||[]).some(o=>o[0]!=="mc")||(c.Z&&c.Z.length);
 function prog(c){
   const s=chS(c.n),p=[];
   p.push(c.C.filter((_,i)=>s.cards[i]===2).length/c.C.length);
-  if(c.O&&c.O.length)p.push(Math.min(s.trn.m.length/c.O.length,1));
+  if(c.O&&c.O.length){const q=trnStat(c);p.push(q.t?Math.min(q.m/q.t,1):1)}
   if(c.Z&&c.Z.length)p.push(Object.keys(s.chains).filter(k=>s.chains[k]).length/c.Z.length);
   if(c.SIM)p.push(s.sim?1:0);
   p.push(Math.min(s.test.best/PASS,1));
@@ -10375,7 +10563,7 @@ function nextChapter(){const o=CH.filter(c=>isOpen(c.n));return o.find(c=>!passe
 function partsOf(c){
   const s=chS(c.n),r=[];
   const k=c.C.filter((_,i)=>s.cards[i]===2).length;r.push(["Kartalar",k+"/"+c.C.length,k>=c.C.length]);
-  if(c.O&&c.O.length){const m=Math.min(s.trn.m.length,c.O.length);r.push(["Trenajyor",m+"/"+c.O.length,m>=c.O.length])}
+  if(c.O&&c.O.length){const q=trnStat(c);r.push(["Trenajyor",q.m+"/"+q.t,q.m>=q.t])}
   if(c.Z&&c.Z.length){const z=Object.keys(s.chains).filter(x=>s.chains[x]).length;r.push(["Zanjir",z+"/"+c.Z.length,z>=c.Z.length])}
   if(c.SIM)r.push(["Simulyator",s.sim?"✓":"—",!!s.sim]);
   r.push(["Test",s.test.best+"%",s.test.best>=PASS]);
@@ -10465,7 +10653,7 @@ function openChapter(n){
   if($("#p-vazifa"))renderTasks();
   $("#p-konspekt").innerHTML=kHTML(C.K)+(C.svg?`<div class="card flow" style="margin-top:16px">${C.svg}</div>`:"");
   $("#p-kartalar").innerHTML='<div class="fc" id="fc"></div>';
-  if($("#p-trenajyor"))$("#p-trenajyor").innerHTML='<div class="op" id="op"></div>';
+  if($("#p-trenajyor"))$("#p-trenajyor").innerHTML='<div id="opProv"></div><div class="op" id="op"></div>';
   if($("#p-zanjir"))$("#p-zanjir").innerHTML='<div id="zj"></div>';
   if($("#p-simulyator"))$("#p-simulyator").innerHTML='<div id="sm"></div>';
   if($("#p-kalkulyator"))$("#p-kalkulyator").innerHTML='<div class="cols" id="calc"></div>';
@@ -10482,7 +10670,7 @@ function selTab(id){
   $$("#panels .panel").forEach(p=>p.classList.toggle("on",p.id==="p-"+id));
   placeInd();
   if(id==="kartalar")fcStart();
-  if(id==="trenajyor"&&!inited.op){inited.op=1;opStart()}
+  if(id==="trenajyor"){opProvCard();if(!inited.op){inited.op=1;opStart()}}
   if(id==="zanjir"&&!inited.zj){inited.zj=1;zjMenu()}
   if(id==="simulyator"&&!inited.sm){inited.sm=1;smStart()}
   if(id==="kalkulyator"&&!inited.calc){inited.calc=1;calcInit()}
@@ -10518,8 +10706,9 @@ function fcAns(ok){
 /* trainer (provodka + tasniflash) */
 let op={q:[],i:0,ok:0};
 function opStart(fresh){
-  if(!fresh&&CS.opS&&CS.opS.i<CS.opS.q.length){op=CS.opS;opRender();return}
-  const pool=shuffle(C.O.map((_,i)=>i));
+  if(!fresh&&CS.opS&&CS.opS.i<CS.opS.q.length&&CS.opS.q.every(i=>C.O[i]&&C.O[i][0]==="mc")){op=CS.opS;opRender();return}
+  const pool=shuffle(C.O.map((_,i)=>i).filter(i=>C.O[i][0]==="mc"));
+  if(!pool.length){const b=$("#op");if(b)b.innerHTML="";CS.opS=null;return}
   const nw=pool.filter(i=>!CS.trn.m.includes(i)),rest=pool.filter(i=>CS.trn.m.includes(i));
   op={q:nw.concat(rest).slice(0,10),i:0,ok:0};CS.opS=op;save();opRender();
 }
@@ -10663,7 +10852,7 @@ const TQ=10;
 let ts={q:[],i:0,sc:0,wrong:{}};
 function testIntro(){
   const cont=CS.tS&&CS.tS.i<CS.tS.q.length;const box=$("#test");const L=Math.min(TQ,C.B.length);
-  box.innerHTML=`<div class="opcard res"><span class="tag">Bob testi</span><h2 style="font-size:28px;margin:6px 0 10px">${C.n}-bob: ${L} ta savol</h2><p style="color:var(--muted);max-width:46ch;margin:0 auto 16px">Savollar bankdan tasodifiy tanlanadi. Dasturdagi bob vazifalaridan biri: kamida ${PASS}% to‘g‘ri javob bering.</p>
+  box.innerHTML=`<div class="opcard res"><span class="tag">Bob testi</span><h2 style="font-size:28px;margin:6px 0 10px">${C.n}-bob: ${L} ta savol</h2><p style="color:var(--muted);max-width:46ch;margin:0 auto 16px">Savollar bankdan tasodifiy tanlanadi. Eng yaxshi natijangiz bob o‘rtachasiga kiradi. Bob o‘rtachasi kamida ${PASS}% bo‘lsa, keyingi bob ochiladi.</p>
   <p class="mono" style="margin-bottom:18px">Urinishlar: ${CS.test.att} · Eng yaxshi: ${CS.test.best}%</p><div class="row" style="justify-content:center">${cont?`<button class="btn" id="tCont">Davom ettirish (${CS.tS.i+1}-savol)</button><button class="btn ghost" id="tStart">Yangidan boshlash</button>`:`<button class="btn" id="tStart">Testni boshlash</button>`}</div></div>`;
   $("#tStart").onclick=testStart;if(cont)$("#tCont").onclick=()=>{ts=CS.tS;testRender()};
 }
@@ -10677,7 +10866,7 @@ function testRender(){
     const last=C.n>=NCH;
     box.innerHTML=`<div class="opcard res"><h3>${pass?"Test topshirildi":"Yana urinib ko‘ring"}</h3><div class="big" id="big" style="--c:${pass?"var(--ok)":"var(--gold)"}"><b>${p}%</b></div>
      <p style="color:var(--muted)">${ts.sc} ta to‘g‘ri javob, ${L} tadan</p>${wk?`<p style="margin-top:8px">Takrorlash kerak: <b>${wk}</b></p>`:""}
-     ${pass?`<div class="unlock">${PASS}% dan yuqori natija saqlandi. Bobning qolgan majburiy vazifalarini «Vazifalar» bo‘limida ko‘ring.</div>`:""}
+     <div class="unlock">Natija saqlandi. Bob o‘rtachasi va qolgan majburiy vazifalarni «Vazifalar» bo‘limida ko‘ring.</div>
      <div class="row" style="justify-content:center;margin-top:18px"><button class="btn" id="tAgain">Qayta urinish</button>${pass&&!last&&isOpen(C.n+1)?`<button class="btn ghost" id="tNextCh">${C.n+1}-bobga o‘tish</button>`:""}<button class="btn ghost" id="tHome">Boblar yo‘li</button></div></div>`;
     requestAnimationFrame(()=>requestAnimationFrame(()=>$("#big").style.setProperty("--p",p)));
     $("#tAgain").onclick=testStart;$("#tHome").onclick=()=>setHash("bosh");const nx=$("#tNextCh");if(nx)nx.onclick=()=>setHash("bob"+(C.n+1));if(pass)confetti(60);return}
@@ -10791,7 +10980,7 @@ function exRender(){
 /* TRENING */
 let trTimer=null,tr=null;
 const LV=[["all","Hammasi",1,20],["e","Oson (1–7-boblar)",1,7],["m","O‘rta (8–13-boblar)",8,13],["h","Qiyin (14–20-boblar)",14,20]];
-S.trCfg=S.trCfg||{kind:"prov",scope:"all",tag:"all",lv:"all",n:10,per:60};S.trSt=S.trSt||{prov:{att:0,best:0},theory:{att:0,best:0}};
+S.trCfg=S.trCfg||{kind:"theory",scope:"all",tag:"all",lv:"all",n:10,per:60};S.trSt=S.trSt||{prov:{att:0,best:0},theory:{att:0,best:0}};
 function trScopeChs(sc){if(sc==="all")return CH.filter(c=>isOpen(c.n));if(sc[0]==="p"){const p=PARTS[+sc.slice(1)];return CH.filter(c=>isOpen(c.n)&&c.n>=p[0]&&c.n<=p[1])}return CH.filter(c=>c.n===+sc.slice(1)&&isOpen(c.n))}
 function trPool(cfg){
   const lv=LV.find(x=>x[0]===cfg.lv),out=[];
@@ -10802,6 +10991,13 @@ function trPool(cfg){
 }
 function trMenu(){
   clearInterval(trTimer);tr=null;const box=$("#tr"),cfg=S.trCfg;
+  if(cfg.kind==="prov"&&env.provGo){
+    box.innerHTML=`<div class="opcard res" style="text-align:left"><span class="tag">Trening markazi</span><h2 style="font-size:26px;margin:6px 0 4px">Sozlang va boshlang</h2>
+     <div class="seg2" style="margin-bottom:14px"><button class="btn sm on" data-k="prov">✍️ 1-qism: Provodkalar</button><button class="btn sm ghost" data-k="theory">📝 2-qism: Nazariy testlar</button></div>
+     <p style="color:var(--muted);margin-bottom:14px">Provodka mashqlari saytning yagona «Mashq» bo‘limida: barcha boblarning provodkalari, o‘zlashtirish va xatolar shu yerda hisoblanadi.</p>
+     <div class="row"><button class="btn" id="trProvGo">Provodka mashqiga o‘tish</button></div></div>`;
+    $$("[data-k]",box).forEach(b=>b.onclick=()=>{cfg.kind=b.dataset.k;cfg.tag="all";save();trMenu()});
+    $("#trProvGo").onclick=()=>env.provGo(0);return}
   const opens=CH.filter(c=>isOpen(c.n));
   const cnt=(c,kind,tag)=>trPool({kind,scope:"c"+c.n,tag:tag||"all",lv:"all"}).length;
   const has=c=>cnt(c,cfg.kind)>0,withItems=opens.filter(has);
@@ -10976,7 +11172,7 @@ function renderDash(){
   const items=[];
   const kon=!!(s.kon||cardsDone||s.trn.m.length||s.test.att);items.push(["konspekt","📖","Konspekt","o‘qing",null,kon]);
   items.push(["kartalar","🃏","Kartalar",cardsDone+" / "+C.C.length,Math.round(cardsDone/C.C.length*100),cardsDone>=C.C.length]);
-  if(C.O&&C.O.length){const m=Math.min(s.trn.m.length,C.O.length);items.push(["trenajyor","✍️","Trenajyor",m+" / "+C.O.length+(s.trn.all?" · aniqlik "+acc+"%":""),Math.round(m/C.O.length*100),m>=C.O.length])}
+  if(C.O&&C.O.length){const q=trnStat(C);items.push(["trenajyor","✍️","Trenajyor",q.m+" / "+q.t+(s.trn.all?" · aniqlik "+acc+"%":""),q.t?Math.round(q.m/q.t*100):100,q.m>=q.t])}
   if(C.Z&&C.Z.length){const z=Object.keys(s.chains).filter(x=>s.chains[x]).length;items.push(["zanjir","🔗","Zanjir",z+" / "+C.Z.length,Math.round(z/C.Z.length*100),z>=C.Z.length])}
   if(C.SIM)items.push(["simulyator","⚖️","Simulyator",s.sim?"bajarildi":"bajarilmadi",s.sim?100:0,!!s.sim]);
   items.push(["test","🎯","Bob testi","eng yaxshi "+best+"% · urinish "+s.test.att,Math.min(100,Math.round(best/P*100)),best>=P]);
@@ -11002,11 +11198,11 @@ function renderHead(){
 $("#goCont").onclick=()=>{const c=nextChapter();if(c&&isOpen(c.n))setHash("bob"+c.n)};
 const TKN={test:"Nazorat testi",exam:"Imtihon",topic:"Mashq mavzusi",prov:"Provodka mashqi",hw:"Uyga vazifa",booktest:"Qo‘llanma bob testi",trainer:"Qo‘llanma trenajyori"};
 function tkChip(t){
-  if(t.st==="done")return `<span class="tkc done">Bajarildi${typeof t.pct==="number"?" · "+t.pct+"%":""}</span>`;
+  if(t.st==="done")return `<span class="tkc done">${t.part&&t.pct<100?"Jarayonda":"Bajarildi"}${typeof t.pct==="number"?" · "+t.pct+"%":""}</span>`;
   if(t.st==="low")return `<span class="tkc low">${t.text?t.text:(typeof t.pct==="number"?t.pct+"% (kerak: "+t.min+"%)":"Past natija")}</span>`;
   if(t.st==="wait")return `<span class="tkc">Tekshirilmoqda</span>`;
   if(t.st==="off")return `<span class="tkc">Hali ochilmagan</span>`;
-  return `<span class="tkc now">${typeof t.pct==="number"&&t.pct>0?t.pct+"% / "+t.min+"%":"Bajarilmagan"}</span>`;
+  return `<span class="tkc now">Bajarilmagan</span>`;
 }
 function renderTasks(){
   const box=$("#p-vazifa");if(!box||!C)return;
@@ -11017,8 +11213,9 @@ function renderTasks(){
     const lb=t.type==="booktest"?"Testni boshlash":t.type==="trainer"?"Mashq qilish":t.st==="low"?"Davom etish":"Boshlash";
     return `<button class="btn sm" data-act="${t.type}" data-ref="${String(t.ref).replace(/"/g,"")}">${lb}</button>`;
   };
-  box.innerHTML=`<p class="lead" style="margin-bottom:14px">Bobni tugatish uchun majburiy vazifalarning hammasi kerakli foizda bajarilishi kerak. <b>${dn} / ${req.length}</b> majburiy vazifa bajarildi. Keyingi bob oldingisi tugagach va guruhingizning sanasi kelganda ochiladi.</p>`
-   +T.map(t=>`<div class="tk ${t.st}"><div class="tkn"><b>${t.label}</b><small>${TKN[t.type]||""}${t.req?" · majburiy":" · ixtiyoriy"}${t.min&&t.type!=="hw"?" · kerak: "+t.min+"%":""}</small>${t.st==="low"&&(t.type==="test"||t.type==="exam")?'<small style="display:block;margin-top:4px">Qayta topshirish uchun o‘qituvchiga murojaat qiling.</small>':""}</div>${tkChip(t)}${go(t)}</div>`).join("");
+  const ui=env.unit?env.unit(C.n):null,ps=env.pass?env.pass():70;
+  box.innerHTML=`<p class="lead" style="margin-bottom:14px">Keyingi bob ochilishi uchun majburiy vazifalarning hammasi bajarilib, ularning <b>o‘rtacha natijasi kamida ${ps}%</b> bo‘lishi kerak. <b>${dn} / ${req.length}</b> vazifa boshlangan.${ui&&ui.avg!=null?` Hozirgi o‘rtacha: <b>${ui.avg}%</b>${ui.low?" — kerakli darajadan past, natijani oshiring":""}.`:""} Keyingi bob oldingisi tugagach va guruhingizning sanasi kelganda ochiladi.</p>`
+   +T.map(t=>`<div class="tk ${t.st}"><div class="tkn"><b>${t.label}</b><small>${TKN[t.type]||""}${t.req?" · majburiy":" · ixtiyoriy"}</small>${t.st==="low"&&(t.type==="test"||t.type==="exam")?'<small style="display:block;margin-top:4px">Qayta topshirish uchun o‘qituvchiga murojaat qiling.</small>':""}</div>${tkChip(t)}${go(t)}</div>`).join("");
   box.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{
     const a=b.dataset.act;
     if(a==="booktest")selTab("test");else if(a==="trainer")selTab("trenajyor");else env.act(a,b.dataset.ref);
@@ -11089,24 +11286,83 @@ route("bosh");
 function openBob(n,tab){n=+n;if(!CHB(n)||!isOpen(n))return false;setHash("bob"+n);if(tab&&$("#p-"+tab))selTab(tab);return true}
 function cardsGo(){setHash("kartalar")}
 function errorsGo(){if(errItems().length){pendMode="err";setHash("imtihon")}else{setHash("bosh");const p=$("#prac");if(p)p.scrollIntoView({block:"center"})}}
+/* ---- provodka: yagona tizim (sayt) bilan bog'lanish ---- */
+function trnStat(c){
+  const s=chS(c.n),O=c.O||[];let t=0,m=0;
+  O.forEach((o,i)=>{if(o[0]==="mc"){t++;if(s.trn.m.includes(i))m++}});
+  const pi=env.provInfo?env.provInfo(c.n):null;
+  if(pi){t+=pi.total;m+=pi.done}
+  else O.forEach((o,i)=>{if(o[0]!=="mc"){t++;if(s.trn.m.includes(i))m++}});
+  return {t,m};
+}
+function opProvCard(){
+  const b=$("#opProv");if(!b)return;
+  const pi=env.provInfo&&C?env.provInfo(C.n):null;
+  if(!pi||!pi.total){b.innerHTML="";return}
+  b.innerHTML=`<div class="card" style="margin-bottom:16px"><span class="tag">Provodka</span><h3 style="margin:6px 0">Provodka mashqi</h3><p style="color:var(--muted);margin-bottom:12px">Bu bobda ${pi.total} ta provodka · o‘zlashtirilgan: ${pi.done}. Provodkalar saytning «Mashq» bo‘limida mashq qilinadi.</p><div class="row"><button class="btn" id="opProvGo">Provodka mashq qilish</button></div></div>`;
+  $("#opProvGo").onclick=()=>env.provGo(C.n);
+}
 return {route,refresh,update,openBob,cards:cardsGo,errors:errorsGo};
 
 }
 
 
+/* ===== p70: admin / rahbar qobig'i ===== */
+Object.assign(FT_IC, {
+  monitor:'M3 12h4l3-8 4 16 3-8h4',
+  users:'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',
+  chart:'M4 20V10M10 20V4M16 20v-8M22 20H2',
+  shield:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'
+});
+const FA_ICON = { home:'home', monitor:'monitor', course:'course', library:'book', people:'users', system:'chart', owner:'shield' };
+function faSections(){ return state.role === 'rahbar' ? ADMIN_SECTIONS.concat([ADMIN_OWNER_SECTION]) : ADMIN_SECTIONS; }
+function faBuild(){
+  const side = document.getElementById('ftSide'), bar = document.getElementById('ftBar'); if(!side || !bar) return;
+  const key = 'A|' + state.role;
+  if(side.dataset.k === key) return;
+  side.dataset.k = key;
+  const logoEl = document.querySelector('.masthead .brand img'), logo = logoEl ? logoEl.getAttribute('src') : '';
+  const secs = faSections(), who = state.role === 'rahbar' ? 'Rahbar' : 'Admin';
+  side.innerHTML = `<button type="button" class="ft-brand" onclick="adminOpenSec('home')" aria-label="Bosh sahifa"><img src="${logo}" alt=""><span><b>FINANCE TEAM</b><small>${who === 'Rahbar' ? 'Rahbar paneli' : 'Boshqaruv paneli'}</small></span></button>
+    <div class="ft-nav">${secs.map(x=> `<button type="button" class="ft-it" data-id="${x.id}" onclick="adminOpenSec('${x.id}')">${ftIcon(FA_ICON[x.id] || 'info')}<span class="t">${x.label}</span><span class="count-badge hidden ft-cb-gold" id="faSb-${x.id}"></span></button>`).join('')}</div>
+    <div class="ft-foot"><button type="button" class="ft-user" onclick="openStaffMenu()" aria-label="Profil menyusi">${avHtml(staffOwner(), staffName(), 38)}<span class="nm"><b>${escapeHtml(staffName())}</b><small>${who} rejimi</small></span></button><button type="button" class="theme-toggle" onclick="toggleTheme()" title="Yorug' / qorong'i rejim" aria-label="Rejimni almashtirish"></button></div>`;
+  bar.innerHTML = secs.map(x=> `<button type="button" class="ft-bi" data-id="${x.id}" onclick="adminOpenSec('${x.id}')">${ftIcon(FA_ICON[x.id] || 'info')}<span>${x.short}</span><span class="count-badge hidden ft-cb-gold" id="faBb-${x.id}"></span></button>`).join('');
+  try{ avHydrate(side); }catch(e){}
+  applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+}
+function faSync(){
+  faBuild();
+  const tab = navActiveAdminTab() || 'home', sec = adminSecOf(tab);
+  document.querySelectorAll('#ftSide [data-id], #ftBar [data-id]').forEach(b=>{
+    const o = !!sec && b.dataset.id === sec.id; b.classList.toggle('on', o);
+    if(b.classList.contains('ft-it')){ if(o) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+  });
+  const t = document.getElementById('dashboardTitle'); if(t && sec) t.textContent = sec.label;
+  const sub = document.getElementById('ftSub'); if(sub){ sub.className = ''; sub.innerHTML = ''; }
+  faBadges();
+}
+function faBadges(){
+  faSections().forEach(sec=>{
+    const src = document.getElementById('secBadge-' + sec.id);
+    let n = 0;
+    if(src && !src.classList.contains('hidden')) n = parseInt(src.textContent, 10) || 0;
+    [ 'faSb-', 'faBb-' ].forEach(pre=>{ const e = document.getElementById(pre + sec.id); if(!e) return; e.textContent = n > 99 ? '99+' : String(n); e.classList.toggle('hidden', !(n > 0)); });
+  });
+}
 /* ============ ADMIN / OWNER FLOW ============ */
 /* Yuqori panel ixchamlashtirildi: 5 ta asosiy bo'lim + (kerak bo'lsa) ikkinchi qatorda ichki bo'limlar.
    Ichki bo'limlarning eski nomlari (switchAdminTab('homework') va h.k.) o'zgarmagan. «attendance» — «Guruh nazorati»ga yo'naltiriladi. */
 const ADMIN_SECTIONS = [
   { id:'home',    label:'Bosh sahifa',    short:'Bosh',      ic:'home',     tabs:['home'] },
   { id:'monitor', label:'Guruh nazorati', short:'Nazorat',   ic:'activity', tabs:['monitor'] },
-  { id:'lesson',  label:'Dars',           short:'Dars',      ic:'book',     tabs:['dastur','tests','exams','practice','homework','materials'] },
-  { id:'people',  label:'Talabalar',      short:'Talabalar', ic:'users',    tabs:['groups','results','chats','accounts','block'] },
+  { id:'course',  label:'Kurs dasturi',   short:'Kurs',      ic:'book',     tabs:['dastur'] },
+  { id:'library', label:'Kutubxona',      short:'Kutubxona', ic:'book',     tabs:['tests','exams','practice','homework','materials'] },
+  { id:'people',  label:'Talabalar',      short:'Talaba',    ic:'users',    tabs:['groups','results','chats','accounts','block'] },
   { id:'system',  label:'Tizim',          short:'Tizim',     ic:'chart',    tabs:['analytics','log','help'] }
 ];
 const ADMIN_OWNER_SECTION = { id:'owner', label:'Rahbar nazorati', short:'Rahbar', ic:'shield', tabs:['owner'], owner:true };
-const ADMIN_SUBTAB = { dastur:'Dastur', tests:'Testlar', exams:'Imtihon', practice:'Mashq', homework:'Uyga vazifa', materials:'Materiallar', groups:'Guruhlar', results:'Natijalar', chats:'Savol-javob', accounts:'Loginlar', block:'Bloklash', analytics:'Tahlil', log:'Jurnal', help:'Yordam' };
-const ADMIN_SUBSHORT = { homework:'Vazifa', chats:'Savollar' };   // telefonda qisqa nom
+const ADMIN_SUBTAB = { dastur:'Dastur', tests:'Testlar', exams:'Imtihon', practice:'Mashq savollari', homework:'Uyga vazifa', materials:'Materiallar', groups:'Guruhlar', results:'Natijalar', chats:'Savol-javob', accounts:'Loginlar', block:'Bloklash', analytics:'Tahlil', log:'Jurnal', help:'Yordam' };
+const ADMIN_SUBSHORT = { homework:'Vazifa', chats:'Savollar', practice:'Mashq' };   // telefonda qisqa nom
 function adminSecOf(tab){ return ADMIN_SECTIONS.concat([ADMIN_OWNER_SECTION]).find(x=> x.tabs.includes(tab)) || null; }
 function adminShowTab(tab){
   const sec = adminSecOf(tab);
@@ -11119,6 +11375,7 @@ function adminShowTab(tab){
   }
   document.querySelectorAll('.admin-tab').forEach(el=> el.classList.add('hidden'));
   const p = document.getElementById('adminTab-' + tab); if(p) p.classList.remove('hidden');
+  try{ ftSync(); }catch(e){}
 }
 function adminOpenSec(id){
   const sec = ADMIN_SECTIONS.concat([ADMIN_OWNER_SECTION]).find(x=> x.id === id); if(!sec) return;
@@ -11133,6 +11390,7 @@ function adminSecBadges(){
     const el = document.getElementById('secBadge-' + sec.id); if(!el) return;
     el.textContent = n > 99 ? '99+' : String(n); el.classList.toggle('hidden', !(n > 0));
   });
+  try{ faBadges(); }catch(e){}
 }
 function adminBuildBars(isOwner){
   const secs = isOwner ? ADMIN_SECTIONS.concat([ADMIN_OWNER_SECTION]) : ADMIN_SECTIONS;
