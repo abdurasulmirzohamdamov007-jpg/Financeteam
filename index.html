@@ -1063,6 +1063,79 @@ body.ft-staff #adminTab-home.admin-tab.card{background:transparent;border:0;bord
   .nc-it{min-height:58px;}
 }
 </style>
+<style id="acctCss">/* ===== p75: Loginlar — ixcham ko'rinish ===== */
+.ac-intro{margin:0 0 12px;font-size:.88rem;color:var(--ink-soft);line-height:1.5;}
+.ac-note{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:8px 12px;border-radius:12px;background:var(--tint);color:var(--teal);font:600 .84rem var(--body);}
+.ac-note .icon{width:16px;height:16px;flex:none;}
+.ac-fresh{margin:0 0 14px;padding:12px 14px;border:1px solid var(--teal);border-radius:14px;background:var(--card);}
+.ac-fresh .ac-fh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px;}
+.ac-fresh .row-meta{margin-bottom:3px;word-break:break-word;}
+.ac-fresh .rc{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+.ac-bar{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:10px 14px;border:1px solid var(--edge);border-radius:12px;background:var(--tint);}
+.ac-bar p{margin:0;flex:1 1 240px;font-size:.86rem;color:var(--ink-soft);line-height:1.45;}
+.ac-tb{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 10px;}
+.ac-tl{display:flex;align-items:center;gap:10px;min-width:0;}
+.ac-tl select{max-width:240px;padding:8px 12px;font-size:.88rem;border-radius:10px;}
+.ac-tb .rc{display:flex;align-items:center;gap:8px;}
+.ac-tb .btn-primary.on{background:var(--card);color:var(--ink);border:1px solid var(--edge);}
+.ac-add{margin:0 0 14px;padding:16px;border:1px solid var(--edge);border-radius:14px;background:var(--tint2);}
+.ac-add[hidden]{display:none;}
+.ac-more{margin:0 0 12px;}
+.ac-more>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:36px;font:600 .88rem var(--body);color:var(--teal);}
+.ac-more>summary::-webkit-details-marker{display:none;}
+.ac-more>summary::after{content:"+";margin-left:auto;font-size:1.1rem;}
+.ac-more[open]>summary::after{content:"\2212";}
+.ac-more>.ac-mb{padding-top:6px;}
+.ac-ah{font:700 .92rem var(--body);margin:0 0 8px;}
+.ac-gh{display:flex;align-items:baseline;justify-content:space-between;margin:16px 2px 6px;font:700 .74rem var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);}
+.ac-gh:first-child{margin-top:4px;}
+.ac-row{padding:10px 14px !important;}
+.ac-row .row-title{flex:1 1 440px;display:flex;align-items:center;column-gap:16px;row-gap:3px;flex-wrap:wrap;overflow:hidden;}
+.ac-nm{display:inline-flex;align-items:center;flex:none;max-width:100%;}
+.ac-mt{flex:1 1 auto;min-width:0;word-break:break-word;}
+.ac-tl .row-meta{white-space:nowrap;}
+.ac-row.ac-off .row-title{opacity:.6;}
+.ac-row.ac-off .rc{opacity:1;}
+.sw.sw-bl:not(.on){color:var(--red-ink,#B93C30);}
+.sw.sw-bl:not(.on) i{background:#D9695F;}
+/* Kirish usullari */
+.ac-kirish{margin:0 0 14px;}
+.ac-kirish>summary{flex-wrap:wrap;row-gap:4px;padding:8px 0;}
+.ac-kirish>summary .icon{width:16px;height:16px;flex:none;}
+.ac-sts{display:inline-flex;gap:6px;flex-wrap:wrap;margin-left:6px;}
+.ac-st{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;background:var(--card);border:1px solid var(--edge);color:var(--ink-soft);font:600 .72rem var(--body);}
+.ac-st i{width:7px;height:7px;border-radius:50%;background:#9AA9A5;flex:none;}
+.ac-st.on{color:var(--teal);}
+.ac-st.on i{background:var(--teal);}
+.ac-st.off.bad{color:var(--red-ink,#B93C30);}
+.ac-st.off.bad i{background:#D9695F;}
+.ac-kb{padding:0 0 12px;}
+.ac-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;}
+.ac-opt+.ac-opt{border-top:1px solid var(--edge);}
+.ac-ot{min-width:0;flex:1 1 auto;}
+.ac-ot b{display:block;font:700 .9rem var(--body);}
+.ac-ot .row-meta{display:block;margin-top:2px;line-height:1.4;font-family:var(--body);font-size:.8rem;}
+.ac-opt .sw{flex:none;}
+.ac-eh{display:flex;align-items:center;gap:8px;margin:12px 0 6px;font:700 .9rem var(--body);padding-top:12px;border-top:1px solid var(--edge);}
+.ac-p{margin:0 0 10px;font-size:.84rem;color:var(--ink-soft);line-height:1.5;}
+.ac-p.bad{color:var(--red);}
+.ac-x{width:34px;height:34px;border-radius:10px;border:1px solid var(--line2,var(--edge));background:var(--card);color:var(--red-ink,#B93C30);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:none;}
+.ac-x:hover{background:var(--red-bg,rgba(229,88,75,.12));}
+.ac-x .icon{width:17px;height:17px;}
+@media (max-width:640px){
+  .ac-kirish>summary::after{order:1;}
+  .ac-kirish>summary .ac-sts{order:2;flex-basis:100%;margin-left:0;}
+  .ac-em{flex-wrap:nowrap !important;}
+  .ac-em .rc{width:auto !important;}
+  .ac-em .row-title{flex:1 1 auto !important;}
+  .ac-tb{flex-direction:column;align-items:stretch;}
+  .ac-tb .rc{justify-content:space-between;}
+  .ac-tb .rc .btn-small{flex:1;justify-content:center;}
+  .ac-tl select{max-width:none;flex:1;}
+  .ac-opt{align-items:flex-start;}
+  .ac-row .rc{justify-content:space-between;}
+}
+</style>
 </head>
 <body>
 <div id="netBar"></div>
@@ -11883,8 +11956,10 @@ async function ahReport(group, kind){
 
 /* ===== p72: Kutubxona — ixcham qatorlar: yoqish/yopish tugmasi (switch) va «⋯» menyu ===== */
 Object.assign(ICONS, { more: '<circle cx="5" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.7" fill="currentColor" stroke="none"/>' });
-function swHtml(on, fn){
-  return `<button type="button" role="switch" aria-checked="${on ? 'true' : 'false'}" class="sw ${on ? 'on' : ''}" onclick="${fn}" title="${on ? 'Yopish uchun bosing' : 'Ochish uchun bosing'}"><i></i><span>${on ? 'Faol' : 'Yopiq'}</span></button>`;
+function swHtml(on, fn, o){
+  o = o || {};
+  const t = on ? (o.tOn || 'Yopish uchun bosing') : (o.tOff || 'Ochish uchun bosing');
+  return `<button type="button" role="switch" aria-checked="${on ? 'true' : 'false'}" class="sw ${on ? 'on' : ''} ${o.cls || ''}" onclick="${fn}" title="${t}"><i></i><span>${on ? (o.on || 'Faol') : (o.off || 'Yopiq')}</span></button>`;
 }
 function rmBtn(items){
   const li = (items || []).filter(Boolean);
@@ -12048,6 +12123,37 @@ async function ncGo(kind, a, b){
   document.addEventListener('keydown', e=>{ const o = window._nc; if(o && o.open && e.key === 'Escape'){ e.preventDefault(); ncClose(true); } });
   window.addEventListener('resize', ()=>{ const o = window._nc; if(o && o.open){ const pop = document.getElementById('ncPanel'); const bell = [...document.querySelectorAll('.nc-bell')].find(b=> b.offsetParent !== null); if(pop && bell){ o.bell = bell; ncPlace(pop, bell); } else ncClose(); } });
 })();
+
+/* ===== p75: Loginlar — ixcham qatorlar, bitta «+ Yangi login» paneli, yig'ilgan «Kirish usullari» ===== */
+Object.assign(ICONS, {
+  key: '<circle cx="7.5" cy="15.5" r="4.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>',
+  refresh: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+  copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>'
+});
+/* «+ Yangi login» paneli: ochish/yopish */
+function acctAddToggle(force){
+  const p = document.getElementById('acctAdd'), b = document.getElementById('acctAddBtn');
+  if(!p) return;
+  const open = typeof force === 'boolean' ? force : p.hidden;
+  p.hidden = !open;
+  if(b){ b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.classList.toggle('on', open); }
+  if(open){ const i = document.getElementById('newAcctName'); if(i) i.focus(); }
+}
+/* Bitta login qatori */
+function acctRowHtml(a){
+  const known = knownPassword(a);
+  const pw = known ? `<b>${escapeHtml(known)}</b>` : (a.pwEnc ? '<i>yashirin</i>' : "<i>ko'rinmaydi</i>");
+  return `<div class="row-item lib-row ac-row${a.blocked ? ' ac-off' : ''}">
+    <span class="row-title"><span class="ac-nm">${avWho(a.fullName, 30)}${a.demo ? '<span class="badge badge-open" style="margin-left:6px;">Demo</span>' : ''}</span><span class="row-meta ac-mt">Login: <b>${escapeHtml(a.login)}</b> · Parol: ${pw}</span></span>
+    <span class="rc">${known ? `<button type="button" class="btn-ghost btn-small" onclick="copyAccountCreds('${a.id}')" title="Login va parolni nusxalash">${icon('copy')}Nusxalash</button>` : ''}${swHtml(!a.blocked, `toggleAccountBlock('${a.id}')`, { on:'Faol', off:'Bloklangan', tOn:'Bloklash uchun bosing', tOff:'Blokdan chiqarish uchun bosing', cls:'sw-bl' })}${rmBtn([
+      { t:'Parol belgilash', ic:'key', fn:`setAccountPassword('${a.id}')` },
+      { t:'Parolni yangilash', ic:'refresh', fn:`resetAccountPassword('${a.id}')` },
+      { t: a.demo ? "Demo'dan chiqarish" : 'Demo hisob qilish', ic:'eye', fn:`toggleAccountDemo('${a.id}')` },
+      { t:"O'chirish", ic:'trash', fn:`deleteAccount('${a.id}')`, d:1 }
+    ])}</span>
+  </div>`;
+}
 
 /* ============ ADMIN / OWNER FLOW ============ */
 /* Yuqori panel ixchamlashtirildi: 5 ta asosiy bo'lim + (kerak bo'lsa) ikkinchi qatorda ichki bo'limlar.
@@ -15033,7 +15139,8 @@ function vaultBannerHtml(accounts){
     const own = role==='rahbar' ? v.wrapRahbar : v.wrapAdmin;
     return `<div class="notify-banner" style="margin-bottom:16px;"><div class="notify-banner-title">${icon('shield')}Saqlangan parollarni ko'rish</div><p class="desc" style="margin:0 0 10px;">${own?"Parollar ombori shu kod bilan ochilmadi (kod o'zgartirilgan bo'lishi mumkin).":`Parollarni ko'rish uchun bir marta ${other==='admin'?'admin':'rahbar'} kodini kiriting. Keyingi safar o'zi ochiladi.`}</p>${own?'':`<button class="btn-primary btn-small" onclick="linkVaultWithOtherCode()">${icon('shield')}Parollarni ochish</button>`}${lostBtn?'<br>'+lostBtn:''}</div>`;
   }
-  return `<div class="notify-banner" style="margin-bottom:16px;border-color:var(--teal);"><div class="notify-banner-title">${icon('shield')}Parollar saqlanadi</div><p class="desc" style="margin:0;">Yaratilgan login va parollar shifrlangan holda platformada turadi. Ularni istalgan vaqtda ko'rishingiz va Excel'ga yuklashingiz mumkin, har safar yangi fayl olish shart emas.</p>${lostBtn?'<div style="margin-top:8px;">Quyidagi eski loginlarning parolini ko\'rib bo\'lmaydi:</div>'+lostBtn:''}</div>`;
+  if(!lostBtn) return `<div class="ac-note">${icon('shield')}<span>Parollar shifrlangan holda saqlanadi — istalgan vaqtda ko'rinadi va Excel'ga yuklanadi.</span></div>`;
+  return `<div class="ac-bar"><p>${icon('shield')} ${lost.length} ta eski loginning parolini ko'rib bo'lmaydi.</p>${lostBtn.replace(' style="margin-top:10px;"', '')}</div>`;
 }
 async function resetAllUnknownPasswords(){
   const targets = unrecoverableAccounts(state.config.studentAccounts);
@@ -15069,49 +15176,57 @@ async function renderAdminAccounts(){
   const freshList = Object.values(fresh);
   await vaultDecryptAll(accounts);
   const legacyCount = accounts.filter(a=>a.password!==undefined && !a.secret).length;
-  const vaultOn = !!state.config.vault;
+
+  const accGroups = [...new Set(accounts.map(a=>a.group||''))].sort((a,b)=>a.localeCompare(b));
+  if(state.acctGroupFilter!==undefined && state.acctGroupFilter!=='*' && !accGroups.includes(state.acctGroupFilter)) state.acctGroupFilter='*';
+  const gf = state.acctGroupFilter===undefined ? '*' : state.acctGroupFilter;
+  const shown = accounts.filter(a=> gf==='*' || (a.group||'')===gf).sort((a,b)=>(a.group||'').localeCompare(b.group||'') || a.fullName.localeCompare(b.fullName));
 
   let html = `
-    <div class="lead" style="margin-bottom:6px;">Talaba loginlari</div>
-    <p class="desc">Har bir talabaga markaz tomonidan shaxsiy login va parol beriladi. Parollar shifrlangan holda saqlanadi (quyidagi ma'lumotga qarang). Bloklangan hisob boshqa qurilmadan ham kira olmaydi; faqat administrator blokdan chiqarsa yoki "Guruhlar" bo'limida kursni yakunlasa, kirish tiklanadi.</p>
+    <div class="lead" style="margin-bottom:4px;">Talaba loginlari</div>
+    <p class="ac-intro">Har bir talabaga shaxsiy login va parol beriladi. Bloklangan hisob hech qaysi qurilmadan kira olmaydi: administrator blokdan chiqarguncha yoki «Guruhlar»da kurs yakunlanguncha.</p>
     ${vaultBannerHtml(accounts)}
-    ${legacyCount>0 ? `<div class="notify-banner" style="margin-bottom:16px;">
-      <div class="notify-banner-title">${icon('shield')}Xavfsizlik</div>
-      <p class="desc" style="margin:0 0 10px;">${legacyCount} ta loginning paroli hali ochiq matn ko'rinishida saqlanmoqda. Shifrlash tugmasi avval hozirgi parollar ro'yxatini Excel'ga yuklab oladi, keyin ularni shifrlaydi.</p>
+    ${legacyCount>0 ? `<div class="ac-bar">
+      <p>${icon('shield')} ${legacyCount} ta loginning paroli hali ochiq matn ko'rinishida. Shifrlashdan oldin hozirgi ro'yxat Excel'ga yuklab olinadi.</p>
       <button class="btn-primary btn-small" onclick="migrateAccountPasswords()">${icon('shield')}Parollarni shifrlash</button>
     </div>` : ''}
-    ${freshList.length>0 ? `<div class="qeditor" style="margin-bottom:16px;border-color:var(--teal);">
-      <div style="font-weight:700;margin-bottom:8px;">Yangi parollar (faqat hozir ko'rinadi)</div>
-      ${freshList.map(f=>`<div class="row-meta" style="margin-bottom:4px;">${escapeHtml(f.fullName)} — Login: <b>${escapeHtml(f.login)}</b> · Parol: <b>${escapeHtml(f.password)}</b></div>`).join('')}
-      <div class="flexrow" style="margin-top:10px;width:auto;">
+    ${freshList.length>0 ? `<div class="ac-fresh">
+      <div class="ac-fh"><b>Yangi parollar</b><span class="row-meta">faqat hozir ko'rinadi</span></div>
+      ${freshList.map(f=>`<div class="row-meta">${escapeHtml(f.fullName)} — Login: <b>${escapeHtml(f.login)}</b> · Parol: <b>${escapeHtml(f.password)}</b></div>`).join('')}
+      <div class="rc">
         <button class="btn-primary btn-small" onclick="downloadAccountsExcel(true)">${icon('download')}Excel'ga yuklab olish</button>
         <button class="btn-ghost btn-small" onclick="clearFreshCreds()">Yopish</button>
       </div>
     </div>` : ''}
 
-    <div id="googleBox" style="margin-bottom:16px;"></div>
+    <div id="googleBox"></div>
 
-    <div class="qeditor" style="margin-bottom:16px;">
-      <div style="font-weight:700;margin-bottom:8px;">Bitta talaba qo'shish</div>
+    <div class="ac-tb">
+      <span class="ac-tl">${accounts.length ? `<select aria-label="Guruh bo'yicha saralash" onchange="state.acctGroupFilter=this.value;renderAdminAccounts()"><option value="*">Hammasi (${accounts.length})</option>${accGroups.map(g=>`<option value="${escapeAttr(g)}" ${gf===g?'selected':''}>${escapeHtml(g||'Guruhsiz')} (${accounts.filter(a=>(a.group||'')===g).length})</option>`).join('')}</select><span class="row-meta">${shown.length} ta</span>` : ''}</span>
+      <span class="rc">${accounts.length ? `<button class="btn-ghost btn-small" onclick="downloadAccountsExcel(false)">${icon('download')}Excel</button>` : ''}<button type="button" class="btn-primary btn-small" id="acctAddBtn" aria-expanded="${accounts.length ? 'false' : 'true'}" onclick="acctAddToggle()">${icon('plus')}Yangi login</button></span>
+    </div>
+
+    <div class="ac-add" id="acctAdd" ${accounts.length ? 'hidden' : ''}>
+      <div class="ac-ah">Bitta talaba</div>
       <div class="flexrow">
         <div class="field"><label>F.I.Sh</label><input type="text" id="newAcctName" placeholder="Masalan: Aziza Karimova"></div>
         <div class="field"><label>Guruh</label><input type="text" id="newAcctGroup" placeholder="Masalan: BUX-21" list="acctGroupList"></div>
       </div>
-      <div class="flexrow">
-        <div class="field"><label>Login (ixtiyoriy)</label><input type="text" id="newAcctLogin" placeholder="Bo'sh qolsa, avtomatik" autocapitalize="off" autocorrect="off"></div>
-        <div class="field"><label>Parol (ixtiyoriy)</label><input type="text" id="newAcctPass" placeholder="Bo'sh qolsa, avtomatik" autocapitalize="off" autocorrect="off"></div>
-      </div>
-      <label class="remember" style="margin:0 0 10px;"><input type="checkbox" id="newAcctDemo"> Demo hisob (ko'rsatish uchun): natijalari reyting va tahlilga qo'shilmaydi, parol 4 ta belgidan boshlanadi</label>
+      <details class="ac-more"><summary>Login, parol yoki demo hisob (ixtiyoriy)</summary><div class="ac-mb">
+        <div class="flexrow">
+          <div class="field"><label>Login</label><input type="text" id="newAcctLogin" placeholder="Bo'sh qolsa, avtomatik" autocapitalize="off" autocorrect="off"></div>
+          <div class="field"><label>Parol</label><input type="text" id="newAcctPass" placeholder="Bo'sh qolsa, avtomatik" autocapitalize="off" autocorrect="off"></div>
+        </div>
+        <label class="remember" style="margin:0 0 6px;"><input type="checkbox" id="newAcctDemo"> Demo hisob: natijalari reyting va tahlilga qo'shilmaydi (parol 4 belgidan boshlanadi)</label>
+      </div></details>
       <datalist id="acctGroupList">${groupOptions.map(g=>`<option value="${escapeAttr(g)}">`).join('')}</datalist>
       <button class="btn-primary btn-small" onclick="addSingleAccount()">${icon('plus')}Login yaratish</button>
-    </div>
-
-    <div class="qeditor" style="margin-bottom:16px;">
-      <div style="font-weight:700;margin-bottom:8px;">Ko'plab talaba qo'shish (har birini alohida qatorga yozing)</div>
-      <div class="field"><label>Guruh</label><input type="text" id="bulkAcctGroup" placeholder="Masalan: BUX-21" list="acctGroupList"></div>
-      <div class="field"><label>F.I.Sh ro'yxati</label><textarea id="bulkAcctNames" rows="5" placeholder="Aziza Karimova&#10;Jasur Toshmatov&#10;..."></textarea></div>
-      <button class="btn-primary btn-small" onclick="addBulkAccounts()">${icon('plus')}Hammasini yaratish</button>
-      <div id="bulkAcctStatus" style="margin-top:8px;"></div>
+      <details class="ac-more" style="margin:14px 0 0;"><summary>Ko'plab talaba qo'shish</summary><div class="ac-mb">
+        <div class="field"><label>Guruh</label><input type="text" id="bulkAcctGroup" placeholder="Masalan: BUX-21" list="acctGroupList"></div>
+        <div class="field"><label>F.I.Sh ro'yxati (har biri alohida qatorda)</label><textarea id="bulkAcctNames" rows="5" placeholder="Aziza Karimova&#10;Jasur Toshmatov&#10;..."></textarea></div>
+        <button class="btn-primary btn-small" onclick="addBulkAccounts()">${icon('plus')}Hammasini yaratish</button>
+        <div id="bulkAcctStatus" style="margin-top:8px;"></div>
+      </div></details>
     </div>
 
     <div id="accountsHolder">`;
@@ -15119,29 +15234,22 @@ async function renderAdminAccounts(){
   if(accounts.length===0){
     html += `<div class="empty">Hali login yaratilmagan — yuqoridan birinchi talabangizni qo'shing.</div>`;
   } else {
-    const accGroups = [...new Set(accounts.map(a=>a.group||''))].sort((a,b)=>a.localeCompare(b));
-    if(state.acctGroupFilter!==undefined && state.acctGroupFilter!=='*' && !accGroups.includes(state.acctGroupFilter)) state.acctGroupFilter='*';
-    const gf = state.acctGroupFilter===undefined ? '*' : state.acctGroupFilter;
-    html += `<div class="flexrow" style="margin-bottom:10px;align-items:center;"><label style="margin:0;flex:0 0 auto;">Guruh:</label><select onchange="state.acctGroupFilter=this.value;renderAdminAccounts()" style="max-width:260px;"><option value="*">Hammasi (${accounts.length})</option>${accGroups.map(g=>`<option value="${escapeAttr(g)}" ${gf===g?'selected':''}>${escapeHtml(g||'Guruhsiz')} (${accounts.filter(a=>(a.group||'')===g).length})</option>`).join('')}</select>
-      <button class="btn-ghost btn-small" onclick="downloadAccountsExcel(false)">${icon('download')}Excel</button></div>`;
-    accounts.filter(a=> gf==='*' || (a.group||'')===gf).sort((a,b)=>(a.group||'').localeCompare(b.group||'') || a.fullName.localeCompare(b.fullName)).forEach(a=>{
-      const known = knownPassword(a);
-      html += `<div class="row-item">
-        <span class="row-title">${avWho(a.fullName, 30)} ${a.blocked?'<span class="badge badge-closed" style="margin-left:6px;">Bloklangan</span>':''}${a.demo?'<span class="badge badge-open" style="margin-left:6px;">Demo</span>':''}
-          <br><span class="row-meta">Login: <b>${escapeHtml(a.login)}</b> · Parol: ${known ? `<b>${escapeHtml(known)}</b>` : (a.pwEnc ? "<i>saqlangan — ko'rish uchun rahbar ruxsat berishi kerak</i>" : '<i>shifrlangan (ko\'rib bo\'lmaydi — «Parolni yangilash» bosing)</i>')} · Guruh: ${escapeHtml(a.group||'—')}</span></span>
-        ${known ? `<button class="btn-ghost btn-small" onclick="copyAccountCreds('${a.id}')">${icon('link')}Nusxalash</button>` : ''}
-        <button class="btn-ghost btn-small" onclick="setAccountPassword('${a.id}')">Parol belgilash</button>
-        <button class="btn-ghost btn-small" onclick="resetAccountPassword('${a.id}')">Parolni yangilash</button>
-        <button class="btn-${a.demo?'primary':'ghost'} btn-small" onclick="toggleAccountDemo('${a.id}')" title="Demo hisob natijalari reyting va tahlilga qo'shilmaydi">${a.demo?'Demo ✓':'Demo'}</button>
-        <button class="btn-${a.blocked?'ghost':'danger'} btn-small" onclick="toggleAccountBlock('${a.id}')">${a.blocked?"Blokdan chiqarish":"Bloklash"}</button>
-        <button class="btn-danger btn-small" onclick="deleteAccount('${a.id}')">${icon('trash')}O'chirish</button>
-      </div>`;
+    const heads = gf==='*' && accGroups.length>1;
+    let cur = null;
+    shown.forEach(a=>{
+      const g = a.group||'';
+      if(heads && g!==cur){
+        cur = g;
+        html += `<div class="ac-gh"><span>${escapeHtml(g||'Guruhsiz')}</span><span>${accounts.filter(x=>(x.group||'')===g).length} ta</span></div>`;
+      }
+      html += acctRowHtml(a);
     });
   }
   html += `</div>`;
   el.innerHTML = html;
   googleBoxRender().catch(e=> console.error('googleBox', e));
 }
+
 /* ============ GOOGLE ORQALI KIRISH (admin: talabalar emaillari) ============
    Ro'yxat bazada "secret:emails" yozuvida: { v:1, map:{ "email": { ident, slug, name, group } } }. Uni faqat xodimlar o'qiy va yoza oladi.
    slug — chat/avatar/roster/note kalitlaridagi ism belgisi (slugify(name)); ident — progress/pboard/hw-sub/natija kalitlaridagi belgi.
@@ -15197,19 +15305,6 @@ async function codeLoginToggle(){
   logActivity(off ? 'code_login_off' : 'code_login_on', off ? "Guruh kodi bilan kirish o'chirildi" : 'Guruh kodi bilan kirish yoqildi');
   googleBoxRender();
 }
-async function geAdd(){
-  const name = document.getElementById('geName').value, group = document.getElementById('geGroup').value.trim();
-  const email = geNorm(document.getElementById('geEmail').value);
-  const ent = geEntry(name, group);
-  if(!ent || geCleanName(name).length < 3){ showToast("Talabaning ism-familiyasini to'liq yozing.", true); return; }
-  if(!geEmailOk(email)){ showToast("Email noto'g'ri yozilgan.", true); return; }
-  if(!(await ensureAdminAuth())) return;
-  const r = await geRead(); if(!r.ok){ showToast("Ro'yxatni o'qib bo'lmadi. Internetni tekshiring.", true); return; }
-  r.map[email] = ent;
-  if(!(await geWrite(r.map))){ showToast("Saqlab bo'lmadi. Supabase hisobi bilan kirganingizni tekshiring.", true); return; }
-  showToast("Qo'shildi ✓");
-  googleBoxRender();
-}
 async function geBulk(){
   const text = document.getElementById('geBulk').value, defGroup = document.getElementById('geBulkGroup').value.trim();
   const lines = text.split(/\r?\n/).map(l=> l.trim()).filter(Boolean);
@@ -15233,6 +15328,7 @@ async function geBulk(){
   if(bad.length){
     /* Qayta chizilgach bo'lim yopilib qoladi — xabar ko'rinishi va xato qatorlar tuzatilishi uchun ochamiz */
     const box2 = document.getElementById('geBulkBox'); if(box2) box2.open = true;
+    const box3 = document.getElementById('geAddBox'); if(box3) box3.open = true;
     const ta = document.getElementById('geBulk'); if(ta) ta.value = bad.map(n=> lines[n - 1]).join('\n');
     const gi = document.getElementById('geBulkGroup'); if(gi) gi.value = defGroup;
     const st2 = document.getElementById('geBulkStatus'); if(st2) st2.innerHTML = `<span style="color:var(--red);">O'qilmagan qatorlar: ${bad.join(', ')}. Ular pastdagi maydonda qoldi — tuzatib, yana bosing. Format: Ism Familiya; guruh; email</span>`;
@@ -15250,64 +15346,48 @@ async function geRemove(email){
 async function geUnlock(){ if(await ensureAdminAuth()) googleBoxRender(); }
 async function googleBoxRender(){
   const box = document.getElementById('googleBox'); if(!box) return;
-  box.innerHTML = `<div class="qeditor"><div style="font-weight:700;">Google orqali kirish</div><div class="loading">Yuklanmoqda...</div></div>`;
+  const prevBox = document.getElementById('geBulkBox'), wasOpen = !!(prevBox && prevBox.open);
+  box.innerHTML = `<div class="ac-kirish lib-info"><div class="ac-kv" style="min-height:40px;display:flex;align-items:center;gap:8px;font:600 .88rem var(--body);color:var(--ink-soft);">Kirish usullari <span class="row-meta">yuklanmoqda…</span></div></div>`;
   const cfg = state.config || {};
   const srv = await srvRpc('ft_whoami', {});
   const installed = !(srv && srv.error === 'no_function');
   const sess = await getAdminSession(), rls = await rlsProbe();
   const locked = installed && rls === 'on' && !sess;
-  const badge = (ok, t)=> `<span class="badge ${ok ? 'badge-open' : 'badge-closed'}">${t}</span>`;
-  let head = `<div style="font-weight:700;margin-bottom:6px;">Google orqali kirish</div>
-    <p class="desc" style="margin:0 0 10px;">Talaba Google hisobi bilan kiradi. Emaili quyidagi ro'yxatga kiritilgan talaba nomidan boshqa hech kim test yoki imtihon topshira olmaydi. Emaili kiritilmagan talabalar avvalgidek kod yoki login bilan kiraveradi.</p>
-    <div class="flexrow" style="align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
-      <span>Server funksiyalari: ${badge(installed, installed ? 'Tayyor ✓' : "O'rnatilmagan")}</span>
-      <span>Kirish tugmasi: <span id="gbGoogleState">${badge(!!cfg.googleLogin, cfg.googleLogin ? 'Yoqilgan' : "O'chirilgan")}</span></span>
-      <button class="btn-${cfg.googleLogin ? 'ghost' : 'primary'} btn-small" onclick="googleToggle()">${cfg.googleLogin ? "O'chirish" : 'Yoqish'}</button>
-    </div>
-    <div class="flexrow" style="align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
-      <span>Guruh kodi bilan kirish: <span id="gbCodeState">${badge(!cfg.codeLoginOff, cfg.codeLoginOff ? "O'chirilgan" : 'Yoqilgan')}</span></span>
-      <button class="btn-${cfg.codeLoginOff ? 'primary' : 'ghost'} btn-small" onclick="codeLoginToggle()">${cfg.codeLoginOff ? 'Yoqish' : "O'chirish"}</button>
-    </div>
-    <p class="desc" style="margin:-4px 0 12px;font-size:0.82rem;">Guruh kodi bilan talaba ismni o'zi yozib kiradi, shuning uchun boshqa talaba nomidan kirish mumkin. O'chirsangiz, faqat Google va shaxsiy login/parol qoladi.</p>`;
+  const codeOn = !cfg.codeLoginOff;
+  const st = (ok, t, bad)=> `<span class="ac-st ${ok ? 'on' : 'off'}${!ok && bad ? ' bad' : ''}"><i></i>${t}</span>`;
+  const sum = `<summary>${icon('lock')}<span>Kirish usullari</span><span class="ac-sts">${st(!!cfg.googleLogin, cfg.googleLogin ? 'Google: yoqilgan' : "Google: o'chirilgan")}${st(codeOn, codeOn ? 'Guruh kodi: yoqilgan' : "Guruh kodi: o'chirilgan")}${installed ? '' : st(false, "Server o'rnatilmagan", true)}</span></summary>`;
+  const opts = `
+    <div class="ac-opt"><span class="ac-ot"><b>Google bilan kirish</b><span class="row-meta">Talaba Google hisobi bilan kiradi. Emaili ro'yxatga kiritilgan talaba nomidan boshqa hech kim test yoki imtihon topshira olmaydi.</span></span>${swHtml(!!cfg.googleLogin, 'googleToggle()', { on:'Yoqilgan', off:"O'chirilgan", tOn:"O'chirish uchun bosing", tOff:'Yoqish uchun bosing' })}</div>
+    <div class="ac-opt"><span class="ac-ot"><b>Guruh kodi bilan kirish</b><span class="row-meta">Talaba ismni o'zi yozib kiradi, shuning uchun boshqa talaba nomidan kirish mumkin. O'chirsangiz, faqat Google va shaxsiy login/parol qoladi.</span></span>${swHtml(codeOn, 'codeLoginToggle()', { on:'Yoqilgan', off:"O'chirilgan", tOn:"O'chirish uchun bosing", tOff:'Yoqish uchun bosing' })}</div>`;
+  const wrap = (inner)=> `<details class="lib-info ac-kirish" id="geBulkBox" ${wasOpen ? 'open' : ''}>${sum}<div class="ac-kb">${opts}${inner}</div></details>`;
   if(!installed){
-    box.innerHTML = `<div class="qeditor">${head}<p class="desc" style="margin:0;color:var(--red);">Avval <b>google-kirish.sql</b> ni Supabase → SQL Editor'da ishga tushiring (qo'llanmaga qarang).</p></div>`;
+    box.innerHTML = wrap(`<p class="ac-p bad" style="margin:8px 0 0;">Avval <b>google-kirish.sql</b> ni Supabase → SQL Editor'da ishga tushiring (qo'llanmaga qarang).</p>`);
     return;
   }
   if(locked){
-    box.innerHTML = `<div class="qeditor">${head}<p class="desc" style="margin:0 0 10px;">Emaillar ro'yxatini ko'rish va o'zgartirish uchun Supabase admin hisobi bilan kiring.</p><button class="btn-primary btn-small" onclick="geUnlock()">Supabase hisobi bilan kirish</button></div>`;
+    box.innerHTML = wrap(`<div class="ac-eh"><span>Google emaillar</span></div><p class="ac-p">Emaillar ro'yxatini ko'rish va o'zgartirish uchun Supabase admin hisobi bilan kiring.</p><button class="btn-primary btn-small" onclick="geUnlock()">Supabase hisobi bilan kirish</button>`);
     return;
   }
   const r = await geRead();
-  if(!r.ok){ box.innerHTML = `<div class="qeditor">${head}<p class="desc" style="margin:0;color:var(--red);">Ro'yxatni o'qib bo'lmadi. Internetni tekshirib, sahifani yangilang.</p></div>`; return; }
+  if(!r.ok){ box.innerHTML = wrap(`<p class="ac-p bad" style="margin:8px 0 0;">Emaillar ro'yxatini o'qib bo'lmadi. Internetni tekshirib, sahifani yangilang.</p>`); return; }
   const list = Object.entries(r.map).map(([email, v])=> Object.assign({ email }, v)).sort((a, b)=> String(a.group || '').localeCompare(String(b.group || '')) || String(a.name || '').localeCompare(String(b.name || '')));
   const roster = await fetchRoster();
   const have = new Set(list.map(x=> x.ident));
   const seen = new Set(), missing = [];
   roster.concat((cfg.studentAccounts || []).filter(a=> !a.demo).map(a=> ({ name:a.fullName, group:a.group }))).forEach(x=>{ const id = studentIdentity(x.name); if(!seen.has(id)){ seen.add(id); if(!have.has(id)) missing.push(x.name); } });
   const groupNames = (cfg.groups || []).map(g=> g.name).concat(collectAllGroupNames(roster, [])).filter((v, i, a)=> v && a.indexOf(v) === i);
-  const nameOpts = roster.map(x=> x.name).concat((cfg.studentAccounts || []).filter(a=> !a.demo).map(a=> a.fullName)).filter((v, i, a)=> v && a.indexOf(v) === i);
-  box.innerHTML = `<div class="qeditor">${head}
-    <details style="margin-bottom:10px;"><summary style="cursor:pointer;font-weight:600;">Bitta email qo'shish</summary>
-      <div class="flexrow" style="margin-top:8px;">
-        <div class="field"><label>F.I.Sh</label><input type="text" id="geName" list="geNames" placeholder="Masalan: Aziza Karimova"></div>
-        <div class="field"><label>Guruh</label><input type="text" id="geGroup" list="geGroups" placeholder="Masalan: BUX-21"></div>
-        <div class="field"><label>Gmail</label><input type="email" id="geEmail" placeholder="aziza@gmail.com" autocapitalize="off"></div>
-      </div>
-      <datalist id="geNames">${nameOpts.map(n=> `<option value="${escapeAttr(n)}">`).join('')}</datalist>
+  box.innerHTML = wrap(`
+    <div class="ac-eh"><span>Google emaillar</span><span class="chip-info" style="margin-left:0;">${list.length} ta</span></div>
+    <details class="ac-more" id="geAddBox"><summary>${icon('plus')}Email qo'shish</summary><div class="ac-mb">
+      <p class="ac-p">Har bir qatorga: <b>Ism Familiya; guruh; email</b>. Bitta ham, ko'p ham bo'ladi; Excel'dan 3 ta ustunni nusxalab qo'ysangiz ham bo'ladi. Guruh yozilmasa, quyidagi guruh olinadi.</p>
       <datalist id="geGroups">${groupNames.map(g=> `<option value="${escapeAttr(g)}">`).join('')}</datalist>
-      <button class="btn-primary btn-small" onclick="geAdd()">${icon('plus')}Qo'shish</button>
-    </details>
-    <details id="geBulkBox" style="margin-bottom:12px;"><summary style="cursor:pointer;font-weight:600;">Ko'plab email qo'shish (Excel'dan nusxalab qo'ying)</summary>
-      <p class="desc" style="margin:8px 0;">Har bir qatorga: <b>Ism Familiya; guruh; email</b>. Excel'dan 3 ta ustunni nusxalab qo'ysangiz ham bo'ladi. Guruh yozilmasa, quyidagi guruh olinadi.</p>
       <div class="field"><label>Umumiy guruh (ixtiyoriy)</label><input type="text" id="geBulkGroup" list="geGroups" placeholder="Masalan: BUX-21"></div>
-      <div class="field"><textarea id="geBulk" rows="5" placeholder="Aziza Karimova; BUX-21; aziza@gmail.com&#10;Jasur Toshmatov; BUX-21; jasur@gmail.com"></textarea></div>
-      <button class="btn-primary btn-small" onclick="geBulk()">${icon('plus')}Hammasini qo'shish</button>
+      <div class="field"><textarea id="geBulk" rows="4" placeholder="Aziza Karimova; BUX-21; aziza@gmail.com&#10;Jasur Toshmatov; BUX-21; jasur@gmail.com"></textarea></div>
+      <button class="btn-primary btn-small" onclick="geBulk()">${icon('plus')}Qo'shish</button>
       <div id="geBulkStatus" style="margin-top:8px;"></div>
-    </details>
-    <div style="font-weight:600;margin-bottom:6px;">Ro'yxatga kiritilgan emaillar: ${list.length} ta</div>
-    ${list.length ? list.map(x=> `<div class="row-item"><span class="row-title">${avWho(x.name, 28, undefined, x.ident)}<br><span class="row-meta">${escapeHtml(x.group || 'guruhsiz')} · ${escapeHtml(x.email)}</span></span><button class="btn-danger btn-small" onclick="geRemove(${jsArg(x.email)})">${icon('trash')}Olib tashlash</button></div>`).join('') : `<div class="empty">Hali email kiritilmagan.</div>`}
-    ${missing.length ? `<details style="margin-top:10px;"><summary style="cursor:pointer;color:var(--ink-soft);">Emaili kiritilmagan talabalar: ${missing.length} ta (ular hozircha kod/login bilan kiradi)</summary><div class="row-meta" style="margin-top:6px;line-height:1.7;">${missing.map(n=> escapeHtml(n)).join(', ')}</div></details>` : ''}
-  </div>`;
+    </div></details>
+    ${list.length ? list.map(x=> `<div class="row-item lib-row ac-row ac-em"><span class="row-title">${avWho(x.name, 28, undefined, x.ident)}<br><span class="row-meta">${escapeHtml(x.group || 'guruhsiz')} · ${escapeHtml(x.email)}</span></span><span class="rc"><button type="button" class="ac-x" onclick="geRemove(${jsArg(x.email)})" aria-label="Olib tashlash" title="Olib tashlash">${icon('trash')}</button></span></div>`).join('') : `<div class="empty">Hali email kiritilmagan.</div>`}
+    ${missing.length ? `<details class="ac-more" style="margin:10px 0 0;"><summary style="color:var(--ink-soft);">Emaili kiritilmagan talabalar: ${missing.length} ta (hozircha kod/login bilan kiradi)</summary><div class="ac-mb row-meta" style="line-height:1.7;">${missing.map(n=> escapeHtml(n)).join(', ')}</div></details>` : ''}`);
   avHydrate(box);
 }
 function clearFreshCreds(){ state.freshCreds = {}; renderAdminAccounts(); }
