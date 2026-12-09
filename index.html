@@ -842,6 +842,227 @@ body.ft-staff .home-stat-box .lbl{text-transform:none;letter-spacing:0;font-size
 body.ft-staff .home-stat-box.clickable:hover{transform:none;box-shadow:none;border-color:var(--teal);}
 body.ft-staff .lead{font-family:var(--disp);letter-spacing:-.01em;}
 </style>
+<style id="ahHomeCss">
+/* ===== p71: admin / rahbar bosh sahifasi ===== */
+body.ft-staff #adminTab-home.admin-tab.card{background:transparent;border:0;border-radius:0;padding:0;box-shadow:none;}
+.ah-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
+.ah-top .fh-head{flex:1;min-width:0;}
+.ah-refresh{flex:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--edge);background:var(--card);color:var(--ink-soft);display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.ah-refresh:hover{background:var(--tint2);color:var(--ink);}
+.ah-refresh svg{width:18px;height:18px;}
+.ah-hero{position:relative;overflow:hidden;background:var(--hero);background:linear-gradient(135deg,var(--hero) 0%,color-mix(in srgb,var(--hero) 58%,#18B99C) 130%);}
+.ah-hero::before{content:"";position:absolute;right:-70px;top:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(94,224,198,.30),transparent 68%);pointer-events:none;}
+.ah-hero::after{content:"";position:absolute;left:-40px;bottom:-110px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.10),transparent 70%);pointer-events:none;}
+.ah-hero>*{position:relative;z-index:1;}
+.ah-quick-wrap{margin:-4px 0 6px;}
+.ah-quick{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;margin:0 0 14px;}
+.ah-quick::-webkit-scrollbar{display:none;}
+.ah-quick-wrap .ah-quick{margin-bottom:0;}
+.ah-qa{flex:0 0 auto;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 15px;border-radius:999px;border:1px solid var(--edge);background:var(--card);color:var(--ink);font:600 14px var(--body);cursor:pointer;transition:border-color .12s,color .12s;}
+.ah-qa svg{width:17px;height:17px;color:var(--teal);}
+.ah-qa:hover{border-color:var(--teal);color:var(--teal);}
+.ah-h3{font:700 1.2rem var(--disp);margin:24px 0 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.ah-quick-wrap + .ah-h3{margin-top:16px;}
+.ah-link{background:none;border:0;padding:4px 0;color:var(--teal);font:600 .9rem var(--body);display:inline-flex;align-items:center;gap:4px;cursor:pointer;}
+.ah-link svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;}
+.ah-link:hover{text-decoration:underline;}
+/* sizni kutmoqda */
+.ah-todo{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;}
+.ah-t{display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid var(--edge);background:var(--card);color:var(--ink);cursor:pointer;transition:border-color .12s;}
+.ah-t:hover{border-color:var(--teal);}
+.ah-t .ic{flex:none;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--tint);color:var(--teal);}
+.ah-t .n{font:700 1.7rem/1 var(--disp);min-width:1.1ch;}
+.ah-t .tx{min-width:0;display:flex;flex-direction:column;gap:2px;}
+.ah-t .tx b{font:600 .92rem var(--body);}
+.ah-t .tx small{color:var(--ink-soft);font-size:.8rem;}
+.ah-t.on{box-shadow:inset 3px 0 0 var(--teal);}
+.ah-t.on.al{box-shadow:inset 3px 0 0 var(--red-ink);}
+.ah-t.on.al .ic{background:var(--red-bg);color:var(--red-ink);}
+.ah-t.ok{background:transparent;}
+.ah-t.ok .ic{background:var(--ok-bg);color:var(--ok-ink);}
+.ah-t.ok .n{color:var(--ink-soft);font-size:1.3rem;}
+/* statistika */
+#ahTop + .ah-stats{margin-top:18px;}
+.ah-stat{text-align:left;cursor:pointer;font:inherit;color:inherit;transition:border-color .12s;}
+.ah-stat:hover{border-color:var(--teal);}
+.ah-stat.low .n{color:var(--red-ink);}
+.ah-stat.mid .n{color:var(--gold-ink);}
+/* guruhlar */
+.ah-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;}
+.ah-g{display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:18px;border:1px solid var(--edge);background:var(--card);color:var(--ink);transition:border-color .12s;}
+.ah-g:hover{border-color:var(--teal);}
+.ah-g-main{display:flex;flex-direction:column;gap:14px;text-align:left;border:0;background:none;padding:0;color:inherit;cursor:pointer;font:inherit;}
+.ah-g .gh b{display:block;font:700 1.1rem var(--disp);}
+.ah-g .gh small{color:var(--ink-soft);font-size:.85rem;}
+.ah-g .gm3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.ah-mini{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.ah-mini .l{font-style:normal;font-size:.75rem;color:var(--ink-soft);}
+.ah-mini b{font:700 1.15rem var(--disp);}
+.ah-mini .bar{height:5px;border-radius:3px;background:rgba(127,150,145,.2);overflow:hidden;}
+.ah-mini .bar u{display:block;height:100%;background:var(--teal);border-radius:3px;}
+.ah-mini.mid .bar u{background:var(--gold-ink);}
+.ah-mini.low .bar u{background:var(--red-ink);}
+.ah-mini.low b{color:var(--red-ink);}
+.ah-g .gf{display:flex;flex-direction:column;align-items:flex-start;gap:10px;}
+.ah-g .gc{display:flex;flex-wrap:wrap;gap:6px;}
+.ah-g .ga{display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
+.ah-act{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 10px;border-radius:10px;border:1px solid var(--line2,var(--edge));background:var(--card);color:var(--ink);font:600 .8rem var(--body);cursor:pointer;}
+.ah-act svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.ah-act:hover{background:var(--tint2);}
+.ah-rep{display:inline-flex;align-items:center;min-height:34px;border:1px solid var(--edge);border-radius:10px;background:var(--card);overflow:hidden;}
+.ah-rep i{font:600 .64rem var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);padding:0 8px;font-style:normal;}
+.ah-rep button{display:inline-flex;align-items:center;gap:5px;align-self:stretch;padding:0 9px;border:0;border-left:1px solid var(--edge);background:transparent;color:var(--ink);font:600 .8rem var(--body);cursor:pointer;}
+.ah-rep button svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.ah-rep button:hover{background:var(--tint2);color:var(--teal);}
+@media (max-width:520px){ .ah-rep i{display:none;} }
+/* kartalar */
+.ah-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;}
+.ah-groups + .ah-two,.ah-h3 + .empty + .ah-two{margin-top:22px;}
+.ah-card{background:var(--card);border:1px solid var(--edge);border-radius:18px;padding:18px 20px;min-width:0;}
+.ah-ch{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;}
+.ah-ch b{font:700 1.05rem var(--disp);}
+.ah-ch span{color:var(--ink-soft);font-size:.82rem;}
+.ah-row{display:flex;align-items:center;gap:12px;width:100%;padding:10px 0;border:0;border-top:1px solid var(--edge);background:none;color:inherit;text-align:left;font:inherit;}
+.ah-ch + .ah-row{border-top:0;}
+.ah-click{cursor:pointer;}
+.ah-click:hover .ah-nm{color:var(--teal);}
+.ah-row .nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;}
+.ah-row .nm small{color:var(--ink-soft);font-size:.8rem;overflow:hidden;text-overflow:ellipsis;padding-left:36px;}
+.ah-nm{font-weight:600;}
+.ah-row .go svg{width:16px;height:16px;fill:none;stroke:var(--ink-soft);stroke-width:2;}
+.ah-row .dt{font:400 .75rem var(--mono);color:var(--ink-soft);flex:none;}
+.ah-row .rk{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 .85rem var(--disp);background:var(--tint2);color:var(--ink-soft);}
+.ah-row .rk.r1{background:var(--gold-bg);color:var(--gold-ink);}
+.ah-row .pt{font:700 1rem var(--disp);color:var(--teal);}
+.ah-empty{padding:14px 0 6px;color:var(--ink-soft);font-size:.92rem;}
+/* 14 kunlik faollik */
+.ah-chart{display:flex;flex-direction:column;}
+.ah-bars{display:flex;align-items:flex-end;gap:6px;height:150px;flex:1;min-height:150px;margin:18px 0 26px;border-bottom:1px solid var(--edge);}
+.ah-b{position:relative;flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;outline:none;}
+.ah-b i{display:block;width:100%;max-width:22px;background:var(--teal);opacity:.5;border-radius:4px 4px 0 0;transition:opacity .12s;}
+.ah-b.now i{opacity:1;}
+.ah-b.z i{height:2px !important;opacity:.25;border-radius:0;}
+.ah-b:hover i,.ah-b:focus-visible i{opacity:1;}
+.ah-b em{position:absolute;top:100%;left:0;right:0;margin-top:5px;text-align:center;font:400 10px var(--mono);font-style:normal;color:var(--ink-soft);}
+.ah-b.now em{color:var(--ink);font-weight:700;}
+.ah-b::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:var(--card);padding:5px 9px;border-radius:8px;font:500 12px var(--body);opacity:0;pointer-events:none;z-index:5;}
+.ah-b:nth-child(-n+3)::after{left:0;transform:none;}
+.ah-b:nth-last-child(-n+3)::after{left:auto;right:0;transform:none;}
+.ah-b:hover::after,.ah-b:focus-visible::after{opacity:1;}
+.ah-note{color:var(--ink-soft);font-size:.78rem;}
+/* yuklanish holati */
+.ah-bar{display:block;height:12px;border-radius:6px;background:rgba(255,255,255,.18);}
+.ah-bar.h{height:26px;}.ah-bar.w30{width:30%;}.ah-bar.w55{width:55%;}.ah-bar.w70{width:70%;}
+.ah-sk-hero .fh-hero-main{gap:14px;min-height:92px;justify-content:center;}
+.ah-sk-hero .ah-bar,.ah-sk .ic,.ah-sk .n,.ah-sk .l{animation:ahsh 1.4s ease-in-out infinite;}
+.ah-sk .ic{background:var(--tint2);}
+.ah-sk .n{background:var(--tint2);border-radius:8px;color:transparent;width:40%;}
+.ah-sk .l{background:var(--tint2);border-radius:6px;color:transparent;width:70%;}
+@keyframes ahsh{0%,100%{opacity:1;}50%{opacity:.45;}}
+@media (prefers-reduced-motion:reduce){ .ah-sk-hero .ah-bar,.ah-sk .ic,.ah-sk .n,.ah-sk .l{animation:none;} }
+@media (max-width:900px){ .ah-two{grid-template-columns:1fr;} }
+@media (max-width:640px){
+  .ah-todo{grid-template-columns:1fr 1fr;gap:10px;}
+  .ah-t{flex-direction:column;align-items:flex-start;gap:8px;padding:12px;}
+  .ah-t.on,.ah-t.on.al{box-shadow:none;}
+  .ah-bars{gap:3px;}
+  .ah-b i{max-width:16px;}
+  .ah-card{padding:16px 14px;}
+  .ah-groups{grid-template-columns:1fr;}
+}
+</style>
+<style id="libCss">
+/* ===== p72: Kutubxona — ixcham qatorlar ===== */
+.lib-row{padding:12px 14px !important;gap:12px;flex-wrap:wrap;}
+.lib-row .row-title{flex:1 1 220px;min-width:0;}
+.lib-row .rc{display:flex;align-items:center;gap:8px;flex:0 0 auto;}
+.lib-row .rc select{padding:7px 10px;font-size:.8rem;border-radius:10px;}
+.sw{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:4px 2px;cursor:pointer;color:var(--ink-soft);font:600 .8rem var(--body);min-height:32px;}
+.sw i{position:relative;width:34px;height:20px;border-radius:999px;background:rgba(127,150,145,.4);transition:background .15s;flex:none;}
+.sw i::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s;}
+.sw.on{color:var(--teal);}
+.sw.on i{background:var(--teal);}
+.sw.on i::after{transform:translateX(14px);}
+.sw:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:10px;}
+.rm{position:relative;display:inline-flex;}
+.rm-b{width:34px;height:34px;border-radius:10px;border:1px solid var(--line2,var(--edge));background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;}
+.rm-b:hover,.rm-b[aria-expanded="true"]{background:var(--tint2);}
+.rm-b .icon{width:18px;height:18px;}
+.rm-pop{position:fixed;z-index:1200;min-width:210px;padding:6px;border-radius:14px;background:var(--card);border:1px solid var(--edge);box-shadow:0 12px 32px rgba(8,30,26,.22);display:flex;flex-direction:column;gap:2px;}
+.rm-pop[hidden]{display:none;}
+.rm-pop button{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:0 12px;border:0;border-radius:10px;background:none;color:var(--ink);font:600 .92rem var(--body);text-align:left;cursor:pointer;}
+.rm-pop button:hover,.rm-pop button:focus-visible{background:var(--tint2);outline:none;}
+.rm-pop button.d{color:var(--red-ink,#B93C30);}
+.rm-pop button.d:hover,.rm-pop button.d:focus-visible{background:var(--red-bg,rgba(229,88,75,.12));}
+.rm-pop .icon{width:17px;height:17px;flex:none;}
+.lib-tools{display:flex;justify-content:flex-end;margin-top:12px;}
+.lib-tb{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:nowrap;}
+.lib-desc{margin:0 0 12px;font-size:.88rem;color:var(--ink-soft);}
+.lib-info{margin:0 0 12px;border:1px solid var(--edge);border-radius:12px;background:var(--tint);padding:0 14px;}
+.lib-info summary{cursor:pointer;list-style:none;min-height:40px;display:flex;align-items:center;gap:8px;font:600 .88rem var(--body);color:var(--teal);}
+.lib-info summary::-webkit-details-marker{display:none;}
+.lib-info summary::after{content:"+";margin-left:auto;font-size:1.1rem;}
+.lib-info[open] summary::after{content:"\2212";}
+.lib-info p{margin:0 0 12px;font-size:.88rem;color:var(--ink-soft);line-height:1.5;}
+.mat-add{margin:0 0 14px;}
+.mat-add>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:11px;background:var(--teal);color:#fff;font:700 .9rem var(--body);}
+:root:not([data-theme="light"]) .mat-add>summary{color:#06231E;}
+.mat-add>summary::-webkit-details-marker{display:none;}
+.mat-add[open]>summary{background:var(--card);color:var(--ink);border:1px solid var(--edge);}
+.mat-add .mat-form{margin-top:14px;padding:16px;border:1px solid var(--edge);border-radius:14px;background:var(--tint2);}
+.chip-info{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--tint);color:var(--teal);font:600 .7rem var(--body);}
+@media (max-width:640px){
+  .lib-row .rc{width:100%;justify-content:space-between;}
+  .lib-row .rc .btn-small{flex:1;justify-content:center;}
+  .lib-row .rc .rm{flex:none;}
+}
+</style>
+<style id="ncCss">/* ===== p73: bildirishnoma markazi ===== */
+.ft-head{display:flex;align-items:flex-start;gap:6px;}
+.ft-head .ft-brand{flex:1 1 auto;min-width:0;width:auto;padding:0 0 16px 4px;gap:10px;}
+.ft-head .ft-brand b{font-size:16px;letter-spacing:0;}
+#ftSide .nc-bell{width:38px;height:38px;}
+.ft-head .ft-brand>span{min-width:0;}
+.ft-head .ft-brand b,.ft-head .ft-brand small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.nc-bell{display:inline-flex;flex:none;cursor:pointer;transition:background .12s,border-color .12s;}
+#ftSide .nc-bell{display:inline-flex;margin-top:0;}
+.nc-bell:hover{background:var(--tint2);border-color:var(--teal);}
+.nc-bell[aria-expanded="true"]{background:var(--tint);border-color:var(--teal);color:var(--teal);}
+.nc-bell .count-badge{background:var(--red,#C0392B);color:#fff;min-width:18px;height:18px;line-height:18px;padding:0 5px;font-size:.68rem;border:2px solid var(--card);box-sizing:content-box;top:-8px;right:-8px;}
+.nc-bell.has svg{color:var(--teal);}
+.nc-pop{position:fixed;z-index:90;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--edge);border-radius:18px;box-shadow:0 22px 60px rgba(8,30,26,.22);overflow:hidden;outline:0;color:var(--ink);}
+.nc-pop[hidden]{display:none;}
+.nc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 12px;border-bottom:1px solid var(--edge);}
+.nc-top b{display:block;font:700 1.05rem var(--disp);}
+.nc-top small{display:block;color:var(--ink-soft);font-size:.82rem;margin-top:2px;}
+.nc-rf{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;border:1px solid var(--edge);background:var(--card);color:var(--ink-soft);cursor:pointer;flex:none;}
+.nc-rf:hover{color:var(--teal);border-color:var(--teal);}
+.nc-rf svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.nc-rf.spin svg{animation:ncspin .8s linear infinite;}
+@keyframes ncspin{to{transform:rotate(360deg);}}
+.nc-body{overflow-y:auto;padding:6px 8px 10px;overscroll-behavior:contain;}
+.nc-h{font:600 .68rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);padding:12px 10px 6px;}
+.nc-it{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:8px 10px;border-radius:12px;border:0;background:transparent;color:var(--ink);text-align:left;cursor:pointer;font:inherit;}
+.nc-it:hover,.nc-it:focus-visible{background:var(--tint2);outline:0;}
+.nc-it .ic{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:11px;background:var(--tint);color:var(--teal);flex:none;}
+.nc-it.al .ic{background:var(--red-bg,rgba(192,57,43,.12));color:var(--red-ink,#C0392B);}
+.nc-it .ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+.nc-it .tx{flex:1;min-width:0;display:block;}
+.nc-it .tx b{display:block;font:600 .92rem var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.nc-it .tx small{display:block;font-size:.8rem;color:var(--ink-soft);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.nc-it .n{flex:none;min-width:26px;height:26px;padding:0 8px;border-radius:999px;background:var(--gold-bg,rgba(201,162,39,.18));color:var(--gold-ink,#7a5d00);font:700 .8rem var(--body);display:inline-flex;align-items:center;justify-content:center;}
+.nc-it .go{flex:none;color:var(--ink-soft);display:inline-flex;}
+.nc-it .go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.nc-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:26px 18px 20px;}
+.nc-empty .ic{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--tint);color:var(--teal);margin-bottom:6px;}
+.nc-empty .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+.nc-empty b{font:700 1rem var(--disp);}
+.nc-empty small{color:var(--ink-soft);font-size:.84rem;max-width:260px;}
+@media (max-width:899px){
+  .nc-pop{border-radius:16px;}
+  .nc-it{min-height:58px;}
+}
+</style>
 </head>
 <body>
 <div id="netBar"></div>
@@ -1101,6 +1322,7 @@ body.ft-staff .lead{font-family:var(--disp);letter-spacing:-.01em;}
   <div id="screen-admin-dashboard" class="hidden">
     <div class="toolbar">
       <div class="lead" style="margin:0;" id="dashboardTitle">Boshqaruv paneli</div>
+      <button type="button" class="ft-top nc-bell" id="ncBellM" onclick="ncToggle(event)" aria-label="Bildirishnomalar" aria-haspopup="dialog" aria-expanded="false"></button>
       <button type="button" class="avatar-btn" id="staffAvatarBtn" onclick="openStaffMenu()" aria-label="Profil menyusi"></button>
     </div>
     <div class="tabs sec-bar" id="adminTabsBar"></div>
@@ -1375,6 +1597,7 @@ function withTimeout(promise, ms){
 const _CFG_KEYS = new Set(['app-config','exam-config','materials-config','practice-config','prov-config','homework-config']);
 const _cfgCache = new Map();   // key -> {t, p}
 const _rowsCache = new Map();  // prefix -> {t, p, ttl}
+const _rowsFail = new Set();   // oxirgi o'qish muvaffaqiyatsiz bo'lgan prefikslar (bo'sh javob != yuklanmagan)
 const _inflightGet = new Map(); // key -> Promise (bir vaqtda ketayotgan bir xil o'qish)
 let _chCache = null;            // faol jonli kanallar ro'yxati (juda qisqa muddat)
 const CFG_TTL = 4000, ROWS_TTL = 6000, CH_TTL = 5000;
@@ -1585,8 +1808,9 @@ async function storageGetObjects(prefix, opts){
     let rows;
     for(let attempt=0; ; attempt++){
       try{ rows = await storageGetRows(prefix); break; }
-      catch(e){ if(attempt>=2) return []; await new Promise(res=>setTimeout(res, 350*(attempt+1))); }
+      catch(e){ if(attempt>=2){ _rowsFail.add(prefix); return []; } await new Promise(res=>setTimeout(res, 350*(attempt+1))); }
     }
+    _rowsFail.delete(prefix);
     const out = [];
     rows.forEach(r=>{ try{ const o = JSON.parse(r.value); if(o && typeof o==='object') Object.defineProperty(o,'_key',{value:r.key,enumerable:false}); out.push(o); }catch(e){} });
     return out;
@@ -2288,16 +2512,15 @@ async function renderAdminMaterials(){
     const items = list.filter(m=>guessMaterialCategory(m)===c.id);
     if(!items.length) return '';
     return `<div class="chat-group-h"><span>${c.label} · ${items.length}</span></div>` + items.map(m=>`
-      <div class="row-item">
+      <div class="row-item lib-row">
         <span class="row-title">${icon(materialKindIcon(m))} ${escapeHtml(m.title)}<br><span class="row-meta">${m.kind==='youtube' ? 'YouTube video' : escapeHtml(m.fileName||'Fayl')}</span></span>
-        <select onchange="changeMaterialCategory('${m.id}',this.value)" style="width:auto;" title="Toifa">${categoryOptionsHtml(guessMaterialCategory(m))}</select>
-        <button class="btn-ghost btn-small" onclick="openMaterial('${m.id}')">${icon('play')}Ko'rish</button>
-        <button class="btn-danger btn-small" onclick="deleteMaterial('${m.id}')">${icon('trash')}O'chirish</button>
+        <span class="rc"><select onchange="changeMaterialCategory('${m.id}',this.value)" style="width:auto;" title="Toifa">${categoryOptionsHtml(guessMaterialCategory(m))}</select><button class="btn-ghost btn-small" onclick="openMaterial('${m.id}')">${icon('play')}Ko'rish</button>${rmBtn([{t:"O'chirish", ic:'trash', fn:`deleteMaterial('${m.id}')`, d:1}])}</span>
       </div>`).join('');
   }).join('');
   el.innerHTML = `
-    <div class="lead" style="margin-bottom:6px;">O'quv materiallari</div>
-    <p class="desc">Materiallar talabalarga <strong>faqat saytda ko'rish</strong> uchun beriladi: yuklab olish tugmasi yo'q, matnni nusxalab bo'lmaydi, har sahifada talaba ismi suv belgisi bo'lib turadi. PDF va rasmlarda talaba qalam, marker va izoh bilan yozishi mumkin. <strong>PPT/Word fayllarni PDF qilib yuklang</strong> — shunda hamma imkoniyat ishlaydi. Video uchun YouTube havolasidan foydalaning.</p>
+    <div class="lib-tb"><span class="row-meta">${list.length} ta material</span></div>
+    <p class="lib-desc">Materiallar talabalarga <strong>faqat saytda ko'rish</strong> uchun beriladi: yuklab olish va nusxalash yo'q, har sahifada talaba ismi suv belgisi bo'lib turadi. <strong>PPT/Word fayllarni PDF qilib yuklang</strong>; video uchun YouTube havolasidan foydalaning.</p>
+    <details class="mat-add" ${list.length ? '' : 'open'}><summary>${icon('plus')}Material qo'shish</summary><div class="mat-form">
     <div class="field" style="max-width:520px;">
       <label>Material nomi</label>
       <input type="text" id="newMaterialTitle" placeholder="Masalan: 3-mavzu — Aktiv va passiv">
@@ -2321,7 +2544,8 @@ async function renderAdminMaterials(){
         <button class="btn-primary btn-small" onclick="addMaterialYoutube()">${icon('plus')}Qo'shish</button>
       </div>
     </div>
-    <div id="materialsHolder" style="margin-top:16px;">
+    </div></details>
+    <div id="materialsHolder" style="margin-top:6px;">
       ${list.length===0 ? '<div class="empty">Hali material yo\'q — yuqoridan birinchi materialingizni qo\'shing.</div>' : groupsHtml}
     </div>
   `;
@@ -4659,38 +4883,50 @@ function gmGroupNames(){
 }
 
 /* ---------- ma'lumot yuklash ---------- */
-async function gmRows(prefix){
-  for(let a = 0; a < 3; a++){
-    try{
-      const rows = await storageGetRows(prefix), out = [];
-      rows.forEach(r=>{ try{ const o = JSON.parse(r.value); if(o && typeof o === 'object'){ Object.defineProperty(o, '_key', { value:r.key, enumerable:false }); out.push(o); } }catch(e){} });
-      return { ok:true, rows:out };
-    }catch(e){ if(a < 2) await new Promise(res=> setTimeout(res, 350 * (a + 1))); }
-  }
-  return { ok:false, rows:[] };
+async function gmRows(prefix, fresh){
+  /* umumiy kesh: boshqa bo'limlar (nishon, bosh sahifa) bir vaqtda so'ragan bir xil jadvalni qayta so'ramaymiz */
+  const rows = await storageGetObjects(prefix, fresh ? { fresh:true } : undefined);
+  if(!rows.length && _rowsFail.has(prefix)) return { ok:false, rows:[] };
+  return { ok:true, rows };
 }
-async function gmLoadGlobal(force){
+async function gmLoadGlobal(force, light){
   const G = gmState();
   if(!force && G.glob && Date.now() - G.glob.t < GM.TTL) return G.glob;
+  if(light){            // bosh sahifa: mashq sozlamasi va provodka kontentini yuklamaydi (kerak emas, og'ir)
+    if(!force && G.globL && Date.now() - G.globL.t < GM.TTL) return G.globL;
+    if(G.globLP) return G.globLP;
+    G.globLP = gmBuildGlobal(force, true).then(g=> (G.globL = g)).finally(()=>{ G.globLP = null; });
+    return G.globLP;
+  }
   if(G.globP) return G.globP;
-  G.globP = (async()=>{
-    const fail = new Set(), get = async (k, prefix)=>{ const r = await gmRows(prefix); if(!r.ok) fail.add(k); return r.rows; };
-    const [hwCfg, pcfg, prov, subs, grades, prog, ros, res, ex] = await Promise.all([
-      loadHwConfig(), loadPracticeConfig(), loadProvConfig().catch(()=>({ ops:[] })),
-      get('hw', 'hw-sub:'), get('hw', 'hw-grade:'), get('prog', 'progress:'), get('ros', 'roster:'),
-      fetchAllResults().catch(()=>[]), fetchAllExamResultsEvery().catch(()=>[])
-    ]);
-    if(hwCfg._loadFailed) fail.add('hw');
-    const ops = new Map(); PROV_BUILTIN.forEach(o=> ops.set(o.id, o)); kqProvOps().forEach(o=> ops.set(o.id, o)); ((prov && prov.ops) || []).forEach(o=> ops.set(o.id, o));
-    G.glob = { t:Date.now(), fail, hwItems:hwCfg.items || [], pcfg, ops, subs, grades, prog, ros, res, ex };
-    return G.glob;
-  })().finally(()=>{ G.globP = null; });
+  G.globP = gmBuildGlobal(force, false).then(g=> (G.glob = g)).finally(()=>{ G.globP = null; });
   return G.globP;
+}
+async function gmBuildGlobal(force, light){
+  if(force) invalidateCaches();
+  const fail = new Set(), get = async (k, prefix)=>{ const r = await gmRows(prefix); if(!r.ok) fail.add(k); return r.rows; };
+  const [hwCfg, pcfg, prov, subs, grades, prog, ros, res, ex] = await Promise.all([
+    loadHwConfig(), light ? Promise.resolve(null) : loadPracticeConfig(), light ? Promise.resolve({ ops:[] }) : loadProvConfig().catch(()=>({ ops:[] })),
+    get('hw', 'hw-sub:'), get('hw', 'hw-grade:'), get('prog', 'progress:'), get('ros', 'roster:'),
+    fetchAllResults().catch(()=>[]), fetchAllExamResultsEvery().catch(()=>[])
+  ]);
+  if(hwCfg._loadFailed) fail.add('hw');
+  const ops = new Map(); PROV_BUILTIN.forEach(o=> ops.set(o.id, o)); kqProvOps().forEach(o=> ops.set(o.id, o)); ((prov && prov.ops) || []).forEach(o=> ops.set(o.id, o));
+  return { t:Date.now(), light:!!light, fail, hwItems:hwCfg.items || [], pcfg, ops, subs, grades, prog, ros, res, ex };
+}
+/* Hamma guruhlar davomatini BITTA so'rovda oladi (har guruh uchun alohida emas) */
+async function gmLoadAttAll(groups, force){
+  const G = gmState(), need = groups.filter(g=> force || !(G.attc[g] && Date.now() - G.attc[g].t < GM.TTL));
+  if(need.length){
+    const r = await gmRows('attendance:', force);
+    need.forEach(g=>{ const pre = `attendance:${slugify(g)}:`; G.attc[g] = { t:Date.now(), ok:r.ok, rows:r.rows.filter(o=> String(o._key || '').startsWith(pre)) }; });
+  }
+  return groups.map(g=> G.attc[g]);
 }
 async function gmLoadAtt(group, force){
   const G = gmState(), c = G.attc[group];
   if(!force && c && Date.now() - c.t < GM.TTL) return c;
-  const r = await gmRows(`attendance:${slugify(group)}:`);
+  const r = await gmRows(`attendance:${slugify(group)}:`, force);
   return (G.attc[group] = { t:Date.now(), ok:r.ok, rows:r.rows });
 }
 
@@ -4883,7 +5119,8 @@ async function gmReload(force){
   const [glob, att] = await Promise.all([ gmLoadGlobal(force), gmLoadAtt(G.group, force) ]);
   if(tok !== G.tok || !document.getElementById('gmBody')) return;
   G.model = gmCompute(glob, att, G.group, G.days);
-  G.student = keep && G.model.students.some(s=> s.id === keep) ? keep : null;
+  const want = G.openId || keep; G.openId = null;
+  G.student = want && G.model.students.some(s=> s.id === want) ? want : null;
   attInit(force);
   gmDraw();
   if(state.gmFocus){ state.gmFocus = ''; const at = document.getElementById('gmAtt'); if(at && at.scrollIntoView) at.scrollIntoView({ block:'start' }); }
@@ -5772,18 +6009,14 @@ async function renderAdminHomework(){
   state.hwCfg = cfg;
   if(cfg._loadFailed){ el.innerHTML = `<div class="empty">Vazifalarni yuklab bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.</div>`; return; }
   const by = {}; subs.forEach(s=>{ (by[s.hwId] = by[s.hwId] || []).push(s); });
-  { const n = hwPendingCount(cfg, rawSubs, grades); setBadge('hwTabBadge', n); state._lastHwPending = n; }
+  { const n = hwPendingCount(cfg, rawSubs, grades); state._ncHw = ncHwBy(cfg, rawSubs, grades); setBadge('hwTabBadge', n); state._lastHwPending = n; }
   const who = a=> !a || a.type==='all' ? 'Hammaga' : a.type==='groups' ? (a.groups||[]).join(', ') || 'Guruh tanlanmagan' : `${(a.accounts||[]).length} ta talaba`;
-  el.innerHTML = `<div class="toolbar"><div class="lead" style="margin:0;">Uyga vazifa</div><button class="btn-primary btn-small" onclick="hwAdminEdit(null)">${icon('plus')}Yangi vazifa</button></div>
-    <p class="desc">Talabalar vazifani rasm, PDF, Word yoki Excel fayl ko'rinishida topshiradi. Siz har birini ko'rib, ball va izoh qo'yasiz, «Qayta ishlang» deb qaytarishingiz mumkin.</p>
+  el.innerHTML = `<div class="lib-tb"><span class="row-meta">${cfg.items.length} ta vazifa</span><button class="btn-primary btn-small" onclick="hwAdminEdit(null)">${icon('plus')}Yangi vazifa</button></div>
+    <p class="lib-desc">Talabalar fayl (rasm, PDF, Word, Excel) topshiradi; siz ball va izoh qo'yasiz yoki «Qayta ishlang» deb qaytarasiz.</p>
     ${cfg.items.length===0 ? `<div class="empty">Hali vazifa yo'q.</div>` : cfg.items.slice().reverse().map(h=>{
       const list = by[h.id] || [], pend = list.filter(s=>s.status==='topshirildi').length;
-      return `<div class="row-item"><span class="row-title">${escapeHtml(h.title)}${h.kind==='practice'?' <span class="badge badge-open">Mashq</span>':''}<br><span class="row-meta">${escapeHtml(who(h.assignTo))} · ${h.deadline?`muddat ${escapeHtml(h.deadline)}`:'muddatsiz'} · ${h.kind==='practice'?'bajargan':'topshirgan'}: ${list.length}${pend?` · tekshirilmagan: ${pend}`:''}</span></span>
-        <span class="badge ${h.active!==false?'badge-open':'badge-closed'}">${h.active!==false?'Faol':'Yopiq'}</span>
-        <button class="btn-primary btn-small" onclick="hwAdminOpen(${jsArg(h.id)})">${h.kind==='practice'?'Bajarganlar':'Topshirganlar'}${pend?` <span class="count-badge">${pend}</span>`:''}</button>
-        <button class="btn-ghost btn-small" onclick="hwAdminEdit(${jsArg(h.id)})">${icon('edit')}</button>
-        <button class="btn-ghost btn-small" onclick="hwAdminToggle(${jsArg(h.id)})">${h.active!==false?'Yopish':'Ochish'}</button>
-        <button class="btn-danger btn-small" onclick="hwAdminDelete(${jsArg(h.id)})">${icon('trash')}</button></div>`;
+      return `<div class="row-item lib-row"><span class="row-title">${escapeHtml(h.title)}${h.kind==='practice'?' <span class="badge badge-open">Mashq</span>':''}<br><span class="row-meta">${escapeHtml(who(h.assignTo))} · ${h.deadline?`muddat ${escapeHtml(h.deadline)}`:'muddatsiz'} · ${h.kind==='practice'?'bajargan':'topshirgan'}: ${list.length}${pend?` · tekshirilmagan: ${pend}`:''}</span></span>
+        <span class="rc">${swHtml(h.active!==false, `hwAdminToggle(${jsArg(h.id)})`)}<button class="btn-primary btn-small" onclick="hwAdminOpen(${jsArg(h.id)})">${h.kind==='practice'?'Bajarganlar':'Topshirganlar'}${pend?` <span class="count-badge">${pend}</span>`:''}</button>${rmBtn([{t:'Tahrirlash', ic:'edit', fn:`hwAdminEdit(${jsArg(h.id)})`}, {t:"O'chirish", ic:'trash', fn:`hwAdminDelete(${jsArg(h.id)})`, d:1}])}</span></div>`;
     }).join('')}`;
 }
 /* ---- Uyga vazifa: tekshirilmagan topshiriqlar belgisi (admin/rahbar) ---- */
@@ -5795,10 +6028,11 @@ function hwPendingCount(cfg, rawSubs, grades){
 async function refreshAdminHwBadge(announce){
   if(!state.role) return;
   try{
-    const [cfg, rawSubs, grades] = await Promise.all([ loadHwConfig(), storageGetObjects('hw-sub:', {fresh:true}), storageGetObjects('hw-grade:', {fresh:true}) ]);
+    const [cfg, rawSubs, grades] = await Promise.all([ loadHwConfig(), storageGetObjects('hw-sub:'), storageGetObjects('hw-grade:') ]);
     if(cfg._loadFailed) return;
     if(!rawSubs.length && (state._lastHwPending||0) > 0) return;   // yuklanmadi — belgini bekorga o'chirmaymiz
     const n = hwPendingCount(cfg, rawSubs, grades);
+    state._ncHw = ncHwBy(cfg, rawSubs, grades);
     setBadge('hwTabBadge', n);
     if(announce && n > (state._lastHwPending||0)) showToast(`Yangi topshirilgan uyga vazifa: ${n} ta tekshirilmagan`);
     state._lastHwPending = n;
@@ -6073,16 +6307,13 @@ async function renderAdminPractice(){
   if(sub==='prov'){ el.innerHTML = html + `<div id="provAdminHolder"></div>`; provAdminRender(document.getElementById('provAdminHolder')); return; }
   if(sub==='errors'){ el.innerHTML = html + `<div id="prErrHolder"><div class="loading">Yuklanmoqda...</div></div>`; prAdminErrors(); return; }
   if(sub==='activity'){ el.innerHTML = html + `<div id="prActivityHolder"><div class="loading">Yuklanmoqda...</div></div>`; prAdminActivity(); return; }
-  html += `<div class="notify-banner" style="margin-bottom:14px;"><div class="notify-banner-title">Bu nima?</div><p class="desc" style="margin:0;">Bu bo'limdagi savollar talabalarning <b>mustaqil mashg'ulot</b>i uchun. Ular nazorat testlari, imtihon, reyting va sertifikatlarga umuman ta'sir qilmaydi va ularga aralashmaydi. Talabalar mashq uchun ball, seriya va nishonlar oladi.</p></div>`;
+  html += `<details class="lib-info"><summary>Bu nima?</summary><p>Bu bo'limdagi savollar talabalarning <b>mustaqil mashg'ulot</b>i uchun. Ular nazorat testlari, imtihon, reyting va sertifikatlarga umuman ta'sir qilmaydi va ularga aralashmaydi. Talabalar mashq uchun ball, seriya va nishonlar oladi.</p></details>`;
   if(nTopics===0) html += `<div class="empty">Hali mashq mavzusi yo'q — «+ Yangi mavzu / Import» bo'limidan birinchisini yarating.</div>`;
   state.practiceCfg.topics.forEach((t,i)=>{
-    html += `<div class="row-item">
+    html += `<div class="row-item lib-row">
       <span class="row-num">${String(i+1).padStart(2,'0')}</span>
       <span class="row-title">${escapeHtml(t.name)}<br><span class="row-meta">${(t.questions||[]).length} ta savol${t.desc?' · '+escapeHtml(t.desc.slice(0,60)):''}</span></span>
-      <span class="badge ${t.active?'badge-open':'badge-closed'}">${t.active?'Faol':'Yopiq'}</span>
-      <button class="btn-ghost btn-small" onclick="prAdminToggle('${t.id}')">${t.active?'Yopish':'Ochish'}</button>
-      <button class="btn-ghost btn-small" onclick="prAdminEdit('${t.id}')">${icon('edit')}Tahrirlash</button>
-      ${canDeleteTests()?`<button class="btn-danger btn-small" onclick="prAdminDelete('${t.id}')">${icon('trash')}O'chirish</button>`:''}
+      <span class="rc">${swHtml(!!t.active, `prAdminToggle('${t.id}')`)}<button class="btn-ghost btn-small" onclick="prAdminEdit('${t.id}')">${icon('edit')}Tahrirlash</button>${rmBtn([canDeleteTests() && {t:"O'chirish", ic:'trash', fn:`prAdminDelete('${t.id}')`, d:1}])}</span>
     </div>`;
   });
   if(nTopics) html += `<div style="margin-top:14px;"><button class="btn-ghost btn-small" onclick="prAdminExport()">${icon('download')}Hamma mashq savollarini Excel'ga yuklab olish</button></div>`;
@@ -7898,60 +8129,128 @@ async function attProfileSection(){
   try{ const a = await attLoadMine(); if(!a.total) return ''; return `<div class="lead" style="font-size:1.05rem;margin:18px 0 10px;">Davomat</div>` + attMineHtml(a); }catch(e){ return ''; }
 }
 /* ============ KUNLIK IQTIBOSLAR (bosh sahifa) ============
-   Har kuni bitta iqtibos, sanaga qarab aylanadi. Faqat manbasi aniq iqtiboslar va xalq maqollari kiritilgan. */
+   Har kuni bitta iqtibos, sanaga qarab aylanadi. Faqat muallifi ko'rsatilgan iqtiboslar kiritilgan (xalq maqollari va muallifsizlar yo'q). Kuniga bittadan, 120 ta — 4 oylik guruh uchun; bir xil muallif ketma-ket kelmaydi. */
 const DAILY_QUOTES = [
-  ["Agar men boshqalardan uzoqroqni ko'rgan bo'lsam, bu devlar yelkasida turganim tufaylidir.", "Isaak Nyuton"],
-  ["Omad faqat tayyorlangan onggagina yor bo'ladi.", "Lui Paster"],
-  ["Daho — bir foiz ilhom va to'qson to'qqiz foiz mehnatdir.", "Tomas Edison"],
-  ["Eng muhimi — savol berishdan to'xtamaslik.", "Albert Eynshteyn"],
-  ["Muvaffaqiyatli odam bo'lishga emas, qadrli odam bo'lishga intiling.", "Albert Eynshteyn"],
-  ["Ta'lim — maktabda o'rganganlarimizni unutganimizdan keyin qolgan narsadir.", "Albert Eynshteyn"],
-  ["Ta'lim — dunyoni o'zgartirish uchun qo'lingizdagi eng kuchli qurol.", "Nelson Mandela"],
-  ["Hech qachon taslim bo'lmang — hech qachon, hech qachon, hech qachon.", "Uinston Cherchill"],
-  ["Yaxshilanish — o'zgarish demak; mukammal bo'lish uchun esa tez-tez o'zgarish kerak.", "Uinston Cherchill"],
-  ["Hisobga olinadigan — tanqidchi emas, balki maydonga tushib kurashgan odamdir.", "Teodor Ruzvelt"],
-  ["Uchib bo'lmasa — yuguring, yugurib bo'lmasa — yuring, yurib bo'lmasa — emaklang. Nima qilsangiz ham, oldinga harakat qilishda davom eting.", "Martin Lyuter King"],
-  ["Buyuk ish qilishning yagona yo'li — qilayotgan ishingizni sevishdir.", "Stiv Jobs"],
-  ["Hisobchilik — biznes tilidir.", "Uorren Baffet"],
-  ["Xavf — nima qilayotganingizni bilmaslikdan keladi.", "Uorren Baffet"],
-  ["Har kuni tong otgandagiga qaraganda biroz donoroq bo'lishga intilib yashang.", "Charli Manger"],
-  ["Savdogar debet kreditga teng bo'lmaguncha uxlamasligi kerak.", "Luka Pachioliga nisbat beriladi (buxgalteriya otasi)"],
-  ["Mayda xarajatlardan ehtiyot bo'ling: kichik teshik ham katta kemani cho'ktiradi.", "Benjamin Franklin"],
-  ["Yaxshi qilingan ish chiroyli aytilgan so'zdan afzal.", "Benjamin Franklin"],
-  ["Yo'qotilgan vaqt hech qachon topilmaydi.", "Benjamin Franklin"],
-  ["Fikrsiz o'qish — behuda mehnat; o'qimay fikrlash — xavfli.", "Konfutsiy"],
-  ["Ming chaqirimlik yo'l ham bitta qadamdan boshlanadi.", "Lao-szi"],
-  ["Ishlar qiyin bo'lgani uchun biz jur'at etmaymiz emas; jur'at etmaganimiz uchun ular qiyin bo'lib ko'rinadi.", "Seneka"],
-  ["O'zini tekshirmagan hayot yashashga arzimaydi.", "Sokrat"],
-  ["Bilishning o'zi yetmaydi — qo'llash ham kerak. Xohlashning o'zi yetmaydi — qilish ham kerak.", "Iogann Gyote"],
-  ["Qiyinchilik yangi g'oyalarni topishda emas, eskilaridan qutulishdadir.", "Jon Meynard Keyns"],
-  ["Karyeramda to'qqiz mingdan ortiq to'pni nishonga tegizolmadim, uch yuzga yaqin o'yinda yutqazdim. Aynan shuning uchun muvaffaqiyatga erishdim.", "Maykl Jordan"],
-  ["Muvaffaqiyat — yomon o'qituvchi: u aqlli odamlarni yutqazolmaymiz deb ishontiradi.", "Bill Geyts"],
-  ["Hech narsada muvaffaqiyatsizlikka uchramay yashab bo'lmaydi — agar shunchalik ehtiyotkor yashamasangiz, siz o'z-o'zidan muvaffaqiyatsizsiz.", "Joan Roulling"],
+  ["Rejalar befoyda, ammo rejalashtirish — hamma narsadir.", "Duayt Eyzenxauer"],
+  ["Gapirayotgan narsangizni o'lchab, raqamlarda ifodalay olsangiz — demak, uni bilasiz.", "Lord Kelvin"],
+  ["Tasavvur bilimdan muhimroqdir.", "Albert Eynshteyn"],
   ["Bitta bola, bitta o'qituvchi, bitta kitob va bitta qalam dunyoni o'zgartira oladi.", "Malala Yusufzay"],
-  ["Mukammallik — bir marta qilingan ish emas, odatdir.", "Uill Dyurant (Aristotel g'oyalari haqida)"],
-  ["Orzularingiz tomon dadil yuring va xayolingizdagi hayotni yashashga intiling.", "Genri Toro"],
-  ["Ishtiyoqsiz hech qanday buyuk ish qilinmagan.", "Ralf Uoldo Emerson"],
-  ["Muvaffaqiyat egallangan mavqe bilan emas, yengib o'tilgan to'siqlar bilan o'lchanadi.", "Bukker Vashington"],
-  ["Dunyo azob-uqubatga to'la, lekin uni yengib o'tish ham shu qadar ko'p.", "Xelen Keller"],
-  ["O'zini boshqara olmagan odam ozod emas.", "Epiktet"],
-  ["Yo'lga to'siq bo'lgan narsa yo'lning o'ziga aylanadi.", "Mark Avreliy"],
-  ["Mehnatning o'rnini hech narsa bosa olmaydi.", "Tomas Edison"],
-  ["Har qanday ishning eng muhim qismi — boshlanishi.", "Aflotun"],
+  ["Agar men boshqalardan uzoqroqni ko'rgan bo'lsam, bu devlar yelkasida turganim tufaylidir.", "Isaak Nyuton"],
+  ["Ba'zi kitoblarni tatib ko'rish, ba'zilarini yutib yuborish, ozchiligini esa chaynab hazm qilish kerak.", "Frensis Bekon"],
+  ["Buyuk ish qilishning yagona yo'li — qilayotgan ishingizni sevishdir.", "Stiv Jobs"],
+  ["Bilishga jur'at et! — ma'rifatning shiori shu.", "Immanuil Kant"],
+  ["Yulduzlarga qarashni unutmang, oyog'ingiz ostiga emas.", "Stiven Xoking"],
+  ["Obro' qurish yigirma yil, uni yo'qotish besh daqiqa talab qiladi.", "Uorren Baffet"],
+  ["Uch kishi yo'l yursa, ularning orasida albatta mening ustozim bor.", "Konfutsiy"],
+  ["Menga tayanch nuqta bering — Yerni ko'taraman.", "Arximed"],
+  ["Muvaffaqiyat — yomon o'qituvchi: u aqlli odamlarni yutqazolmaymiz deb ishontiradi.", "Bill Geyts"],
+  ["Savdogar debet kreditga teng bo'lmaguncha uxlamasligi kerak.", "Luka Pachioliga nisbat beriladi (buxgalteriya otasi)"],
+  ["Ikki yoqlama yozuv — inson aqli ixtiro qilgan eng go'zal kashfiyotlardan biridir.", "Iogann Gyote («Vilgelm Meysterning o'quv yillari»)"],
+  ["O'qish aql uchun, jismoniy mashq tana uchun qanday bo'lsa, xuddi shundaydir.", "Richard Stil"],
+  ["Ta'lim — erkinlikning oltin eshigini ochadigan kalitdir.", "Jorj Vashington Karver"],
+  ["Agar men jamiyatga biror xizmat qilgan bo'lsam, bu faqat mehnatsevarlik va sabr bilan o'ylaganim tufaylidir.", "Isaak Nyuton"],
+  ["Biz ko'pincha haqiqatda qo'rqqanimizdan ko'ra ko'proq xayolimizda azob chekamiz.", "Seneka"],
+  ["Men fikr yuritaman, demak, mavjudman.", "Rene Dekart"],
+  ["Bepul tushlik degan narsa yo'q.", "Milton Fridman"],
   ["Hayot qisqa, hunar o'rganish esa uzoq.", "Gippokrat"],
-  ["Kuch — adolatdadir.", "Amir Temur"],
-  ["Dinlar parokanda bo'ladi, hukmdorlar saltanati yo'qoladi, faqat ilmning izlari abadiy qoladi.", "Mirzo Ulug'bek"],
+  ["Taraqqiyot o'zgarishsiz mumkin emas, fikrini o'zgartira olmaydiganlar hech narsani o'zgartira olmaydi.", "Bernard Shou"],
   ["Odami ersang, demagil odami, onikim, yo'q xalq g'amidin g'ami.", "Alisher Navoiy"],
-  ["Harakatda barakat.", "Xalq maqoli"],
-  ["Hunarli kishi xor bo'lmas.", "Xalq maqoli"],
-  ["Tirishgan toshdan non chiqarar.", "Xalq maqoli"],
-  ["Bugungi ishni ertaga qoldirma.", "Xalq maqoli"],
-  ["Yaxshi boshlangan ish — yarim bitgan ish.", "Xalq maqoli"],
-  ["Qatra-qatra daryo bo'lar.", "Xalq maqoli"],
-  ["Sabrning tagi — sariq oltin.", "Xalq maqoli"],
-  ["Bir yigitga yetmish hunar ham oz.", "Xalq maqoli"],
-  ["Ko'p yashagan bilmas, ko'p ko'rgan bilar.", "Xalq maqoli"],
-  ["Mehnatning tagi — rohat.", "Xalq maqoli"]
+  ["Biznesning maqsadi — mijoz yaratishdir.", "Piter Draker"],
+  ["Narx — siz to'laydigan, qiymat — siz oladigan narsadir.", "Uorren Baffet"],
+  ["Dunyodagi muammo shuki, ahmoqlar o'zlariga ishonchga to'la, dono odamlar esa shubhaga to'la.", "Bertran Rassel"],
+  ["Vaqtimiz oz emas — biz uni ko'p behuda sarflaymiz.", "Seneka"],
+  ["Mehnat bizdan uch katta yomonlikni uzoqlashtiradi: zerikish, buzuqlik va muhtojlik.", "Volter"],
+  ["Cho'qqi sari kurashning o'zi inson yuragini to'ldirishga yetadi.", "Alber Kamyu"],
+  ["O'rgatish — ikki marta o'rganmoqdir.", "Jozef Jubert"],
+  ["Bir soatlik vaqtni behuda sarflashga jur'at etgan odam hayotning qadriga hali yetmagan.", "Charlz Darvin"],
+  ["Eng muhimi — muhim narsani birinchi o'ringa qo'yishdir.", "Stiven Kovi"],
+  ["Bilim — kuchdir.", "Frensis Bekon"],
+  ["Hisobga olinadigan — tanqidchi emas, balki maydonga tushib kurashgan odamdir.", "Teodor Ruzvelt"],
+  ["Daho — bir foiz ilhom va to'qson to'qqiz foiz mehnatdir.", "Tomas Edison"],
+  ["Birinchi qoida: o'zingizni aldamang — o'zingizni aldash esa hammadan osonroq.", "Richard Feynman"],
+  ["Inson o'z holiga qo'yib yubora oladigan narsalari qancha ko'p bo'lsa, shuncha boy.", "Genri Toro"],
+  ["Mayda xarajatlardan ehtiyot bo'ling: kichik teshik ham katta kemani cho'ktiradi.", "Benjamin Franklin"],
+  ["Bilganingni bilaman, bilmaganingni bilmayman desang — bu haqiqiy bilimdir.", "Konfutsiy"],
+  ["Ta'lim — dunyoni o'zgartirish uchun qo'lingizdagi eng kuchli qurol.", "Nelson Mandela"],
+  ["Dinlar parokanda bo'ladi, hukmdorlar saltanati yo'qoladi, faqat ilmning izlari abadiy qoladi.", "Mirzo Ulug'bek"],
+  ["Yaxshi qilingan ish chiroyli aytilgan so'zdan afzal.", "Benjamin Franklin"],
+  ["Bilmaguningizcha qo'lingizdan kelganini qiling; bilgach — yaxshiroq qiling.", "Mayya Anjelu"],
+  ["Investor uchun eng katta muammo — va hatto eng katta dushmani — o'zining o'zidir.", "Benjamin Greyem"],
+  ["Uchib bo'lmasa — yuguring, yugurib bo'lmasa — yuring, yurib bo'lmasa — emaklang. Nima qilsangiz ham, oldinga harakat qilishda davom eting.", "Martin Lyuter King"],
+  ["Ta'limning ildizi achchiq, mevasi esa shirindir.", "Aristotel"],
+  ["Yaxshilanish — o'zgarish demak; mukammal bo'lish uchun esa tez-tez o'zgarish kerak.", "Uinston Cherchill"],
+  ["Hayot velosiped haydashga o'xshaydi: muvozanatni saqlash uchun harakatda bo'lish kerak.", "Albert Eynshteyn"],
+  ["Karyeramda to'qqiz mingdan ortiq to'pni nishonga tegizolmadim, uch yuzga yaqin o'yinda yutqazdim. Aynan shuning uchun muvaffaqiyatga erishdim.", "Maykl Jordan"],
+  ["Men faqat shuni bilamanki, hech narsa bilmayman.", "Sokrat"],
+  ["Ta'lim — kelajak hayotga tayyorgarlik emas, balki hayotning o'zidir.", "Jon Dyui"],
+  ["Yo'qotilgan vaqt hech qachon topilmaydi.", "Benjamin Franklin"],
+  ["Doim urinding. Doim yutqazding. Mayli. Yana urin. Yana yutqaz. Yaxshiroq yutqaz.", "Samuel Bekket"],
+  ["Ilmning boshlanishi — hayratlanishdir.", "Aflotun"],
+  ["Bitta eshik yopilsa, boshqasi ochiladi; ammo biz yopilgan eshikka shunchalik uzoq tikilamizki, ochilganini ko'rmay qolamiz.", "Aleksandr Grem Bell"],
+  ["Barcha odamlar tabiatan bilishga intiladi.", "Aristotel"],
+  ["O'z yo'lingdan yur, odamlar gapiraversin.", "Dante Aligyeri"],
+  ["Ishlar qiyin bo'lgani uchun biz jur'at etmaymiz emas; jur'at etmaganimiz uchun ular qiyin bo'lib ko'rinadi.", "Seneka"],
+  ["Eng katta shon-shuhratimiz hech qachon yiqilmaslikda emas, har yiqilganda qayta turishdadir.", "Oliver Goldsmit"],
+  ["Maqsadimga olib kelgan sirni aytaman: mening kuchim faqat qat'iyatimdadir.", "Lui Paster"],
+  ["Qushning nomini dunyodagi barcha tillarda bilishingiz mumkin, ammo qushning o'zi haqida hech narsa bilmay qolishingiz ham mumkin.", "Richard Feynman"],
+  ["Har qanday ishning eng muhim qismi — boshlanishi.", "Aflotun"],
+  ["Xavf — nima qilayotganingizni bilmaslikdan keladi.", "Uorren Baffet"],
+  ["Kitobni sevingiz — u bilim manbaidir.", "Maksim Gorkiy"],
+  ["Omad faqat tayyorlangan onggagina yor bo'ladi.", "Lui Paster"],
+  ["O'zini tekshirmagan hayot yashashga arzimaydi.", "Sokrat"],
+  ["Hech qachon taslim bo'lmang — hech qachon, hech qachon, hech qachon.", "Uinston Cherchill"],
+  ["Muvaffaqiyatli odam bo'lishga emas, qadrli odam bo'lishga intiling.", "Albert Eynshteyn"],
+  ["Kuch — adolatdadir.", "Amir Temur"],
+  ["Hayot hech birimiz uchun oson emas. Ammo nima bo'libdi? Sabot kerak, eng avvalo — o'zimizga ishonch.", "Mari Kyuri"],
+  ["Hech narsada muvaffaqiyatsizlikka uchramay yashab bo'lmaydi — agar shunchalik ehtiyotkor yashamasangiz, siz o'z-o'zidan muvaffaqiyatsizsiz.", "Joan Roulling"],
+  ["Hisobchilik — biznes tilidir.", "Uorren Baffet"],
+  ["Har kuni tong otgandagiga qaraganda biroz donoroq bo'lishga intilib yashang.", "Charli Manger"],
+  ["Nima uchun yashashini biladigan odam deyarli har qanday «qanday»ga bardosh beradi.", "Fridrix Nitsshe"],
+  ["Fan hech bir mamlakatga tegishli emas, chunki bilim butun insoniyatniki.", "Lui Paster"],
+  ["Bizni bezovta qiladigan narsalarning o'zi emas, ularga bo'lgan qarashimizdir.", "Epiktet"],
+  ["Fikrsiz o'qish — behuda mehnat; o'qimay fikrlash — xavfli.", "Konfutsiy"],
+  ["Muvaffaqiyatsizlik — yangidan, bu safar donoroq boshlash imkoniyatidir.", "Genri Ford"],
+  ["Mutaxassis — o'z sohasida qilish mumkin bo'lgan barcha xatolarni qilib ulgurgan odamdir.", "Nils Bor"],
+  ["O'zini boshqara olmagan odam ozod emas.", "Epiktet"],
+  ["Eskini takrorlab yangini kashf eta olgan kishi o'qituvchi bo'lishga loyiqdir.", "Konfutsiy"],
+  ["Muvaffaqiyat egallangan mavqe bilan emas, yengib o'tilgan to'siqlar bilan o'lchanadi.", "Bukker Vashington"],
+  ["Boshqalarni bilgan — dono, o'zini bilgan — ma'rifatlidir.", "Lao-szi"],
+  ["Biz maktab uchun emas, hayot uchun o'rganamiz.", "Seneka"],
+  ["Ishonamanki, o'z-o'zini o'qitish — yagona haqiqiy ta'limdir.", "Ayzek Azimov"],
+  ["Mukammalni izlash — yaxshining dushmanidir.", "Volter"],
+  ["Biladigan narsangizga sarmoya kiriting.", "Piter Linch"],
+  ["Ta'lim — maktabda o'rganganlarimizni unutganimizdan keyin qolgan narsadir.", "Albert Eynshteyn"],
+  ["Shubhalarimiz — xoinlardir: urinib ko'rishdan qo'rqitib, yutishimiz mumkin bo'lgan yutuqdan mahrum qiladi.", "Uilyam Shekspir"],
+  ["Tarbiya biz uchun yo hayot — yo mamot, yo najot — yo halokat, yo saodat — yo falokat masalasidir.", "Abdulla Avloniy"],
+  ["Hayotingiz fikrlaringizning rangiga bo'yaladi.", "Mark Avreliy"],
+  ["Bilishning o'zi yetmaydi — qo'llash ham kerak. Xohlashning o'zi yetmaydi — qilish ham kerak.", "Iogann Gyote"],
+  ["Dunyo azob-uqubatga to'la, lekin uni yengib o'tish ham shu qadar ko'p.", "Xelen Keller"],
+  ["Ming chaqirimlik yo'l ham bitta qadamdan boshlanadi.", "Lao-szi"],
+  ["Ishtiyoqsiz hech qanday buyuk ish qilinmagan.", "Ralf Uoldo Emerson"],
+  ["Mukammallik — bir marta qilingan ish emas, odatdir.", "Uill Dyurant (Aristotel g'oyalari haqida)"],
+  ["Muvaffaqiyat — qo'lingizdan kelgan eng yaxshisini qilishga uringaningizni bilishdan keladigan ko'ngil xotirjamligidir.", "Jon Vuden"],
+  ["Qo'rqishimiz kerak bo'lgan yagona narsa — qo'rquvning o'zidir.", "Franklin Ruzvelt"],
+  ["Qiyinchilik yangi g'oyalarni topishda emas, eskilaridan qutulishdadir.", "Jon Meynard Keyns"],
+  ["Vaqtingiz cheklangan, uni boshqa birovning hayotini yashashga sarflamang.", "Stiv Jobs"],
+  ["Orzularingiz tomon dadil yuring va xayolingizdagi hayotni yashashga intiling.", "Genri Toro"],
+  ["Boshqalar ochko'zlik qilganda ehtiyot bo'ling, boshqalar qo'rqqanda ochko'z bo'ling.", "Uorren Baffet"],
+  ["Eng muhimi — savol berishdan to'xtamaslik.", "Albert Eynshteyn"],
+  ["Intizom — maqsad bilan natija orasidagi ko'prikdir.", "Jim Ron"],
+  ["Inson yengilish uchun yaratilmagan: uni yo'q qilish mumkin, ammo mag'lub etib bo'lmaydi.", "Ernest Xeminguey"],
+  ["Bilimga qilingan sarmoya eng yaxshi foyda keltiradi.", "Benjamin Franklin"],
+  ["Geometriyaga olib boradigan shoh yo'li yo'q.", "Evklid"],
+  ["Inson intilar ekan, adashadi.", "Iogann Gyote"],
+  ["Samaradorlik — ishni to'g'ri qilish; natijalilik — to'g'ri ishni qilishdir.", "Piter Draker"],
+  ["Vaqtni yo'qotdim — endi vaqt meni yo'qotmoqda.", "Uilyam Shekspir"],
+  ["Yo'lga to'siq bo'lgan narsa yo'lning o'ziga aylanadi.", "Mark Avreliy"],
+  ["Insonda faqat o'zigagina xos kuch bor: uning nima qila olishini sinab ko'rmaguncha hech kim, hatto o'zi ham bilmaydi.", "Ralf Uoldo Emerson"],
+  ["Qo'lingizda faqat bolg'a bo'lsa, hamma narsaga mix deb qarash vasvasasi tug'iladi.", "Abraham Maslou"],
+  ["Avval o'zingizga kim bo'lmoqchi ekanligingizni ayting, so'ng nima qilishingiz kerakligini qiling.", "Epiktet"],
+  ["Hayotda qo'rqinchli narsa yo'q, faqat tushunish kerak bo'lgan narsa bor.", "Mari Kyuri"],
+  ["Men muvaffaqiyatsizlikka uchraganim yo'q — shunchaki ishlamaydigan o'n ming usulni topdim.", "Tomas Edison"],
+  ["Inson — tabiatdagi eng nozik qamish, ammo u fikrlovchi qamishdir.", "Blez Paskal"],
+  ["Muvaffaqiyat — har kuni takrorlanadigan kichik sa'y-harakatlar yig'indisidir.", "Robert Kollier"],
+  ["Mehnatning o'rnini hech narsa bosa olmaydi.", "Tomas Edison"]
 ];
 function quoteOfTheDay(){
   const day = Math.floor((Date.now() - new Date().getTimezoneOffset()*60000) / 86400000);
@@ -11323,7 +11622,7 @@ function faBuild(){
   side.dataset.k = key;
   const logoEl = document.querySelector('.masthead .brand img'), logo = logoEl ? logoEl.getAttribute('src') : '';
   const secs = faSections(), who = state.role === 'rahbar' ? 'Rahbar' : 'Admin';
-  side.innerHTML = `<button type="button" class="ft-brand" onclick="adminOpenSec('home')" aria-label="Bosh sahifa"><img src="${logo}" alt=""><span><b>FINANCE TEAM</b><small>${who === 'Rahbar' ? 'Rahbar paneli' : 'Boshqaruv paneli'}</small></span></button>
+  side.innerHTML = `<div class="ft-head"><button type="button" class="ft-brand" onclick="adminOpenSec('home')" aria-label="Bosh sahifa"><img src="${logo}" alt=""><span><b>FINANCE TEAM</b><small>${who === 'Rahbar' ? 'Rahbar paneli' : 'Boshqaruv paneli'}</small></span></button><button type="button" class="ft-top nc-bell" id="ncBellD" onclick="ncToggle(event)" aria-label="Bildirishnomalar" aria-haspopup="dialog" aria-expanded="false"></button></div>
     <div class="ft-nav">${secs.map(x=> `<button type="button" class="ft-it" data-id="${x.id}" onclick="adminOpenSec('${x.id}')">${ftIcon(FA_ICON[x.id] || 'info')}<span class="t">${x.label}</span><span class="count-badge hidden ft-cb-gold" id="faSb-${x.id}"></span></button>`).join('')}</div>
     <div class="ft-foot"><button type="button" class="ft-user" onclick="openStaffMenu()" aria-label="Profil menyusi">${avHtml(staffOwner(), staffName(), 38)}<span class="nm"><b>${escapeHtml(staffName())}</b><small>${who} rejimi</small></span></button><button type="button" class="theme-toggle" onclick="toggleTheme()" title="Yorug' / qorong'i rejim" aria-label="Rejimni almashtirish"></button></div>`;
   bar.innerHTML = secs.map(x=> `<button type="button" class="ft-bi" data-id="${x.id}" onclick="adminOpenSec('${x.id}')">${ftIcon(FA_ICON[x.id] || 'info')}<span>${x.short}</span><span class="count-badge hidden ft-cb-gold" id="faBb-${x.id}"></span></button>`).join('');
@@ -11342,6 +11641,7 @@ function faSync(){
   faBadges();
 }
 function faBadges(){
+  try{ ncUpdate(); }catch(e){}
   faSections().forEach(sec=>{
     const src = document.getElementById('secBadge-' + sec.id);
     let n = 0;
@@ -11349,6 +11649,406 @@ function faBadges(){
     [ 'faSb-', 'faBb-' ].forEach(pre=>{ const e = document.getElementById(pre + sec.id); if(!e) return; e.textContent = n > 99 ? '99+' : String(n); e.classList.toggle('hidden', !(n > 0)); });
   });
 }
+/* ===== p71: admin / rahbar bosh sahifasi (jozibali, tezkor) ===== */
+Object.assign(FT_IC, {
+  plus:'M12 5v14M5 12h14',
+  alert:'M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z',
+  check:'M20 6L9 17l-5-5',
+  refresh:'M21 12a9 9 0 1 1-3-6.7M21 4v5h-5',
+  send:'M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z',
+  bell:'M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0'
+});
+function ahFirst(){ return String(staffName() || 'Admin').trim().split(/\s+/)[0] || 'Admin'; }
+function ahHello(){ const h = new Date().getHours(); return h < 5 ? 'Xayrli tun' : h < 12 ? 'Xayrli tong' : h < 18 ? 'Xayrli kun' : 'Xayrli kech'; }
+function ahWho(s, size){ return `<span class="gm-who">${avHtml(s.id, s.name, size || 28)}<span class="ah-nm">${escapeHtml(s.name)}</span></span>`; }
+function ahBadgeN(id){ const e = document.getElementById(id); return e && !e.classList.contains('hidden') ? (parseInt(e.textContent, 10) || 0) : 0; }
+function ahPending(glob){
+  const list = (glob.ex || []).filter(r=> r && r.openMax > 0 && !r.openGraded), byExam = {};
+  list.forEach(r=>{ byExam[r.examId] = (byExam[r.examId] || 0) + 1; });
+  return { total:list.length, byExam, list };
+}
+/* ---- tezkor amallar (hech qanday so'rovsiz ko'rinadi) ---- */
+function ahQuick(){
+  const q = (ic, label, fn)=> `<button type="button" class="ah-qa" onclick="${fn}">${ftIcon(ic)}<span>${label}</span></button>`;
+  return `<div class="ah-quick" role="group" aria-label="Tezkor amallar">
+    ${q('tests', 'Yangi test', "ahDo('tests',()=>switchTestsSubTab('create'))")}
+    ${q('hw', 'Yangi vazifa', "ahDo('homework',()=>hwAdminEdit(null))")}
+    ${q('exams', 'Yangi imtihon', "ahDo('exams',()=>switchExamsSubTab('create'))")}
+    ${q('cal', 'Davomat belgilash', "switchAdminTab('attendance')")}
+    ${q('user', 'Login qo‘shish', "switchAdminTab('accounts')")}
+  </div>`;
+}
+async function ahDo(tab, fn){ await switchAdminTab(tab); try{ await fn(); }catch(e){} }
+function ahHead(){
+  const d = new Date();
+  return `<div class="ah-top">${ftPageHead(`${FT_DAY[d.getDay()]} · ${d.getDate()} ${FT_MON[d.getMonth()]}`.toUpperCase(), `${ahHello()}, ${ahFirst()}`, 'FINANCE TEAM ta’lim markazining bugungi holati.')}
+    <button type="button" class="ah-refresh" onclick="ahRefresh()" aria-label="Yangilash" title="Yangilash">${ftIcon('refresh')}</button></div>`;
+}
+function ahSkeleton(){
+  const st = ()=> `<div class="fh-stat ah-sk"><span class="ic"></span><span class="n">&nbsp;</span><span class="l">&nbsp;</span></div>`;
+  return ahHead() + `<section class="fh-hero ah-hero ah-sk-hero" aria-busy="true"><div class="fh-hero-main"><span class="ah-bar w30"></span><span class="ah-bar w70 h"></span><span class="ah-bar w55"></span></div></section>`
+    + ahQuick() + `<div class="fh-stats">${st()}${st()}${st()}${st()}</div>`;
+}
+/* ---- ma'lumot ---- */
+async function ahData(force){
+  const groups = gmGroupNames();
+  const [glob, atts] = await Promise.all([ gmLoadGlobal(force, true), gmLoadAttAll(groups, force) ]);
+  const ms = groups.map((g, i)=> gmCompute(glob, atts[i], g, 30));
+  const A = { glob, groups, ms, n:0, avgN:0, avgS:0, keldi:0, kelmadi:0, hwDone:0, hwDue:0, hwCheck:0, red:0, yellow:0, active:0, blocked:0, all:[] };
+  ms.forEach(M=>{
+    A.n += M.sum.n; A.blocked += M.sum.blocked; A.red += M.sum.red; A.yellow += M.sum.yellow;
+    A.keldi += M.sum.keldi; A.kelmadi += M.sum.kelmadi; A.hwDone += M.sum.hwDone; A.hwDue += M.sum.hwDue; A.hwCheck += M.sum.hwCheck;
+    M.students.forEach(s=>{
+      if(s.ms.n){ A.avgN += s.ms.n; A.avgS += s.ms.n * s.ms.avg; }
+      if(s.idle !== null && s.idle < 7) A.active++;
+      s._g = M.group; A.all.push(s);
+    });
+  });
+  A.avg = A.avgN ? Math.round(A.avgS / A.avgN) : null;
+  A.att = (A.keldi + A.kelmadi) ? Math.round(100 * A.keldi / (A.keldi + A.kelmadi)) : null;
+  A.hw = A.hwDue ? Math.round(100 * A.hwDone / A.hwDue) : null;
+  A.pending = ahPending(glob);
+  A.hwPending = hwPendingCount({ items:glob.hwItems || [] }, glob.subs || [], glob.grades || []);
+  /* oxirgi 14 kunlik faollik */
+  const DAY = 86400000, today = new Date(); today.setHours(0, 0, 0, 0);
+  const days = [];
+  for(let i = 13; i >= 0; i--){ const d = new Date(today.getTime() - i * DAY); days.push({ d, key:dayKey(d), t:0, e:0, h:0 }); }
+  const idx = new Map(days.map((x, i)=> [x.key, i]));
+  const bump = (ts, k)=>{ if(!ts) return; const i = idx.get(dayKey(new Date(ts))); if(i !== undefined) days[i][k]++; };
+  (glob.res || []).forEach(r=> bump(Date.parse(r.timestamp), 't'));
+  (glob.ex || []).forEach(r=> bump(Date.parse(r.timestamp), 'e'));
+  (glob.subs || []).forEach(s=> bump(s.submittedAt, 'h'));
+  A.days = days;
+  A.recent = [].concat(
+    (glob.res || []).map(r=> ({ ts:Date.parse(r.timestamp) || 0, name:r.studentName, what:r.topic || r.title || 'Test', pct: typeof r.percentage === 'number' ? r.percentage : null, kind:'test' })),
+    (glob.ex || []).map(r=> ({ ts:Date.parse(r.timestamp) || 0, name:r.studentName, what:r.title || r.topic || 'Imtihon', pct: r.openGraded && typeof r.overallPercentage === 'number' ? r.overallPercentage : (r.openMax > 0 ? null : (typeof r.overallPercentage === 'number' ? r.overallPercentage : null)), kind:'exam', wait: r.openMax > 0 && !r.openGraded }))
+  ).filter(x=> x.name && x.ts).sort((a, b)=> b.ts - a.ts).slice(0, 5);
+  return A;
+}
+/* ---- yuqori qism: salomlashuv kartasi + «Sizni kutmoqda» (belgilar yangilansa qayta chiziladi) ---- */
+function ahCounts(A){ return { exam:ahBadgeN('examsTabBadge'), hw:ahBadgeN('hwTabBadge'), chat:ahBadgeN('chatsTabBadge'), red:A.red }; }
+function ahTopHtml(A){
+  const c = ahCounts(A);
+  const todo = [
+    { n:c.exam, ic:'exams', t:'Imtihon javoblari', s:'baholanishi kutilmoqda', fn:'goGradePending()', cls:'', btn:'Baholashga o‘tish', hero:`${c.exam} ta imtihon javobi baholanishini kutmoqda` },
+    { n:c.hw, ic:'hw', t:'Uyga vazifalar', s:'tekshirilmagan', fn:"switchAdminTab('homework')", cls:'', btn:'Vazifalarni tekshirish', hero:`${c.hw} ta uyga vazifa tekshirilmagan` },
+    { n:c.chat, ic:'chat', t:'Yangi savollar', s:'o‘qilmagan xabar', fn:"switchAdminTab('chats')", cls:'', btn:'Savollarni ochish', hero:`${c.chat} ta yangi savol javob kutmoqda` },
+    { n:c.red, ic:'alert', t:'Diqqat talab', s:'qizil belgili talaba', fn:"ahOpenGroup(" + jsArg(ahWorstGroup(A)) + ")", cls:'al', btn:'Guruh nazorati', hero:`${c.red} ta talaba diqqat talab qilmoqda` }
+  ];
+  const open = todo.filter(x=> x.n > 0), first = open[0];
+  const rest = open.slice(1).map(x=> `${x.n} ta ${x.t.toLowerCase()}`);
+  const act = A.n ? Math.round(100 * A.active / A.n) : 0;
+  const ring = A.n ? `<div class="fh-ring"><i style="background:conic-gradient(var(--hero-acc) 0 ${act}%, rgba(255,255,255,.2) ${act}% 100%);"><b>${A.active}/${A.n}</b></i><small>bu hafta faol</small></div>` : '';
+  const hero = first
+    ? `<span class="eye">SIZNI KUTMOQDA · ${open.reduce((a, x)=> a + x.n, 0)} TA ISH</span><h2>${escapeHtml(first.hero)}</h2><p>${rest.length ? 'Yana: ' + escapeHtml(rest.join(', ')) + '.' : 'Boshqa shoshilinch ish yo‘q.'}</p>`
+    : `<span class="eye">BUGUN</span><h2>Hammasi joyida</h2><p>Baholash, tekshirish yoki javob berish kerak bo‘lgan ish yo‘q. Bo‘sh vaqtda guruhlar holatini ko‘zdan kechiring.</p>`;
+  const btn = first ? [first.btn, first.fn] : ['Guruh nazorati', "switchAdminTab('monitor')"];
+  const alt = first && first.fn !== "switchAdminTab('monitor')" ? ['Guruh nazorati', "switchAdminTab('monitor')"] : null;
+  const prog = A.n ? `<div class="fh-prog"><i style="width:${act}%;"></i></div><span class="fh-progl">${A.active}/${A.n} talaba bu hafta faol</span>` : '';
+  return `<section class="fh-hero ah-hero"><div class="fh-hero-main">${hero}${prog}<div class="acts"><button type="button" class="w" onclick="${btn[1]}">${escapeHtml(btn[0])} ${ftIcon('arrow')}</button>${alt ? `<button type="button" class="o" onclick="${alt[1]}">${escapeHtml(alt[0])}</button>` : ''}</div></div>${ring}</section>
+    <div class="ah-quick-wrap">${ahQuick()}</div>
+    <div class="ah-h3">Sizni kutmoqda</div>
+    <div class="ah-todo">${todo.map(x=> `<button type="button" class="ah-t ${x.n ? 'on' : 'ok'} ${x.cls}" onclick="${x.fn}"><span class="ic">${ftIcon(x.n ? x.ic : 'check')}</span><span class="n">${x.n}</span><span class="tx"><b>${x.t}</b><small>${x.n ? x.s : 'hammasi joyida'}</small></span></button>`).join('')}</div>`;
+}
+function ahWorstGroup(A){
+  let best = '', n = -1;
+  A.ms.forEach(M=>{ if(M.sum.red > n){ n = M.sum.red; best = M.group; } });
+  return best || (A.groups[0] || '');
+}
+function ahBadgeHook(){
+  const A = state._ahA, el = document.getElementById('ahTop');
+  if(!A || !el || document.getElementById('adminTab-home').classList.contains('hidden')) return;
+  el.innerHTML = ahTopHtml(A);
+}
+/* ---- pastki bo'limlar ---- */
+function ahDay(ts){ const d = new Date(ts); return String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0'); }
+function ahPct(v){ return v === null || v === undefined ? '—' : v + '%'; }
+function ahStats(A){
+  const tone = (v, lo, mid)=> v === null ? '' : v < lo ? 'low' : v < mid ? 'mid' : '';
+  const st = (ic, cls, num, lbl, tn, go)=> `<button type="button" class="fh-stat ah-stat ${tn || ''}" onclick="${go}"><span class="ic ${cls}">${ftIcon(ic)}</span><span class="n">${num}</span><span class="l">${lbl}</span></button>`;
+  return `<div class="fh-stats ah-stats">
+    ${st('users', '', A.n, `Talaba${A.blocked ? ` · ${A.blocked} ta bloklangan` : ''}`, '', "switchAdminTab('groups')")}
+    ${st('star', 'g', ahPct(A.avg), 'O‘rtacha natija (30 kun)', tone(A.avg, GM.AVG_RED, GM.AVG_YEL), "switchAdminTab('monitor')")}
+    ${st('cal', '', ahPct(A.att), 'Davomat (30 kun)', tone(A.att, GM.ATT_RED, GM.ATT_YEL), "switchAdminTab('attendance')")}
+    ${st('hw', '', ahPct(A.hw), 'Vazifa bajarilishi', tone(A.hw, 50, 75), "switchAdminTab('monitor')")}
+  </div>`;
+}
+function ahMini(lbl, v, lo, mid){
+  const tone = v === null ? '' : v < lo ? 'low' : v < mid ? 'mid' : 'ok';
+  return `<span class="ah-mini ${tone}"><i class="l">${lbl}</i><b>${ahPct(v)}</b><span class="bar"><u style="width:${v === null ? 0 : Math.max(2, v)}%"></u></span></span>`;
+}
+function ahGroups(A){
+  const head = `<div class="ah-h3">Guruhlar<button type="button" class="ah-link" onclick="switchAdminTab('monitor')">Guruh nazorati ${ftIcon('arrow')}</button></div>`;
+  if(!A.groups.length) return head + `<div class="empty">Hali guruh yo‘q. «Talabalar → Guruhlar» bo‘limida birinchi guruhni yarating.</div>`;
+  return head + `<div class="ah-groups">${A.ms.map(M=>{
+    const S = M.sum, st = S.red ? `<span class="gm-chip r">${S.red} ta diqqat talab</span>` : '', yl = S.yellow ? `<span class="gm-chip y">${S.yellow} ta kuzatuvda</span>` : '';
+    const ok = !S.red && !S.yellow ? `<span class="gm-chip">${S.n ? 'Hammasi joyida' : 'Talaba yo‘q'}</span>` : '';
+    const debt = M.students.filter(s=> s.hw.c.miss || s.hw.c.redo).length, g = jsArg(M.group);
+    const rem = debt ? `<button type="button" class="ah-act" onclick="ahCopyReminder(${g})" title="Topshirmagan talabalar ro‘yxatini nusxalash">${ftIcon('send')}<span>Eslatma (${debt})</span></button>` : '';
+    const menu = S.n ? `<span class="ah-rep" role="group" aria-label="Haftalik hisobot (oxirgi 7 kun)" title="Oxirgi 7 kunlik hisobot"><i>Haftalik</i><button type="button" onclick="ahReport(${g},'xls')" aria-label="${escapeAttr(M.group)} — haftalik hisobot, Excel">${icon('download')}Excel</button><button type="button" onclick="ahReport(${g},'pdf')" aria-label="${escapeAttr(M.group)} — haftalik hisobot, PDF">${icon('download')}PDF</button></span>` : '';
+    return `<div class="ah-g">
+      <button type="button" class="ah-g-main" onclick="ahOpenGroup(${g})">
+        <span class="gh"><b>${escapeHtml(M.group)}</b><small>${S.n} ta talaba</small></span>
+        <span class="gm3">${ahMini('Davomat', S.attPct, GM.ATT_RED, GM.ATT_YEL)}${ahMini('Vazifa', S.hwPct, 50, 75)}${ahMini('Natija', S.avg, GM.AVG_RED, GM.AVG_YEL)}</span>
+      </button>
+      <div class="gf"><span class="gc">${st}${yl}${ok}</span><span class="ga">${rem}${menu}</span></div></div>`;
+  }).join('')}</div>`;
+}
+function ahChart(A){
+  const tot = A.days.reduce((a, x)=> a + x.t + x.e + x.h, 0), max = Math.max(1, ...A.days.map(x=> x.t + x.e + x.h));
+  const bars = A.days.map((x, i)=>{
+    const n = x.t + x.e + x.h, hgt = n ? Math.max(6, Math.round(100 * n / max)) : 0, last = i === A.days.length - 1;
+    const tip = `${x.d.getDate()} ${FT_MON[x.d.getMonth()]}: ${n ? `${n} ta (${[x.t && x.t + ' test', x.e && x.e + ' imtihon', x.h && x.h + ' vazifa'].filter(Boolean).join(', ')})` : 'faollik yo‘q'}`;
+    return `<span class="ah-b ${last ? 'now' : ''} ${n ? '' : 'z'}" data-tip="${escapeAttr(tip)}" tabindex="0" aria-label="${escapeAttr(tip)}"><i style="height:${hgt}%"></i><em>${x.d.getDate()}</em></span>`;
+  }).join('');
+  return `<section class="ah-card ah-chart"><div class="ah-ch"><b>Oxirgi 14 kun</b><span>${tot ? `${tot} ta topshiriq` : 'topshiriq yo‘q'}</span></div>
+    <div class="ah-bars" role="img" aria-label="Oxirgi 14 kunda topshirilgan test, imtihon va vazifalar soni">${bars}</div>
+    <div class="ah-note">Test, imtihon va uyga vazifa topshirishlari</div></section>`;
+}
+function ahLeaders(A){
+  const top = A.all.filter(s=> s.pr.week > 0).sort((a, b)=> b.pr.week - a.pr.week).slice(0, 5);
+  return `<section class="ah-card"><div class="ah-ch"><b>Hafta peshqadamlari</b><span>mashq ballari</span></div>
+    ${top.length ? top.map((s, i)=> `<div class="ah-row"><span class="rk r${i + 1}">${i + 1}</span><span class="nm">${ahWho(s, 28)}<small>${escapeHtml(s._g || '')}</small></span><span class="pt">${s.pr.week}</span></div>`).join('') : `<div class="ah-empty">Bu hafta hali hech kim mashq qilmagan.</div>`}</section>`;
+}
+function ahAttn(A){
+  const rows = A.all.filter(s=> s.flag.level > 0).sort((a, b)=> b.flag.level - a.flag.level || b.flag.reasons.length - a.flag.reasons.length).slice(0, 4);
+  return `<section class="ah-card"><div class="ah-ch"><b>Diqqat talab qiladi</b><span>${A.red + A.yellow ? `${A.red + A.yellow} ta talaba` : ''}</span></div>
+    ${rows.length ? rows.map(s=> `<button type="button" class="ah-row ah-click" onclick="ahOpenStudent(${jsArg(s._g || '')},${jsArg(s.id)})">${gmDot(s.flag.level)}<span class="nm">${ahWho(s, 28)}<small>${gmChips(s.flag.reasons.slice(0, 2))}</small></span><span class="go">${ftIcon('arrow')}</span></button>`).join('') : `<div class="ah-empty">Hammasi joyida — diqqat talab qiladigan talaba yo‘q.</div>`}</section>`;
+}
+function ahRecent(A){
+  return `<section class="ah-card"><div class="ah-ch"><b>So‘nggi topshiriqlar</b><button type="button" class="ah-link" onclick="switchAdminTab('results')">Hammasi ${ftIcon('arrow')}</button></div>
+    ${A.recent.length ? A.recent.map(r=> `<div class="ah-row"><span class="nm">${avWho(r.name, 26)}<small>${escapeHtml(r.what)}</small></span>${r.wait ? `<span class="gm-chip y">baholanmagan</span>` : r.pct === null ? '' : `<span class="pct-cell ${r.pct < 60 ? 'pct-low' : 'pct-ok'}">${r.pct}%</span>`}<span class="dt">${ahDay(r.ts)}</span></div>`).join('') : `<div class="ah-empty">Hali topshiriq yo‘q — birinchi talaba test topshirganda shu yerda ko‘rinadi.</div>`}</section>`;
+}
+function ahWarn(A){
+  const f = [...A.glob.fail]; if(!f.length) return '';
+  return `<div class="notify-banner" style="margin-bottom:14px;"><div class="notify-banner-title">Ba’zi ma’lumotlar yuklanmadi</div><p class="desc" style="margin:0 0 8px;">${f.map(k=> ({ hw:'uyga vazifa', att:'davomat', prog:'mashq faolligi', ros:'talabalar ro‘yxati' }[k] || k)).join(', ')} bo‘yicha ko‘rsatkichlar to‘liq emas.</p><button type="button" class="btn-ghost btn-small" onclick="ahRefresh()">Qayta urinish</button></div>`;
+}
+function ahBody(A){
+  return `${ahHead()}${ahWarn(A)}<div id="ahTop">${ahTopHtml(A)}</div>${ahStats(A)}${ahGroups(A)}
+    <div class="ah-two">${ahAttn(A)}${ahLeaders(A)}</div>
+    <div class="ah-two">${ahChart(A)}${ahRecent(A)}</div>`;
+}
+async function renderAdminHome(force){
+  const el = document.getElementById('adminTab-home'); if(!el) return;
+  const tok = state._ahTok = (state._ahTok || 0) + 1;
+  if(!state._ahA || force === true) el.innerHTML = ahSkeleton();
+  else el.innerHTML = ahBody(state._ahA);                    // oldingi natija darhol ko'rinadi, ostida yangilanadi
+  let A;
+  const fresh = state._ahA && Date.now() - state._ahA.t < 20000;
+  try{ A = await ahData(force === true || !fresh); }
+  catch(e){
+    if(tok !== state._ahTok) return;
+    el.innerHTML = ahHead() + `<div class="empty">Ma’lumotlarni yuklab bo‘lmadi. <button type="button" class="btn-ghost btn-small" onclick="ahRefresh()">Qayta urinish</button></div>` + ahQuick();
+    return;
+  }
+  if(tok !== state._ahTok || !document.getElementById('adminTab-home')) return;
+  A.t = Date.now(); state._ahA = A;
+  state.pendingGrading = A.pending; setBadge('examsTabBadge', A.pending.total);
+  if(!A.glob.fail.has('hw')){ state._ncHw = ncHwBy({ items:A.glob.hwItems || [] }, A.glob.subs || [], A.glob.grades || []); setBadge('hwTabBadge', A.hwPending); state._lastHwPending = A.hwPending; }
+  el.innerHTML = ahBody(A);
+  gmHydrate(el);
+  gmLoadAvatars(false).then(()=>{ if(tok === state._ahTok) gmHydrate(el); });
+}
+function ahRefresh(){ renderAdminHome(true); }
+function ahOpenGroup(g){ if(g){ gmState().group = g; } switchAdminTab('monitor'); }
+function ahOpenStudent(g, id){ const G = gmState(); if(g) G.group = g; G.openId = id; switchAdminTab('monitor'); }
+/* Niyatni oldindan sezish: «Guruh nazorati» ustiga kelinganda (yoki bosilganda) uning ma'lumoti fonda yuklana boshlaydi — ochilganda tayyor bo'ladi */
+(function(){
+  const SEL = '#ftSide [data-id="monitor"], #ftBar [data-id="monitor"], #adminTabsBar [data-sec="monitor"], .ah-g, .ah-link';
+  const warm = e=>{ try{ if(state.role && e.target && e.target.closest && e.target.closest(SEL)) gmLoadGlobal(false).catch(()=>{}); }catch(x){} };
+  document.addEventListener('pointerover', warm, { passive:true });
+  document.addEventListener('touchstart', warm, { passive:true });
+})();
+
+/* ---- guruh kartasidagi amallar: eslatma nusxalash va haftalik hisobot ---- */
+async function ahCopyReminder(group){
+  const A = state._ahA; if(!A) return;
+  const M = A.ms.find(m=> m.group === group); if(!M) return;
+  const ok = await rkCopy(gmReminderText(M));
+  showToast(ok ? 'Eslatma matni nusxalandi ✓ Guruhga yuborishingiz mumkin.' : 'Nusxalab bo‘lmadi.', !ok);
+}
+async function ahReport(group, kind){
+  const A = state._ahA, G = gmState(); if(!A || G.repBusy) return;
+  G.repBusy = true;
+  const prev = G.model;
+  try{
+    showToast('Hisobot tayyorlanmoqda...');
+    const glob = await gmLoadGlobal(false), att = (await gmLoadAttAll([group], false))[0];
+    G.model = gmCompute(glob, att, group, 7);                 // oxirgi 7 kun — haftalik hisobot
+    if(!G.model.students.length){ showToast('Bu guruhda talaba yo‘q.', true); return; }
+    await (kind === 'pdf' ? gmPdf() : gmExcel());
+  }catch(e){ console.error('ahReport', e); showToast('Hisobotni tayyorlab bo‘lmadi.', true); }
+  finally{ G.model = prev; G.repBusy = false; }
+}
+
+/* ===== p72: Kutubxona — ixcham qatorlar: yoqish/yopish tugmasi (switch) va «⋯» menyu ===== */
+Object.assign(ICONS, { more: '<circle cx="5" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.7" fill="currentColor" stroke="none"/>' });
+function swHtml(on, fn){
+  return `<button type="button" role="switch" aria-checked="${on ? 'true' : 'false'}" class="sw ${on ? 'on' : ''}" onclick="${fn}" title="${on ? 'Yopish uchun bosing' : 'Ochish uchun bosing'}"><i></i><span>${on ? 'Faol' : 'Yopiq'}</span></button>`;
+}
+function rmBtn(items){
+  const li = (items || []).filter(Boolean);
+  if(!li.length) return '';
+  return `<span class="rm"><button type="button" class="rm-b" onclick="rmToggle(this,event)" aria-haspopup="menu" aria-expanded="false" aria-label="Boshqa amallar" title="Boshqa amallar">${icon('more')}</button><div class="rm-pop" role="menu" hidden>${li.map(x=> `<button type="button" role="menuitem" class="${x.d ? 'd' : ''}" onclick="rmClose();${x.fn}">${x.ic ? icon(x.ic) : ''}<span>${x.t}</span></button>`).join('')}</div></span>`;
+}
+function rmClose(refocus){
+  const o = window._rm; if(!o) return;
+  o.pop.hidden = true; o.b.setAttribute('aria-expanded', 'false'); window._rm = null;
+  if(refocus){ try{ o.b.focus(); }catch(e){} }
+}
+function rmToggle(b, ev){
+  if(ev) ev.stopPropagation();
+  const pop = b.nextElementSibling, wasOpen = !pop.hidden;
+  rmClose();
+  if(wasOpen) return;
+  pop.hidden = false; b.setAttribute('aria-expanded', 'true');
+  const r = b.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
+  const left = Math.max(8, Math.min(r.right - pw, window.innerWidth - pw - 8));
+  let top = r.bottom + 6; if(top + ph > window.innerHeight - 70) top = Math.max(8, r.top - ph - 6);
+  pop.style.left = left + 'px'; pop.style.top = top + 'px';
+  window._rm = { b, pop };
+  const f = pop.querySelector('button'); if(f) f.focus();
+}
+(function(){
+  document.addEventListener('click', e=>{ if(window._rm && !(e.target.closest && e.target.closest('.rm'))) rmClose(); });
+  document.addEventListener('keydown', e=>{
+    if(!window._rm) return;
+    if(e.key === 'Escape'){ e.preventDefault(); rmClose(true); return; }
+    if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+      const its = [...window._rm.pop.querySelectorAll('button')], i = its.indexOf(document.activeElement);
+      e.preventDefault(); its[(i + (e.key === 'ArrowDown' ? 1 : -1) + its.length) % its.length].focus();
+    }
+  });
+  window.addEventListener('resize', ()=> rmClose());
+  window.addEventListener('scroll', ()=> rmClose(), true);
+})();
+
+/* ===== p73: Bildirishnoma markazi (qo'ng'iroqcha) — admin va rahbar uchun ===== */
+/* Ma'lumot yangi so'rov yubormaydi: mavjud 15 soniyalik tekshiruvlar (chat, imtihon, uyga vazifa) natijasidan olinadi.
+   Belgilar soni = baholanmagan imtihon + tekshirilmagan vazifa + o'qilmagan xabarlar. «Diqqat talab» talabalar ro'yxatda ko'rinadi, ammo soniga qo'shilmaydi. */
+function ncHwBy(cfg, rawSubs, grades){
+  const items = (cfg && cfg.items) || [], gmap = hwGradeMap(grades), ids = new Set(items.map(h=> h.id)), by = {};
+  (rawSubs || []).filter(s=> ids.has(s.hwId)).map(s=> hwEffective(s, gmap[`${s.hwId}:${s.identity}`])).filter(s=> s && s.status === 'topshirildi').forEach(s=>{ by[s.hwId] = (by[s.hwId] || 0) + 1; });
+  return items.filter(h=> by[h.id]).map(h=> ({ id:h.id, title:h.title || 'Uyga vazifa', n:by[h.id] })).sort((a, b)=> b.n - a.n);
+}
+function ncSetChats(list){
+  state._ncChats = (list || []).filter(t=> chatUnreadCount(t, 'admin') > 0).map(t=>{
+    const sm = (t.messages || []).filter(m=> m.from === 'student'), last = sm[sm.length - 1];
+    return { slug:t._slug, name:t.studentName || t._slug, group:t.studentGroup || '', n:chatUnreadCount(t, 'admin'), ts:(last && last.ts) || t.lastMessageAt || 0, text:last ? last.text : '' };
+  });
+}
+function ncCounts(){ return { exam:ahBadgeN('examsTabBadge'), hw:ahBadgeN('hwTabBadge'), chat:ahBadgeN('chatsTabBadge') }; }
+function ncTotal(){ const c = ncCounts(); return c.exam + c.hw + c.chat; }
+function ncBellHtml(){ return `${ftIcon('bell')}<span class="count-badge hidden" aria-hidden="true"></span>`; }
+function ncUpdate(){
+  const n = ncTotal(), txt = n > 99 ? '99+' : String(n);
+  document.querySelectorAll('.nc-bell').forEach(b=>{
+    if(!b.firstChild) b.innerHTML = ncBellHtml();
+    const c = b.querySelector('.count-badge'); if(c){ c.textContent = txt; c.classList.toggle('hidden', !(n > 0)); }
+    b.setAttribute('aria-label', n > 0 ? `Bildirishnomalar: ${n} ta yangi` : 'Bildirishnomalar');
+    b.classList.toggle('has', n > 0);
+  });
+  try{ updateDocTitle(n); }catch(e){}
+  if(window._nc && window._nc.open) ncRender();
+}
+function ncAgo(ts){ return ts ? timeAgo(ts) : ''; }
+function ncSnip(s, n){ s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+function ncRow(ic, title, sub, n, fn, cls){
+  return `<button type="button" class="nc-it ${cls || ''}" onclick="${fn}"><span class="ic">${ftIcon(ic)}</span><span class="tx"><b>${escapeHtml(title)}</b>${sub ? `<small>${sub}</small>` : ''}</span>${n ? `<span class="n">${n}</span>` : `<span class="go">${ftIcon('arrow')}</span>`}</button>`;
+}
+function ncSection(label, rows){ return rows.length ? `<div class="nc-sec"><div class="nc-h">${label}</div>${rows.join('')}</div>` : ''; }
+function ncHtml(){
+  const c = ncCounts(), p = state.pendingGrading, exams = (state.examConfig && state.examConfig.exams) || [];
+  /* imtihonlar */
+  let ex = [];
+  if(c.exam){
+    const ids = p ? Object.keys(p.byExam || {}) : [];
+    ex = ids.length ? ids.map(id=>{ const e = exams.find(x=> x.id === id); return ncRow('exams', e ? e.title : 'Imtihon', 'javoblari baholanishini kutmoqda', p.byExam[id], `ncGo('exam',${jsArg(id)})`); })
+                    : [ ncRow('exams', 'Imtihon javoblari', 'baholanishini kutmoqda', c.exam, "ncGo('exam')") ];
+  }
+  /* uyga vazifalar */
+  let hw = [];
+  if(c.hw){
+    const by = state._ncHw || [];
+    hw = by.length ? by.map(h=> ncRow('hw', h.title, 'tekshirilmagan topshiriq', h.n, `ncGo('hw',${jsArg(h.id)})`)) : [ ncRow('hw', 'Uyga vazifalar', 'tekshirilmagan topshiriqlar', c.hw, "ncGo('hw')") ];
+  }
+  /* savollar (chat) */
+  let ch = [];
+  if(c.chat){
+    const th = (state._ncChats || []).slice().sort((a, b)=> (b.ts || 0) - (a.ts || 0)).slice(0, 8);
+    ch = th.length ? th.map(t=> ncRow('chat', t.name, `${t.group ? escapeHtml(t.group) + ' · ' : ''}${escapeHtml(ncSnip(t.text, 60))}${t.ts ? ' · ' + escapeHtml(ncAgo(t.ts)) : ''}`, t.n, `ncGo('chat',${jsArg(t.slug)})`)) : [ ncRow('chat', 'Yangi savollar', "o'qilmagan xabarlar", c.chat, "ncGo('chat')") ];
+  }
+  /* diqqat talab (soniga qo'shilmaydi) */
+  let al = [];
+  const A = state._ahA;
+  if(A && A.all){
+    al = A.all.filter(s=> s.flag && s.flag.level === 2).sort((a, b)=> b.flag.reasons.length - a.flag.reasons.length).slice(0, 4)
+      .map(s=> ncRow('alert', s.name, `${escapeHtml(s._g || '')}${s.flag.reasons[0] ? ' · ' + escapeHtml(s.flag.reasons[0].text) : ''}`, 0, `ncGo('student',${jsArg(s._g || '')},${jsArg(s.id)})`, 'al'));
+  }
+  const total = c.exam + c.hw + c.chat;
+  const body = ncSection('Baholash kutilmoqda', ex) + ncSection('Uyga vazifalar', hw) + ncSection('Yangi savollar', ch);
+  const empty = `<div class="nc-empty"><span class="ic">${ftIcon('check')}</span><b>Hammasi joyida</b><small>Baholash, tekshirish yoki javob berish kerak bo‘lgan ish yo‘q.</small></div>`;
+  return `<div class="nc-top"><div><b>Bildirishnomalar</b><small>${total ? `${total} ta ish sizni kutmoqda` : 'Yangi bildirishnoma yo‘q'}</small></div><button type="button" class="nc-rf" onclick="ncRefresh(this)" title="Yangilash" aria-label="Yangilash">${ftIcon('refresh')}</button></div>
+    <div class="nc-body">${body || empty}${ncSection('Diqqat talab qiladi', al)}</div>`;
+}
+function ncRender(){
+  const pop = document.getElementById('ncPanel'); if(!pop) return;
+  const sc = pop.querySelector('.nc-body'), y = sc ? sc.scrollTop : 0;
+  pop.innerHTML = ncHtml();
+  const nb = pop.querySelector('.nc-body'); if(nb) nb.scrollTop = y;
+}
+function ncPlace(pop, bell){
+  const mob = window.innerWidth < 900, r = bell.getBoundingClientRect();
+  if(mob){
+    const top = Math.round(r.bottom + 8);
+    pop.style.left = '10px'; pop.style.right = '10px'; pop.style.width = 'auto'; pop.style.top = top + 'px';
+    pop.style.maxHeight = Math.max(200, window.innerHeight - top - 88) + 'px';
+  }else{
+    const side = document.getElementById('ftSide'), sr = side ? side.getBoundingClientRect() : { right:264 };
+    const top = Math.max(12, Math.round(r.top));
+    pop.style.left = Math.round(sr.right + 10) + 'px'; pop.style.right = 'auto'; pop.style.width = '392px'; pop.style.top = top + 'px';
+    pop.style.maxHeight = Math.max(240, window.innerHeight - top - 16) + 'px';
+  }
+}
+function ncClose(refocus){
+  const o = window._nc; if(!o || !o.open) return;
+  const pop = document.getElementById('ncPanel'); if(pop) pop.hidden = true;
+  o.open = false;
+  document.querySelectorAll('.nc-bell').forEach(b=> b.setAttribute('aria-expanded', 'false'));
+  if(refocus && o.bell){ try{ o.bell.focus(); }catch(e){} }
+}
+function ncToggle(ev){
+  if(ev) ev.stopPropagation();
+  const bell = ev && ev.currentTarget ? ev.currentTarget : document.querySelector('.nc-bell');
+  window._nc = window._nc || { open:false };
+  if(window._nc.open){ ncClose(); return; }
+  try{ rmClose(); }catch(e){}
+  let pop = document.getElementById('ncPanel');
+  if(!pop){ pop = document.createElement('div'); pop.id = 'ncPanel'; pop.className = 'nc-pop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Bildirishnomalar'); pop.tabIndex = -1; document.body.appendChild(pop); }
+  window._nc.open = true; window._nc.bell = bell;
+  pop.hidden = false; ncRender(); ncPlace(pop, bell);
+  document.querySelectorAll('.nc-bell').forEach(b=> b.setAttribute('aria-expanded', 'true'));
+  try{ pop.focus({ preventScroll:true }); }catch(e){}
+  ncRefresh();                                                  // ochilganda ma'lumotni yangilab qo'yamiz (kesh 6 soniya)
+}
+async function ncRefresh(btn){
+  if(btn && btn.classList){ btn.classList.add('spin'); try{ invalidateCaches(); }catch(e){} }
+  try{ await Promise.all([ refreshAdminChatBadge(), refreshPendingGrading(), refreshAdminHwBadge() ]); }catch(e){}
+  if(btn && btn.classList) btn.classList.remove('spin');
+}
+async function ncGo(kind, a, b){
+  ncClose();
+  if(kind === 'exam'){ if(a) return ahDo('exams', ()=> viewExamResults(a)); return goGradePending(); }
+  if(kind === 'hw') return ahDo('homework', ()=>{ if(a) hwAdminOpen(a); });
+  if(kind === 'chat') return ahDo('chats', ()=>{ if(a) openAdminChatThread(a); });
+  if(kind === 'student') return ahOpenStudent(a, b);
+}
+(function(){
+  document.addEventListener('click', e=>{ const o = window._nc; if(o && o.open && !(e.target.closest && (e.target.closest('#ncPanel') || e.target.closest('.nc-bell')))) ncClose(); });
+  document.addEventListener('keydown', e=>{ const o = window._nc; if(o && o.open && e.key === 'Escape'){ e.preventDefault(); ncClose(true); } });
+  window.addEventListener('resize', ()=>{ const o = window._nc; if(o && o.open){ const pop = document.getElementById('ncPanel'); const bell = [...document.querySelectorAll('.nc-bell')].find(b=> b.offsetParent !== null); if(pop && bell){ o.bell = bell; ncPlace(pop, bell); } else ncClose(); } });
+})();
+
 /* ============ ADMIN / OWNER FLOW ============ */
 /* Yuqori panel ixchamlashtirildi: 5 ta asosiy bo'lim + (kerak bo'lsa) ikkinchi qatorda ichki bo'limlar.
    Ichki bo'limlarning eski nomlari (switchAdminTab('homework') va h.k.) o'zgarmagan. «attendance» — «Guruh nazorati»ga yo'naltiriladi. */
@@ -11625,9 +12325,10 @@ function logoutAdmin(){
 }
 async function openAdminDashboard(){
   libsIdle(['chart','xlsx','pdfjs','jspdf','mammoth','qr'], 2500);
-  state.config = await loadConfig();
   hideAll();
   showScreen('screen-admin-dashboard');
+  const hm = document.getElementById('adminTab-home'); if(hm && !state._ahA){ hm.classList.remove('hidden'); hm.innerHTML = ahSkeleton(); }
+  state.config = await loadConfig();
   const isOwner = state.role === 'rahbar';
   document.getElementById('masthead-sub').textContent = isOwner ? "Rahbar rejimi" : "Admin rejimi";
   document.getElementById('dashboardTitle').textContent = isOwner ? "Rahbar paneli" : "Boshqaruv paneli";
@@ -11813,33 +12514,6 @@ function goGradePending(){
   switchAdminTab('exams');
   if(ids.length===1){ viewExamResults(ids[0]); } else { state.examsSubTab='list'; renderAdminExams(); }
 }
-async function renderAdminHome(){
-  const el = document.getElementById('adminTab-home');
-  el.innerHTML = `<div class="loading">Yuklanmoqda...</div>`;
-  const [results, roster] = await Promise.all([fetchAllResults(), fetchRoster()]);
-  const activeTests = state.config.tests.filter(t=>t.active).length;
-  const recent = [...results].sort((a,b)=> new Date(b.timestamp)-new Date(a.timestamp)).slice(0,6);
-  el.innerHTML = `
-    <div class="lead" style="margin-bottom:4px;">Xush kelibsiz${state.role==='rahbar' ? ', Rahbar' : ''}!</div>
-    <p class="desc">FINANCE TEAM test platformasining umumiy holati.</p>
-    <div id="homePendingBox">${pendingBannerHtml(state.pendingGrading)}</div>
-    <div class="home-stat-grid">
-      <div class="home-stat-box clickable" tabindex="0" role="button" onclick="switchAdminTab('tests')" onkeydown=\"statKey(event,'tests')\">${icon('book','lg')}<div class="num">${state.config.tests.length}</div><div class="lbl">Jami testlar</div></div>
-      <div class="home-stat-box clickable" tabindex="0" role="button" onclick="switchAdminTab('tests')" onkeydown=\"statKey(event,'tests')\">${icon('play','lg')}<div class="num">${activeTests}</div><div class="lbl">Faol testlar</div></div>
-      <div class="home-stat-box clickable" tabindex="0" role="button" onclick="switchAdminTab('groups')" onkeydown=\"statKey(event,'groups')\">${icon('users','lg')}<div class="num">${roster.length}</div><div class="lbl">Ro'yxatdagi o'quvchilar</div></div>
-      <div class="home-stat-box clickable" tabindex="0" role="button" onclick="switchAdminTab('results')" onkeydown=\"statKey(event,'results')\">${icon('trophy','lg')}<div class="num">${results.length}</div><div class="lbl">Jami urinishlar</div></div>
-    </div>
-    <div class="lead" style="font-size:1.05rem;margin-bottom:10px;">So'nggi faollik</div>
-    ${recent.length===0 ? '<div class="empty">Hali hech qanday faollik yo\'q — birinchi talaba test topshirganda shu yerda ko\'rinadi.</div>' : recent.map(r=>`
-      <div class="home-activity-row">
-        ${icon('check')}
-        <span style="flex:1;">${avWho(r.studentName, 24)} — <span style="color:var(--ink-soft);">${escapeHtml(r.topic)}</span></span>
-        <span class="pct-cell ${r.percentage<60?'pct-low':'pct-ok'}">${r.percentage}%</span>
-        <span style="color:var(--ink-soft);font-family:'IBM Plex Mono',monospace;font-size:0.78rem;">${new Date(r.timestamp).toLocaleDateString('uz-UZ')}</span>
-      </div>`).join('')}
-  `;
-  refreshPendingGrading(false);
-}
 /* ============ ADMIN — EXAM MODULE ============ */
 /* ============ EXAM MODULE — AUTO-GENERATE QUESTIONS FROM UPLOADED DOCUMENT ============ */
 async function handleExamDocUpload(evt){
@@ -11922,14 +12596,9 @@ async function renderAdminExams(){
       for(const [xi,ex] of state.examConfig.exams.entries()){
         const results = examResultSets[xi];
         const visibleNow = ex.resultsVisibleUntil && ex.resultsVisibleUntil > Date.now();
-        html += `<div class="row-item">
-          <span class="row-title">${escapeHtml(ex.title||'(nomsiz)')}<br><span class="row-meta">${ex.sections.length} bo'lim${ex.deadline?` · muddat ${escapeHtml(ex.deadline.split('-').reverse().join('.'))}`:''} · ${results.length} ta topshirilgan${(state.pendingGrading&&state.pendingGrading.byExam[ex.id])?` · <b style="color:var(--gold,#C9A227);">${state.pendingGrading.byExam[ex.id]} ta baholanmagan</b>`:''}</span></span>
-          <span class="badge ${ex.active?'badge-open':'badge-closed'}">${ex.active? 'Faol':'Yopiq'}</span>
-          <button class="btn-ghost btn-small" onclick="toggleExamActive('${ex.id}')">${ex.active? 'Yopish':'Ochish'}</button>
-          <button class="btn-ghost btn-small" onclick="openExamEditor('${ex.id}')">${icon('edit')}Tahrirlash</button>
-          <button class="btn-ghost btn-small" onclick="viewExamResults('${ex.id}')">${icon('chart')}Natijalar</button>
-          <button class="btn-owner btn-small" onclick="promptExamResultsVisibility('${ex.id}')">${visibleNow? "Ochiq (talabalarga)" : "Talabalarga ko'rsatish"}</button>
-          ${canDeleteTests() ? `<button class="btn-danger btn-small" onclick="deleteExam('${ex.id}')">${icon('trash')}O'chirish</button>` : ''}
+        html += `<div class="row-item lib-row">
+          <span class="row-title">${escapeHtml(ex.title||'(nomsiz)')}${visibleNow ? '<span class="chip-info">natijalar ochiq</span>' : ''}<br><span class="row-meta">${ex.sections.length} bo'lim${ex.deadline?` · muddat ${escapeHtml(ex.deadline.split('-').reverse().join('.'))}`:''} · ${results.length} ta topshirilgan${(state.pendingGrading&&state.pendingGrading.byExam[ex.id])?` · <b style="color:var(--gold,#C9A227);">${state.pendingGrading.byExam[ex.id]} ta baholanmagan</b>`:''}</span></span>
+          <span class="rc">${swHtml(!!ex.active, `toggleExamActive('${ex.id}')`)}<button class="btn-ghost btn-small" onclick="viewExamResults('${ex.id}')">${icon('chart')}Natijalar</button>${rmBtn([{t:'Tahrirlash', ic:'edit', fn:`openExamEditor('${ex.id}')`}, {t: visibleNow ? 'Natijalar ochiq (o\u2018zgartirish)' : "Natijalarni talabalarga ko'rsatish", ic:'play', fn:`promptExamResultsVisibility('${ex.id}')`}, canDeleteTests() && {t:"O'chirish", ic:'trash', fn:`deleteExam('${ex.id}')`, d:1}])}</span>
         </div>`;
       }
     }
@@ -12245,25 +12914,17 @@ function renderAdminTests(){
       <button class="tab ${state.testsSubTab==='create'?'active':''}" onclick="switchTestsSubTab('create')">+ Yangi test / Import</button>
     </div>`;
   if(state.testsSubTab==='list'){
-    html += `<div class="toolbar">
-      <div class="lead" style="margin:0;">Mavjud testlar</div>
-      <button class="btn-ghost btn-small" onclick="backupTestsToExcel()">${icon('download')}Bazani Excel'ga zaxiralash</button>
-    </div>`;
     if(state.config.tests.length===0){
       html += `<div class="empty">Hali test yo'q — "+ Yangi test / Import" bo'limidan birinchisini yarating!</div>`;
     } else {
       state.config.tests.forEach((t,i)=>{
-        html += `<div class="row-item">
+        html += `<div class="row-item lib-row">
           <span class="row-num">${String(i+1).padStart(2,'0')}</span>
-          <span class="row-title">${escapeHtml(t.topic)}<br><span class="row-meta">${escapeHtml(t.title||'')} · ${t.questions.length} ta savol</span></span>
-          <span class="badge ${t.active?'badge-open':'badge-closed'}">${t.active? 'Faol':'Yopiq'}</span>
-          <button class="btn-ghost btn-small" onclick="toggleTestActive('${t.id}')">${t.active? 'Yopish':'Ochish'}</button>
-          <button class="btn-ghost btn-small" onclick="openTestEditor('${t.id}')">${icon('edit')}Tahrirlash</button>
-          <button class="btn-ghost btn-small" onclick="copyDirectLink('${t.id}')">${icon('link')}Havola nusxalash</button>
-          <button class="btn-owner btn-small" onclick="startLiveSession('${t.id}')">${icon('play')}Jonli seans</button>
-          ${canDeleteTests() ? `<button class="btn-danger btn-small" onclick="deleteTest('${t.id}')">${icon('trash')}O'chirish</button>` : ''}
+          <span class="row-title">${escapeHtml(t.topic)}<br><span class="row-meta">${t.title ? escapeHtml(t.title) + ' · ' : ''}${t.questions.length} ta savol</span></span>
+          <span class="rc">${swHtml(!!t.active, `toggleTestActive('${t.id}')`)}<button class="btn-ghost btn-small" onclick="openTestEditor('${t.id}')">${icon('edit')}Tahrirlash</button>${rmBtn([{t:'Havola nusxalash', ic:'link', fn:`copyDirectLink('${t.id}')`}, {t:'Jonli seans', ic:'play', fn:`startLiveSession('${t.id}')`}, canDeleteTests() && {t:"O'chirish", ic:'trash', fn:`deleteTest('${t.id}')`, d:1}])}</span>
         </div>`;
       });
+      html += `<div class="lib-tools"><button class="btn-ghost btn-small" onclick="backupTestsToExcel()">${icon('download')}Bazani Excel'ga zaxiralash</button></div>`;
     }
     el.innerHTML = html;
   } else {
@@ -14190,11 +14851,12 @@ function setBadge(id, n){
   const el = document.getElementById(id); if(!el) return;
   el.textContent = n>99 ? '99+' : String(n);
   el.classList.toggle('hidden', !(n>0));
-  if(/^(chats|exams|hw)TabBadge$/.test(id)){ try{ adminSecBadges(); }catch(e){} }
+  if(/^(chats|exams|hw)TabBadge$/.test(id)){ try{ adminSecBadges(); }catch(e){} try{ ahBadgeHook(); }catch(e){} }
   if(id==='studentTestsBadge'||id==='studentExamsBadge'||id==='studentHwBadge'||id==='studentChatBadge') ftBadgeMirror();
 }
 function updateDocTitle(n){
   const base = 'FINANCE TEAM';
+  if(document.body.classList.contains('ft-staff') && typeof ncTotal === 'function') n = ncTotal();
   document.title = n>0 ? `(${n}) ${base}` : base;
 }
 async function fetchAllChatThreads(){
@@ -14209,6 +14871,7 @@ async function refreshAdminChatBadge(announce){
     const threads = (await fetchAllChatThreads()).filter(t=>!t.archived);
     const unreadThreads = threads.filter(t=>chatUnreadCount(t,'admin')>0);
     const total = unreadThreads.reduce((a,t)=>a+chatUnreadCount(t,'admin'),0);
+    ncSetChats(unreadThreads);
     setBadge('chatsTabBadge', total);
     updateDocTitle(total);
     if(announce && total>(state._lastAdminUnread||0)){
@@ -14232,7 +14895,7 @@ async function renderAdminChats(){
   const activeList = all.filter(t=>!t.archived), archList = all.filter(t=>t.archived);
   const threads = view==='archive' ? archList : activeList;
   const totalUnread = activeList.reduce((a,t)=>a+chatUnreadCount(t,'admin'),0);
-  setBadge('chatsTabBadge', totalUnread); updateDocTitle(totalUnread); state._lastAdminUnread = totalUnread;
+  ncSetChats(activeList); setBadge('chatsTabBadge', totalUnread); updateDocTitle(totalUnread); state._lastAdminUnread = totalUnread;
   let html = `<div class="lead" style="margin-bottom:6px;">Talabalar savollari</div>
     <p class="desc">Xabarlar guruhlar bo'yicha ajratilgan. Yangi xabarlar soni qizil raqamda ko'rinadi.</p>
     <div class="tabs" style="margin-bottom:14px;">
